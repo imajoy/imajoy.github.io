@@ -135,6 +135,16 @@ export default {
       { t: 'Set frames and Run', c: 'Pick the range and run. A log shows each result.', d: 4000, a: [[0, 'blur'], [100, 'mv', 'go'], [1000, 'clk', 'go'], [1100, 'fill', 'pr', 1600], [2800, 'show', 'lg'], [3000, 'toast', 'Rebake finished'], [3800, 'untoast']] },
     ],
   },
+  'advancedskeleton-mocap-retarget': {
+    title: 'AdvancedSkeleton Mocap Retarget', ix: 10, file: 'mocap_shot_010.ma',
+    scene: ARM('#7fa0ff') + CUBE('ctl'),
+    panel: { ...P, y: 14, html: R('Arms', SG('ar', ['FK', 'IK'], 0)) + R('Legs', SG('lg', ['FK', 'IK'], 1)) + R('Spine', SG('sp', ['FK', 'IK'], 1)) + CB('o1', 'Foot Lock', true) + CB('o2', 'Collision Fix', true) + CB('o3', 'Finger Animation', true) + BAR('pr') + B('go', 'Retarget', 'main full') },
+    steps: [
+      { t: 'Select the mocap Hips', c: 'Select the Hips joint of the mocap skeleton, then open the tool.', d: 3200, a: [[0, 'on', 'ctl'], [200, 'mv', 'sh'], [1150, 'clk', 'sh'], [1250, 'panel', 'show']] },
+      { t: 'Choose FK or IK', c: 'Pick FK or IK for the arms, legs and spine. Turn on the options you need.', d: 3600, a: [[0, 'panel', 'show'], [300, 'mv', 'ar1'], [1200, 'clk', 'ar1'], [1300, 'pick', 'ar1'], [2000, 'mv', 'o1'], [2700, 'clk', 'o1']] },
+      { t: 'Click Retarget', c: 'The animation lands on your AdvancedSkeleton controls, with the IK and FK matched.', d: 4200, a: [[0, 'panel', 'show'], [100, 'mv', 'go'], [1000, 'clk', 'go'], [1100, 'fill', 'pr', 1900], [3100, 'toast', 'Retarget is done'], [3900, 'untoast']] },
+    ],
+  },
   'revert-to-last-saved': {
     title: 'Revert to Last Saved', ix: 7, file: 'shot_070_anim.ma  *',
     scene: `<g class="t" data-k="doc"><rect x="100" y="90" width="120" height="150" rx="10" fill="#232a3d" stroke="#6a7aa8" stroke-width="2"/><path d="M120 130h80M120 160h80M120 190h50" stroke="#6a7aa8" stroke-width="4" stroke-linecap="round"/></g>`,

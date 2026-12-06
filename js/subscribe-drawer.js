@@ -8,7 +8,7 @@ import {animatePrice} from './price-motion.js';
 import {YEARLY_PERCENT} from './regions.js?v=20261023-p7';
 const reduce=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
 const onCheckout=!!document.querySelector('#billing-form');
-const PLANS={online:{name:'Basic',line:'All 10 Pro tools, always the newest version',foot:'Needs internet each time Maya starts'},offline:{name:'Premium',line:'All 14 tools, runs without internet',foot:'You decide when to update'}};
+const PLANS={online:{name:'Basic',line:'All 11 Pro tools, always the newest version',foot:'Needs internet each time Maya starts'},offline:{name:'Premium',line:'All 15 tools, runs without internet',foot:'You decide when to update'}};
 const swap=(n,txt)=>{if(n.textContent===txt)return;n.textContent=txt;if(reduce()||!n.animate||!dlg?.open)return;n.animate([{opacity:0,transform:'translateY(6px)'},{opacity:1,transform:'none'}],{duration:380,easing:'cubic-bezier(.22,1,.36,1)'});};
 const el=(tag,cls,html)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(html!=null)e.innerHTML=html;return e;};
 const X='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>';
@@ -29,7 +29,7 @@ const ICON={year:'<path d="M4 7h16M7 3v4M17 3v4M5 7v12h14V7M9 14l2 2 4-4"/>',off
 function promoList(){
  const {plan,billing,seats}=state,other=plan==='online'?'offline':'online',pct=YEARLY_PERCENT?.[plan],list=[];
  if(billing==='monthly'&&pct)list.push({k:'year',f:promoFig?[promoFig,'saved per license, every year']:null,t:'Pay yearly and keep '+pct+'% more',d:'Compared with 12 monthly payments, billed once a year.',b:'Switch to yearly',a:()=>{state.billing='yearly';}});
- if(!owned(other))list.push(plan==='online'?{k:'offline',f:['14 tools','works without internet'],t:'Need it without internet?',d:'Premium has all 14 tools and runs offline. You decide when to update.',b:'See Premium',a:()=>{state.plan='offline';expanded=false;}}:{k:'fresh',f:['10 tools','always the newest'],t:'Always the newest tools',d:'Basic keeps all 10 Pro tools up to date, every time Maya starts.',b:'See Basic',a:()=>{state.plan='online';expanded=false;}});
+ if(!owned(other))list.push(plan==='online'?{k:'offline',f:['15 tools','works without internet'],t:'Need it without internet?',d:'Premium has all 15 tools and runs offline. You decide when to update.',b:'See Premium',a:()=>{state.plan='offline';expanded=false;}}:{k:'fresh',f:['11 tools','always the newest'],t:'Always the newest tools',d:'Basic keeps all 11 Pro tools up to date, every time Maya starts.',b:'See Basic',a:()=>{state.plan='online';expanded=false;}});
  if(seats<100)list.push({k:'team',f:[String(seats)+(seats===1?' license':' licenses'),'1 license = 1 computer'],t:'Working with a team?',d:'One license covers one computer, so add a license for each machine.',b:'Add a license',a:()=>{state.seats=Math.min(100,state.seats+1);dlg.querySelector('.sd-qty input').value=String(state.seats);}});
  return list;
 }

@@ -8,7 +8,7 @@ const PRODUCT=(section||chip)?.dataset.product==='free'?'free':'pro';
 const LABEL=PRODUCT==='free'?'Wrapline':'Wrapline Pro';
 const TOOLS=PRODUCT==='free'?[['ik-fk-snap','IK / FK Snap'],['multi-swapper','Multi Swapper'],['udim-preview','UDIM Preview'],['layer-prefix-remover','Layer Prefix Remover']]
  :[['advanced-ik-fk-switch','Advanced IK FK Switch'],['alembic-exporter','Alembic Exporter'],['audio-exporter','Audio Exporter'],
- ['drag-drop','Drag & Drop'],['fbx-exporter','FBX Exporter'],['hotkey-manager','Hotkey Manager'],['playblast','Playblast'],['rebake-ik-space','Rebake IK Space'],['revert-to-last-saved','Revert to Last Saved'],
+ ['advancedskeleton-mocap-retarget','AdvancedSkeleton Mocap Retarget'],['drag-drop','Drag & Drop'],['fbx-exporter','FBX Exporter'],['hotkey-manager','Hotkey Manager'],['playblast','Playblast'],['rebake-ik-space','Rebake IK Space'],['revert-to-last-saved','Revert to Last Saved'],
  ['rivet','Rivet']];
 const NAMES=Object.fromEntries(TOOLS);
 const CACHE='ajoy.reviews.product.'+PRODUCT;

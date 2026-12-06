@@ -103,7 +103,7 @@
     /* phones: a swipeable strip of all tools above the list; tap a chip to preview it, swipe to browse */
     var app1 = ae.closest('.o-app'), chips = [], strip = null;
     if (app1) {
-      strip = document.createElement('div'); strip.className = 'o-swipe'; strip.setAttribute('role', 'tablist'); strip.setAttribute('aria-label', 'Browse the 14 tools');
+      strip = document.createElement('div'); strip.className = 'o-swipe'; strip.setAttribute('role', 'tablist'); strip.setAttribute('aria-label', 'Browse the 15 tools');
       rows.forEach(function (r) {
         var b = document.createElement('button'); b.type = 'button'; b.className = 'o-chip'; b.setAttribute('role', 'tab'); b.setAttribute('aria-selected', 'false');
         b.style.setProperty('--h', r.style.getPropertyValue('--h') || '210');

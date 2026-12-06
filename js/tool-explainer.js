@@ -4,12 +4,12 @@
    - plays only while on screen and while the tab is visible
    - reduced motion: no autoplay; chapter buttons show each step's finished state
    - without JavaScript the page keeps the plain step list from the markup */
-import XP from './tool-explainers.js';
+import XP from './tool-explainers.js?v=xp11';
 
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const W = 640, H = 400, HOLD = 1800;
 const GRID = '<path d="M-40 342L150 190H490L680 342M60 262H580M10 300H630M250 190L180 342M320 190V342M390 190L460 342M-10 342L110 190M530 190L650 342" fill="none" stroke="rgba(150,175,255,.16)" stroke-width="1"/>';
-const PRO = [['IK', 200], ['AB', 150], ['AU', 320], ['FB', 25], ['HK', 270], ['PB', 0], ['RB', 175], ['RV', 240], ['RI', 340], ['DD', 48]];
+const PRO = [['IK', 200], ['AB', 150], ['AU', 320], ['FB', 25], ['HK', 270], ['PB', 0], ['RB', 175], ['RV', 240], ['RI', 340], ['DD', 48], ['AS', 100]];
 const FREE = [['IK', 200], ['MS', 280], ['UV', 40], ['LP', 150]];
 const ARROW = '<svg viewBox="0 0 24 24" width="22" height="22"><path d="M5 3l14 8-6 1.8L9.8 19z" fill="#fff" stroke="#0b0d14" stroke-width="1.4" stroke-linejoin="round"/></svg>';
 

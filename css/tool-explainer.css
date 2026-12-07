@@ -70,3 +70,4 @@ html body .xp-fill{height:3px;background:linear-gradient(90deg,var(--gold,#F2B64
 html body .tool-visual.xp-fig .visual-heading{font-size:.68rem;letter-spacing:.14em}
 
 .xp-sh{overflow:hidden;background:none!important;box-shadow:none}.xp-sh img{width:100%;height:100%;object-fit:cover;display:block;border-radius:6px}.xp-sh.me{box-shadow:0 0 0 1.5px rgba(255,255,255,.85)}.xp-sh.me.hit{box-shadow:0 0 0 3px rgba(109,170,255,.6)}
+.xp-scene .rigc{opacity:0}.xp-scene .rigc.on{opacity:1}.xp-scene [data-k=hips].on{fill:#ffb84d;filter:drop-shadow(0 0 6px rgba(255,184,77,.8))}

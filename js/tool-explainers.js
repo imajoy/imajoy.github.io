@@ -17,6 +17,16 @@ const ARM = (c = '#7fa0ff') => `<g fill="none" stroke="${c}" stroke-width="6" st
 const CUBE = (k = 'ctl') => `<rect class="t" data-k="${k}" x="215" y="176" width="40" height="40" rx="6" fill="rgba(255,184,77,.12)" stroke="#8791b3" stroke-width="2"/>`;
 const LOC = (k, x, y) => `<g class="t" data-k="${k}" opacity="0" style="translate:${x}px ${y}px"><path d="M-12 0H12M0 -12V12" stroke="#3DDC97" stroke-width="3" stroke-linecap="round"/><circle r="5" fill="none" stroke="#3DDC97" stroke-width="2"/></g>`;
 const FILE = (k, x, y, n, c) => `<g class="t" data-k="${k}" style="translate:${x}px ${y}px"><rect width="64" height="50" rx="8" fill="#232a3d" stroke="${c}" stroke-width="2"/><text x="32" y="30" text-anchor="middle" fill="${c}">${n}</text></g>`;
+const SKEL = () => {
+  const J = { head: [150, 54], neck: [150, 84], chest: [150, 112], spine: [150, 148], hips: [150, 188], sl: [120, 104], sr: [180, 104], el: [96, 146], er: [196, 142], hl: [90, 190], hr: [214, 176], kl: [128, 252], kr: [176, 248], fl: [116, 310], fr: [196, 300] };
+  const L = (a, b) => `M${J[a][0]} ${J[a][1]}L${J[b][0]} ${J[b][1]}`;
+  const bones = [L('neck', 'chest'), L('chest', 'spine'), L('spine', 'hips'), L('sl', 'sr'), L('sl', 'el'), L('el', 'hl'), L('sr', 'er'), L('er', 'hr'), L('hips', 'kl'), L('kl', 'fl'), L('hips', 'kr'), L('kr', 'fr'), L('head', 'neck')].join('');
+  const dots = Object.entries(J).filter(([k]) => k !== 'head').map(([k, [x, y]]) => `<circle ${k === 'hips' ? 'class="t" data-k="hips" r="8"' : 'r="5"'} cx="${x}" cy="${y}"/>`).join('');
+  const ctl = ['hips', 'chest', 'hl', 'hr', 'fl', 'fr', 'kl', 'kr'].map(k => `<rect x="${J[k][0] - 9}" y="${J[k][1] - 9}" width="18" height="18" rx="4"/>`).join('');
+  return `<g fill="none" stroke="#7fa0ff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="${bones}"/><circle cx="150" cy="54" r="17"/></g><g fill="#cfe0ff">${dots}</g>`
+    + `<g class="t rigc" data-k="rigc" fill="rgba(255,184,77,.14)" stroke="#ffb84d" stroke-width="2">${ctl}</g>`
+    + `<text x="150" y="334" text-anchor="middle" font-size="11" font-weight="700" fill="#8791b3" font-family="Inter,system-ui,sans-serif">Mocap skeleton</text>`;
+};
 const P = { x: 330, y: 22, w: 288 };
 const toast = (t, s, m) => [t, 'toast', m];
 
@@ -137,12 +147,12 @@ export default {
   },
   'advancedskeleton-mocap-retarget': {
     title: 'AdvancedSkeleton Mocap Retarget', ix: 10, file: 'mocap_shot_010.ma',
-    scene: ARM('#7fa0ff') + CUBE('ctl'),
+    scene: SKEL(),
     panel: { ...P, y: 14, html: R('Arms', SG('ar', ['FK', 'IK'], 0)) + R('Legs', SG('lg', ['FK', 'IK'], 1)) + R('Spine', SG('sp', ['FK', 'IK'], 1)) + CB('o1', 'Foot Lock', true) + CB('o2', 'Collision Fix', true) + CB('o3', 'Finger Animation', true) + BAR('pr') + B('go', 'Retarget', 'main full') },
     steps: [
-      { t: 'Select the mocap Hips', c: 'Select the Hips joint of the mocap skeleton, then open the tool.', d: 3200, a: [[0, 'on', 'ctl'], [200, 'mv', 'sh'], [1150, 'clk', 'sh'], [1250, 'panel', 'show']] },
+      { t: 'Select the mocap Hips', c: 'Select the Hips joint of the mocap skeleton, then open the tool.', d: 3200, a: [[0, 'on', 'hips'], [200, 'mv', 'sh'], [1150, 'clk', 'sh'], [1250, 'panel', 'show']] },
       { t: 'Choose FK or IK', c: 'Pick FK or IK for the arms, legs and spine. Turn on the options you need.', d: 3600, a: [[0, 'panel', 'show'], [300, 'mv', 'ar1'], [1200, 'clk', 'ar1'], [1300, 'pick', 'ar1'], [2000, 'mv', 'o1'], [2700, 'clk', 'o1']] },
-      { t: 'Click Retarget', c: 'The animation lands on your AdvancedSkeleton controls, with the IK and FK matched.', d: 4200, a: [[0, 'panel', 'show'], [100, 'mv', 'go'], [1000, 'clk', 'go'], [1100, 'fill', 'pr', 1900], [3100, 'toast', 'Retarget is done'], [3900, 'untoast']] },
+      { t: 'Click Retarget', c: 'The animation lands on your AdvancedSkeleton controls, with the IK and FK matched.', d: 4200, a: [[0, 'panel', 'show'], [100, 'mv', 'go'], [1000, 'clk', 'go'], [1100, 'fill', 'pr', 1900], [2900, 'on', 'rigc'], [3100, 'toast', 'Retarget is done'], [3900, 'untoast']] },
     ],
   },
   'revert-to-last-saved': {

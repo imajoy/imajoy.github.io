@@ -37,3 +37,5 @@
 
 /* phones: the header account button shows just "351d left" so the bar is not crowded next to the theme toggle */
 @media(max-width:520px){body:has(.tool-page) .pillbar .acct-btn.has-days .ab-k{display:none}body:has(.tool-page) .pillbar .acct-btn.has-days{gap:0;padding-inline:14px}}
+
+@media(max-width:700px){body.tv-pro .tool-copy h1.long-title{font-size:clamp(30px,calc((100vw - 56px)/8.6),52px)}}

@@ -14,6 +14,8 @@
   try { var saved = localStorage.getItem(KEY); os = saved === 'mac' || saved === 'win' ? saved : detect(); } catch (e) { os = detect(); }
 
   window.wlOS = function () { return os; };
+  window.wlSwap = function (n, t) { swapText(n, t); };
+  window.wlDlLabel = function () { return os === 'mac' ? 'Download for Mac (M1+)' : 'Download for Windows (x64)'; };
 
   /* Text change: the old words ease out, the new words are set at that exact moment and ease in (opacity and a few
      pixels of travel only, so it runs on the compositor). The first paint is instant; quick switching just retargets. */

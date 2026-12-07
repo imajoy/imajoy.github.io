@@ -53,9 +53,10 @@ function burst(button){
   s.style.background=colors[i%colors.length];s.style.animationDelay=(i*12)+'ms';s.setAttribute('aria-hidden','true');button.append(s);setTimeout(()=>s.remove(),1200);}
 }
 let busy=false;
+const dlLabel=()=>window.wlDlLabel?window.wlDlLabel():'Download Wrapline';
 function setBusy(button,on){
  for(const b of buttons){b.classList.toggle('is-busy',on&&b===button);if(on&&b===button)b.setAttribute('aria-busy','true');else b.removeAttribute('aria-busy');}
- const label=button?.querySelector('.fd-label');if(label)label.textContent=on?'Preparing…':'Download Wrapline';
+ const label=button?.querySelector('.fd-label');if(label)label.textContent=on?'Preparing…':dlLabel();
 }
 async function go(button){
  if(url){location.href=url;return;}
@@ -74,6 +75,8 @@ async function go(button){
 }
 /* Wrap the button text so it can change while the file is prepared. */
 for(const b of buttons){const text=[...b.childNodes].find(n=>n.nodeType===3&&n.textContent.trim());if(text){const span=make('span','fd-label',text.textContent.trim());text.replaceWith(span);}
+for(const b of buttons){const l=b.querySelector('.fd-label');if(l)l.textContent=dlLabel();}
+document.addEventListener('wl:os',()=>{for(const b of buttons){if(b.classList.contains('is-busy'))continue;const l=b.querySelector('.fd-label');if(!l||l.textContent===dlLabel())continue;if(window.wlSwap)window.wlSwap(l,dlLabel());else l.textContent=dlLabel();}});
  const spin=make('span','fd-spin');spin.setAttribute('aria-hidden','true');b.append(spin);}
 let last;
 /* Capture phase, so the page's smooth-scroll for "#get" links never runs: the progress card must stay next to the clicked button. */

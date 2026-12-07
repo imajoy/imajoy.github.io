@@ -6,9 +6,10 @@ const title=document.querySelector('#dl-title'),sub=document.querySelector('#dl-
 bindAccountEmail(input,hint);input.readOnly=true;
 let busy=false,pending=false,countdown;
 const state=value=>root.setAttribute('data-state',value);
+document.addEventListener('wl:os',()=>{const sp=start.querySelector('.dl-label');if(sp&&getAccountSession()&&window.wlSwap)window.wlSwap(sp,window.wlDlLabel());});
 function sync(){
  const session=getAccountSession();input.readOnly=true;
- {const t=session?'Download Setup':'Sign in or register to download',ic=start.querySelector('.dl-ico');start.textContent=t;if(ic)start.prepend(ic);}
+ {const t=session?(window.wlDlLabel?window.wlDlLabel():'Download Setup'):'Sign in or register to download',ic=start.querySelector('.dl-ico');let sp=start.querySelector('.dl-label');if(!sp){start.textContent='';if(ic)start.prepend(ic);sp=document.createElement('span');sp.className='dl-label';start.append(sp);}if(sp.textContent!==t)sp.textContent=t;}
  document.querySelector('.download-fine').textContent='Verify your email to register an account before downloading. Your email is used for account and service messages. See the privacy notice.';
  if(!session){state('idle');clearInterval(countdown);return;}
  if(pending){pending=false;state('email');title.textContent='Your registered email.';sub.textContent='Your setup download uses this verified account.';}

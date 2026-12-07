@@ -47,7 +47,7 @@
     });
     soon.setAttribute('role', 'status');
     soon.innerHTML = '<span class="pc-soon-ico" aria-hidden="true">' + SVG.mac + '</span><div><b>' + product + ' for Mac is in beta</b>' +
-      '<p>It is new and still being tested on real Macs. If anything does not work, please tell us on the Support page.</p></div>';
+      '<p>It needs an Apple Silicon Mac (M1 or newer) and Maya 2024 or newer. It is new and still being tested, so if anything does not work, please tell us on the Support page.</p></div>';
     var drop = el('div', 'pc-drop'), dropIn = el('div', 'pc-drop-in');
     drop.setAttribute('aria-hidden', 'true'); dropIn.appendChild(soon); drop.appendChild(dropIn); wrap.append(bar, drop);
     var g = { wrap: wrap, bar: bar, soon: soon, drop: drop, product: product };
@@ -63,12 +63,12 @@
     document.documentElement.dataset.os = os;
     var tag = document.querySelector('.download-file small');
     if (tag) {
-      var line = (os === 'mac' ? 'macOS (beta)' : 'Windows') + ' · Autodesk Maya 2023–2026 · Wrapline Pro';
+      var line = (os === 'mac' ? 'macOS (beta) · Apple Silicon · Maya 2024+' : 'Windows · Autodesk Maya 2023–2026 · Wrapline Pro');
       swapText(tag, line);
     }
     var plat = document.getElementById('dl-platform');
     if (plat) {
-      var ptxt = 'Autodesk Maya 2023, 2024, 2025 and 2026 on ' + (os === 'mac' ? 'macOS (macOS is in beta)' : 'Windows');
+      var ptxt = os === 'mac' ? 'Autodesk Maya 2024, 2025 and 2026 on Apple Silicon Macs (M1 or newer, macOS is in beta)' : 'Autodesk Maya 2023, 2024, 2025 and 2026 on Windows';
       swapText(plat, ptxt);
     }
     document.dispatchEvent(new CustomEvent('wl:os', { detail: os }));

@@ -27,6 +27,8 @@ const SKEL = () => {
     + `<g class="t rigc" data-k="rigc" fill="rgba(255,184,77,.14)" stroke="#ffb84d" stroke-width="2">${ctl}</g>`
     + `<text x="150" y="334" text-anchor="middle" font-size="11" font-weight="700" fill="#8791b3" font-family="Inter,system-ui,sans-serif">Mocap skeleton</text>`;
 };
+/* human figure with one bright, animated arm (keys arm / wr / ctl), for limb and control tools */
+const SKELARM = (c = '#7fa0ff') => `<g transform="translate(80 0)"><g fill="none" stroke="#4a5b8a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M150 84L150 188M120 104L180 104M180 104L196 142L214 176M150 188L128 252L116 310M150 188L176 248L196 300"/><circle cx="150" cy="54" r="17"/></g><g fill="#6f80b3"><circle cx="150" cy="84" r="4"/><circle cx="150" cy="188" r="6"/><circle cx="180" cy="104" r="4"/><circle cx="196" cy="142" r="4"/><circle cx="214" cy="176" r="4"/><circle cx="128" cy="252" r="4"/><circle cx="176" cy="248" r="4"/></g><g fill="none" stroke="${c}" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"><path class="t" data-k="arm" d="M120 104L84 150L112 196"/></g><g fill="#cfe0ff"><circle cx="120" cy="104" r="7"/><circle cx="84" cy="150" r="7"/><circle class="t" data-k="wr" cx="112" cy="196" r="9"/></g><rect class="t" data-k="ctl" x="92" y="176" width="40" height="40" rx="6" fill="rgba(255,184,77,.12)" stroke="#8791b3" stroke-width="2"/></g>`;
 const P = { x: 330, y: 22, w: 288 };
 const toast = (t, s, m) => [t, 'toast', m];
 
@@ -43,12 +45,12 @@ export default {
   },
   'ik-fk-snap': {
     title: 'IK / FK Snap', ix: 0, group: 'free', file: 'arm_rig_v03.ma', cursor: [420, 300],
-    scene: ARM() + CUBE('ctl'),
+    scene: SKELARM(),
     panel: { ...P, html: R('FK shoulder', IN('f1', 'pick…')) + R('IK wrist', IN('f2', 'pick…')) + R('Pole vector', IN('f3', 'pick…')) + H('ok', ST('v', '✓ Setup valid')) + `<div class="xp-row2">${B('b1', 'Validate', 'go')}${B('b2', 'IK → FK', 'main')}${B('b3', 'FK → IK', 'main')}</div>` },
     steps: [
       { t: 'Assign controls', c: 'Select each control and assign shoulder, wrist and pole vector.', d: 4200, a: [[0, 'mv', 'sh'], [950, 'clk', 'sh'], [1100, 'panel', 'show'], [1500, 'type', 'f1', 'L_FK_shoulder_CTRL', 700], [2300, 'type', 'f2', 'L_IK_wrist_CTRL', 700], [3100, 'type', 'f3', 'L_poleVector_CTRL', 700]] },
       { t: 'Validate setup', c: 'One click checks every control and the elbow axis.', d: 3200, a: C(200, 'b1').concat([[1300, 'show', 'v'], [1400, 'show', 'ok']]) },
-      { t: 'Snap IK → FK', c: 'Match one rig to the other without the pose jumping.', d: 4200, a: C(0, 'b2').concat([[1100, 'css', 'wr', 'cx', 300], [1100, 'css', 'arm', 'd', 'path("M70 250L140 150L300 195")'], [2000, 'toast', 'Snapped · pose matched'], [3600, 'untoast']]) },
+      { t: 'Snap IK → FK', c: 'Match one rig to the other without the pose jumping.', d: 4200, a: C(0, 'b2').concat([[1100, 'css', 'wr', 'cx', 62], [1100, 'css', 'arm', 'd', 'path("M120 104L84 150L62 196")'], [2000, 'toast', 'Snapped · pose matched'], [3600, 'untoast']]) },
     ],
   },
   'multi-swapper': {
@@ -137,7 +139,7 @@ export default {
   },
   'rebake-ik-space': {
     title: 'Rebake IK Space', ix: 6, file: 'shot_060_anim.ma',
-    scene: ARM('#7fa0ff') + CUBE('ctl'),
+    scene: SKELARM(),
     panel: { ...P, html: R('Controls', B('pk', 'Pick', 'go')) + R('Operation', SEL('op', 'Follow New Parent')) + R('Parent', IN('pa', 'COG_CTRL')) + R('Frames', '<span class="xp-v">1001 – 1085</span>') + BAR('pr') + H('lg', '<div class="xp-log"><div class="vis ok">✓ L_wrist_IK baked</div><div class="vis ok">✓ R_wrist_IK baked</div></div>') + B('go', 'Run', 'main full') },
     steps: [
       { t: 'Select IK controls', c: 'Select controls, then press Pick.', d: 3000, a: [[0, 'on', 'ctl'], [200, 'mv', 'sh'], [1150, 'clk', 'sh'], [1250, 'panel', 'show'], [1900, 'mv', 'pk'], [2500, 'clk', 'pk']] },
@@ -167,7 +169,7 @@ export default {
   },
   'advanced-ik-fk-switch': {
     title: 'Advanced IK FK Switch', ix: 0, file: 'shot_020_rig.ma', cursor: [420, 300],
-    scene: ARM('#7fa0ff') + CUBE('ctl'),
+    scene: SKELARM(),
     panel: { ...P, html: R('Rig', SEL('rg', 'Hero_rig')) + R('Limb', SEL('lb', 'L_arm')) + R('Mode', SG('m', ['IK', 'FK'], 0)) + CB('k1', 'Key the switch', true) + CB('k2', 'Match range') + BAR('pr') + B('go', 'Switch', 'main full') },
     steps: [
       { t: 'Pick the limb', c: 'Choose the rig and the arm or leg you want to switch.', d: 3200, a: [[0, 'mv', 'sh'], [950, 'clk', 'sh'], [1100, 'panel', 'show'], [1700, 'mv', 'lb'], [2400, 'clk', 'lb']] },

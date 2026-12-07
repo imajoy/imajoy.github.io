@@ -4,7 +4,7 @@
    - plays only while on screen and while the tab is visible
    - reduced motion: no autoplay; chapter buttons show each step's finished state
    - without JavaScript the page keeps the plain step list from the markup */
-import XP from './tool-explainers.js?v=xp13';
+import XP from './tool-explainers.js?v=xp14';
 
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const W = 640, H = 400, HOLD = 1800;

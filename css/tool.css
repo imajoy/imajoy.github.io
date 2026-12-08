@@ -63,3 +63,6 @@ html[data-theme=dark] .cat-scene{--tint:#33210F}
  .tgrid,.pn{grid-template-columns:1fr}
  .cat-pill{margin-left:0}
 }
+
+/* long titles: size the title from its own column so a long word never runs into the demo card */
+@media(min-width:701px){.tool-copy{container-type:inline-size}.tool-copy h1.long-title,body.tv-pro .tool-copy h1.long-title{font-size:min(104px,11.4cqw)}}

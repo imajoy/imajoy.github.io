@@ -193,3 +193,9 @@
 .mm-nojs .mm-stage{display:none}
 @media(max-width:860px){.mm-guide{grid-template-columns:1fr}.mm-list2 button{padding:13px 14px;gap:12px;grid-template-columns:30px minmax(0,1fr);font-size:15px}}
 @media(prefers-reduced-motion:reduce){.mm-list2 .cur2::after{animation:none;transform:scaleX(1)}}
+.mm-grid3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.mm-after{margin-top:16px}
+@media(max-width:1000px){.mm-grid3{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:700px){.mm-grid3{grid-template-columns:1fr}}
+.mm-after{grid-template-columns:1fr!important}.mm-after .mm-list{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 28px}
+@media(max-width:700px){.mm-after .mm-list{grid-template-columns:1fr}}

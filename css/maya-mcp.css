@@ -1,0 +1,43 @@
+/* Wrapline MCP for Maya product page */
+.mm-main{padding:132px 0 96px}
+.mm-wrap{width:min(1080px,calc(100% - 48px));margin:0 auto}
+.mm-hero{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:56px;align-items:center}
+.mm-copy{container-type:inline-size;min-width:0}
+.mm-pill{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:600;letter-spacing:.02em;padding:7px 14px;border-radius:999px;background:var(--t07);color:var(--ink);margin:0 0 22px}
+.mm-pill i{width:7px;height:7px;border-radius:50%;background:#2FBF71;display:block}
+.mm-copy h1{font-family:var(--sans);font-weight:600;letter-spacing:-.035em;line-height:1.02;margin:0 0 20px;font-size:min(76px,9.4cqw);white-space:nowrap;color:var(--ink)}
+.mm-copy h1 em{font-family:var(--serif);font-style:italic;font-weight:400;color:var(--em)}
+.mm-lead{font-size:19px;line-height:1.55;color:var(--mute);margin:0 0 28px;max-width:34em}
+.mm-actions{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin:0 0 18px}
+.mm-actions .btn{white-space:nowrap}
+.mm-meta{font-size:14px;color:var(--mute);margin:0}
+.mm-art{display:grid;place-items:center;position:relative}
+.mm-art::before{content:"";position:absolute;inset:8% 8%;border-radius:50%;background:radial-gradient(closest-side,var(--hero-glow),transparent 72%);opacity:.9}
+.mm-art img{position:relative;width:min(100%,360px);height:auto;border-radius:22%;box-shadow:var(--shadow);animation:mmfloat 7s var(--out) infinite alternate}
+@keyframes mmfloat{from{transform:translateY(6px)}to{transform:translateY(-8px)}}
+@media(prefers-reduced-motion:reduce){.mm-art img{animation:none}}
+.mm-need{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:72px 0 0}
+.mm-card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:24px 24px 26px;box-shadow:var(--shadow)}
+.mm-card h3{font-size:17px;margin:0 0 8px;letter-spacing:-.01em}
+.mm-card p{margin:0;font-size:15px;line-height:1.55;color:var(--mute)}
+.mm-warn{border-color:#E9B24A;background:linear-gradient(180deg,rgba(242,182,79,.14),var(--card))}
+.mm-sec{margin:96px 0 0}
+.mm-sec>h2{font-family:var(--sans);font-weight:600;font-size:clamp(26px,4.2vw,42px);letter-spacing:-.03em;line-height:1.08;margin:0 0 14px;color:var(--ink)}
+.mm-sec>.mm-sub{font-size:17px;line-height:1.55;color:var(--mute);margin:0 0 30px;max-width:40em}
+.mm-steps{list-style:none;counter-reset:mm;margin:0;padding:0;display:grid;gap:12px}
+.mm-steps li{counter-increment:mm;display:grid;grid-template-columns:36px minmax(0,1fr);gap:16px;align-items:start;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px 22px;font-size:16.5px;line-height:1.5}
+.mm-steps li::before{content:counter(mm);display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--btnbg);color:var(--btnfg);font-size:14px;font-weight:600}
+.mm-steps code,.mm-card code,.mm-list code{font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace;font-size:.9em;background:var(--t07);padding:2px 7px;border-radius:7px;word-break:break-word}
+.mm-steps b{font-weight:600}
+.mm-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.mm-list{margin:0;padding:0;list-style:none;display:grid;gap:10px}
+.mm-list li{position:relative;padding-left:22px;font-size:15.5px;line-height:1.55;color:var(--mute)}
+.mm-list li::before{content:"";position:absolute;left:2px;top:.62em;width:7px;height:7px;border-radius:50%;background:var(--blue)}
+.mm-list b{color:var(--ink);font-weight:600}
+.mm-foot{margin:80px 0 0;padding:28px 30px;border-radius:22px;background:var(--navy);color:#EEF2FF;display:flex;flex-wrap:wrap;gap:18px 28px;align-items:center;justify-content:space-between}
+.mm-foot p{margin:0;font-size:15.5px;line-height:1.55;color:#C6CFE8;max-width:38em}
+.mm-foot a.btn{white-space:nowrap}
+.mm-legal{margin:28px 0 0;font-size:13.5px;line-height:1.6;color:var(--mute)}
+.mm-legal a{color:inherit;text-decoration:underline}
+@media(max-width:860px){.mm-hero{grid-template-columns:1fr;gap:34px}.mm-art{order:-1}.mm-art img{width:150px}.mm-need,.mm-grid{grid-template-columns:1fr}.mm-main{padding-top:112px}}
+@media(max-width:700px){.mm-copy h1{font-size:clamp(22px,calc((100vw - 48px)/10.8),52px)}.mm-lead{font-size:17px}.mm-sec{margin-top:72px}.mm-steps li{padding:16px 16px;gap:12px;grid-template-columns:32px minmax(0,1fr)}.mm-foot{padding:24px 22px}}

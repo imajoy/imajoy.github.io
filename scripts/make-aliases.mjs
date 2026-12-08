@@ -11,7 +11,7 @@ for(const f of readdirSync(root))if(/^tool-.+\.html$/.test(f))PAGES[f.slice(0,-5
    (hash id on the page -> name in the address; an empty name means the page itself) */
 export const SECTION_PREFIX={index:'home',wrapline:'pro','wrapline-free':'free'};
 export const PAGE_SECTIONS={
- index:{main:'',tools:'tools',compare:'pricing',about:'about',contact:'contact'},
+ index:{main:'',tools:'tools',compare:'pricing',about:'about',contact:'contact','maya-mcp':'maya-mcp'},
  wrapline:{top:'',pricing:'pricing',tools:'tools',install:'install',faq:'faq',trial:'trial',workflows:'workflows',reviews:'reviews'},
  'wrapline-free':{tools:'tools',get:'get',faq:'faq',reviews:'reviews',coffee:'coffee'}
 };

@@ -41,3 +41,6 @@
 .mm-legal a{color:inherit;text-decoration:underline}
 @media(max-width:860px){.mm-hero{grid-template-columns:1fr;gap:34px}.mm-art{order:-1}.mm-art img{width:150px}.mm-need,.mm-grid{grid-template-columns:1fr}.mm-main{padding-top:112px}}
 @media(max-width:700px){.mm-copy h1{font-size:clamp(22px,calc((100vw - 48px)/10.8),52px)}.mm-lead{font-size:17px}.mm-sec{margin-top:72px}.mm-steps li{padding:16px 16px;gap:12px;grid-template-columns:32px minmax(0,1fr)}.mm-foot{padding:24px 22px}}
+@media(min-width:600px) and (max-width:860px){.mm-art img{width:210px}}
+@media(max-width:599px){.mm-art img{width:min(150px,38vw)}}
+@media(min-width:1600px){.mm-wrap{width:min(1240px,calc(100% - 96px))}.mm-art img{width:min(100%,420px)}.mm-copy h1{font-size:min(84px,9.4cqw)}.mm-main{padding-top:150px}}

@@ -15,7 +15,7 @@ export const PAGE_SECTIONS={
  wrapline:{top:'',pricing:'pricing',tools:'tools',install:'install',faq:'faq',trial:'trial',workflows:'workflows',reviews:'reviews'},
  'wrapline-free':{tools:'tools',get:'get',faq:'faq',reviews:'reviews',coffee:'coffee'}
 };
-PAGE_SECTIONS.license={'policy-content':'',...Object.fromEntries(["agreement", "free-wrapline", "permission", "plans", "payments", "restrictions", "support", "privacy", "ending", "warranty", "liability", "law", "contact"].map(x=>[x,x]))};
+PAGE_SECTIONS.license={'policy-content':'',...Object.fromEntries(["agreement", "free-wrapline", "maya-mcp", "permission", "plans", "payments", "restrictions", "support", "privacy", "ending", "warranty", "liability", "law", "contact"].map(x=>[x,x]))};
 PAGE_SECTIONS.privacy={'policy-content':'',...Object.fromEntries(["scope", "free-wrapline", "information", "purposes", "billing", "verification", "providers", "retention", "choices", "changes"].map(x=>[x,x]))};
 for(const t of Object.keys(PAGES).filter(k=>k.startsWith('tool-')))PAGE_SECTIONS[t]=t==='tool-audio-exporter'?{reviews:'reviews','ffmpeg-setup':'ffmpeg-setup'}:{reviews:'reviews'};
 export const sectionPrefix=real=>SECTION_PREFIX[real]||PAGES[real]||real;

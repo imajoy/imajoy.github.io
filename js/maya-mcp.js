@@ -1,0 +1,40 @@
+/* Wrapline MCP for Maya page: scroll reveals, icon tilt and the animated install guide. */
+(()=>{
+ const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+ const root=document.documentElement;
+ // reveal on scroll
+ if(!reduce&&'IntersectionObserver' in window){
+  const sel='.mm-card,.mm-foot,.mm-legal,.mm-guide,.mm-sub';
+  const els=[...document.querySelectorAll(sel)];
+  els.forEach(e=>{e.dataset.mm='';const sib=[...e.parentElement.children].filter(c=>c.matches(sel));e.style.setProperty('--d',Math.min(sib.indexOf(e),4)*90+'ms');});
+  root.classList.add('mm-js');
+  const io=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){en.target.classList.add('in');io.unobserve(en.target);}}),{rootMargin:'0px 0px -8% 0px',threshold:.08});
+  els.forEach(e=>io.observe(e));
+ }
+ // icon tilt (mouse only)
+ const art=document.querySelector('.mm-art'),tilt=document.querySelector('.mm-tilt');
+ if(art&&tilt&&!reduce&&matchMedia('(hover:hover) and (pointer:fine)').matches){
+  let raf=0;
+  art.addEventListener('pointermove',e=>{const r=art.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;cancelAnimationFrame(raf);raf=requestAnimationFrame(()=>{tilt.style.transform=`rotateY(${(x*14).toFixed(2)}deg) rotateX(${(-y*14).toFixed(2)}deg)`;});});
+  art.addEventListener('pointerleave',()=>{cancelAnimationFrame(raf);tilt.style.transform='';});
+ }
+ // guide
+ const stage=document.getElementById('mm-stage'),list=document.getElementById('mm-steps');
+ if(!stage||!list)return;
+ const scenes=[...stage.querySelectorAll('.g-sc')],btns=[...list.querySelectorAll('button')];
+ const DUR=[5600,7000,6200,6000,6600];
+ let i=-1,timer=0,visible=false;
+ function show(n){
+  i=(n+scenes.length)%scenes.length;
+  scenes.forEach((s,k)=>{if(k!==i)s.classList.remove('on');});
+  const s=scenes[i];s.classList.remove('on');void s.offsetWidth;s.classList.add('on');
+  btns.forEach((b,k)=>{b.classList.remove('cur2');if(k===i){void b.offsetWidth;b.style.setProperty('--dur',DUR[i]+'ms');b.classList.add('cur2');b.setAttribute('aria-current','step');}else b.removeAttribute('aria-current');});
+  clearTimeout(timer);if(visible)timer=setTimeout(()=>show(i+1),DUR[i]);
+ }
+ btns.forEach((b,k)=>b.addEventListener('click',()=>show(k)));
+ const io2=new IntersectionObserver(es=>{visible=es[0].isIntersecting;if(visible){if(i<0)show(0);else{clearTimeout(timer);show(i);}}else clearTimeout(timer);},{threshold:.35});
+ io2.observe(stage);
+ document.addEventListener('visibilitychange',()=>{if(document.hidden){clearTimeout(timer);}else if(visible){show(i);}});
+ // first frame so nothing is blank before it scrolls into view
+ scenes[0].classList.add('on');
+})();

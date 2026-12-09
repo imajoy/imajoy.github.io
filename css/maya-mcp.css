@@ -1,7 +1,7 @@
 /* Wrapline MCP for Maya product page */
 .mm-main{padding:132px 0 96px}
 .mm-wrap{width:min(1080px,calc(100% - 48px));margin:0 auto}
-.mm-hero{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:56px;align-items:center}
+.mm-hero{display:grid;grid-template-columns:minmax(0,1.04fr) minmax(0,.96fr);gap:48px;align-items:center}
 .mm-copy{container-type:inline-size;min-width:0}
 .mm-pill{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:600;letter-spacing:.02em;padding:7px 14px;border-radius:999px;background:var(--t07);color:var(--ink);margin:0 0 22px}
 .mm-pill i{width:7px;height:7px;border-radius:50%;background:#2FBF71;display:block}
@@ -14,7 +14,7 @@
 .mm-art{display:grid;place-items:center;position:relative}
 .mm-art::before{content:"";position:absolute;inset:8% 8%;border-radius:50%;background:radial-gradient(closest-side,var(--hero-glow),transparent 72%);opacity:.9}
 .mm-art{perspective:1200px}
-.mm-art .mm-tilt{position:relative;width:min(100%,540px);animation:mmfloat 7s var(--out) infinite alternate}
+.mm-art .mm-tilt{position:relative;width:min(100%,640px);animation:mmfloat 7s var(--out) infinite alternate}
 @keyframes mmfloat{from{transform:translateY(6px)}to{transform:translateY(-8px)}}
 @media(prefers-reduced-motion:reduce){.mm-art .mm-tilt{animation:none}}
 .mm-need{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:72px 0 0}

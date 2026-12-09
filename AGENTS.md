@@ -20,3 +20,5 @@ Wrapline **FBX Exporter** and **Alembic Exporter** are AJOY's scripts. Their dep
 ## Landing page stylesheet bundle
 
 `index.html` loads one file, `css/landing.bundle.css`, built from the 19 source stylesheets it used before (same order). After editing any of those CSS files, run `node scripts/build-landing-css.mjs` and bump the `?v=` on the bundle link in `index.html`, otherwise the landing page will not pick up the change. Other pages still use the individual files.
+
+The Maya MCP page (`maya-mcp.html`) likewise loads `css/maya-mcp.bundle.css`, built by the same script from its own list of 20 files. The script closes any block a source file leaves open at its end (two files have a stray bracket) so the joined file behaves exactly like the separate ones; keep that behaviour if you edit the script.

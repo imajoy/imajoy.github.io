@@ -11,11 +11,11 @@
   const io=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){en.target.classList.add('in');io.unobserve(en.target);}}),{rootMargin:'0px 0px -8% 0px',threshold:.08});
   els.forEach(e=>io.observe(e));
  }
- // icon tilt (mouse only)
- const art=document.querySelector('.mm-art'),tilt=document.querySelector('.mm-tilt');
+ // clip tilt (mouse only)
+ const art=document.querySelector('.mm-art'),tilt=document.querySelector('.mm-hero-clip');
  if(art&&tilt&&!reduce&&matchMedia('(hover:hover) and (pointer:fine)').matches){
   let raf=0;
-  art.addEventListener('pointermove',e=>{const r=art.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;cancelAnimationFrame(raf);raf=requestAnimationFrame(()=>{tilt.style.transform=`rotateY(${(x*14).toFixed(2)}deg) rotateX(${(-y*14).toFixed(2)}deg)`;});});
+  art.addEventListener('pointermove',e=>{const r=art.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;cancelAnimationFrame(raf);raf=requestAnimationFrame(()=>{tilt.style.transform=`perspective(1100px) rotateY(${(x*8).toFixed(2)}deg) rotateX(${(-y*8).toFixed(2)}deg) translateY(-4px) scale(1.012)`;});});
   art.addEventListener('pointerleave',()=>{cancelAnimationFrame(raf);tilt.style.transform='';});
  }
  // guide

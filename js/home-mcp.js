@@ -25,3 +25,11 @@
  if(matchMedia('(prefers-reduced-motion:reduce)').matches){v.removeAttribute('autoplay');v.pause();return;}
  new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){v.preload='auto';const p=v.play();if(p&&p.catch)p.catch(()=>{});}else v.pause();}),{threshold:.25,rootMargin:'120px 0px'}).observe(v);
 })();
+
+(()=>{ /* clip follows the pointer with a soft tilt (mouse only) */
+ const art=document.querySelector('.hm-art'),f=art&&art.querySelector('.hm-clip');
+ if(!f||matchMedia('(prefers-reduced-motion:reduce)').matches||!matchMedia('(hover:hover) and (pointer:fine)').matches)return;
+ let raf=0;
+ art.addEventListener('pointermove',e=>{const r=art.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;cancelAnimationFrame(raf);raf=requestAnimationFrame(()=>{f.style.transform=`perspective(1100px) rotateY(${(x*8).toFixed(2)}deg) rotateX(${(-y*8).toFixed(2)}deg) translateY(-4px) scale(1.012)`;});});
+ art.addEventListener('pointerleave',()=>{cancelAnimationFrame(raf);f.style.transform='';});
+})();

@@ -4,18 +4,18 @@
  const root=document.documentElement;
  // reveal on scroll
  if(!reduce&&'IntersectionObserver' in window){
-  const sel='.mm-card,.mm-foot,.mm-legal,.mm-guide,.mm-sub,.mm-vid,.mm-fig-wide';
+  const sel='.mm-facts>div,.mm-note,.mm-sh,.mm-guide,.mm-row,.mm-pc,.mm-good,.mm-pv>div,.mm-steps>li,.mm-fig-wide';
   const els=[...document.querySelectorAll(sel)];
-  els.forEach(e=>{e.dataset.mm='';const sib=[...e.parentElement.children].filter(c=>c.matches(sel));e.style.setProperty('--d',Math.min(sib.indexOf(e),4)*90+'ms');});
+  els.forEach(e=>{e.dataset.mm='';const sib=[...e.parentElement.children].filter(c=>c.matches(sel));e.style.setProperty('--d',Math.min(sib.indexOf(e),5)*90+'ms');});
   root.classList.add('mm-js');
   const io=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){en.target.classList.add('in');io.unobserve(en.target);}}),{rootMargin:'0px 0px -8% 0px',threshold:.08});
   els.forEach(e=>io.observe(e));
  }
  // clip tilt (mouse only)
- const art=document.querySelector('.mm-art'),tilt=document.querySelector('.mm-hero-clip');
+ const art=document.querySelector('.mm-theater'),tilt=document.querySelector('.mm-hero-clip');
  if(art&&tilt&&!reduce&&matchMedia('(hover:hover) and (pointer:fine)').matches){
   let raf=0;
-  art.addEventListener('pointermove',e=>{const r=art.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;cancelAnimationFrame(raf);raf=requestAnimationFrame(()=>{tilt.style.transform=`perspective(1100px) rotateY(${(x*8).toFixed(2)}deg) rotateX(${(-y*8).toFixed(2)}deg) translateY(-4px) scale(1.012)`;});});
+  art.addEventListener('pointermove',e=>{const r=art.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;cancelAnimationFrame(raf);raf=requestAnimationFrame(()=>{tilt.style.transform=`perspective(1400px) rotateY(${(x*5).toFixed(2)}deg) rotateX(${(-y*5).toFixed(2)}deg) translateY(-4px) scale(1.008)`;});});
   art.addEventListener('pointerleave',()=>{cancelAnimationFrame(raf);tilt.style.transform='';});
  }
  // guide

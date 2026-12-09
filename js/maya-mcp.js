@@ -18,6 +18,7 @@
  (()=>{const dl=document.getElementById('mm-dl');if(!dl||reduce||!matchMedia('(hover:hover) and (pointer:fine)').matches)return;
   const zone=dl.parentElement;zone.addEventListener('pointermove',e=>{const r=dl.getBoundingClientRect();const x=e.clientX-(r.left+r.width/2),y=e.clientY-(r.top+r.height/2);const d=Math.hypot(x,y);if(d>150){dl.style.translate='';return;}dl.style.translate=(x*.22).toFixed(1)+'px '+(y*.3).toFixed(1)+'px';});
   zone.addEventListener('pointerleave',()=>{dl.style.translate='';});})();
+
  // clip tilt (mouse only)
  const art=document.querySelector('.mm-theater'),tilt=document.querySelector('.mm-hero-clip');
  if(art&&tilt&&!reduce&&matchMedia('(hover:hover) and (pointer:fine)').matches){

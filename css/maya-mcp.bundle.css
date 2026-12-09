@@ -2046,6 +2046,10 @@ code{font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace}
 @keyframes mmrise{from{opacity:0;transform:translateY(60px) scale(.955)}to{opacity:1;transform:none}}
 @keyframes mmdot{0%,100%{box-shadow:0 0 0 0 rgba(47,191,113,.55)}60%{box-shadow:0 0 0 7px rgba(47,191,113,0)}}
 @media(prefers-reduced-motion:no-preference){
+.mm-js .mm-sh[data-mm]{opacity:1;transform:none}
+.mm-w{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.12em;margin-bottom:-.12em}
+.mm-w>span{display:inline-block;transform:translateY(110%);transition:transform 1s var(--out);transition-delay:calc(var(--i)*70ms + 60ms)}
+.mm-sh.in .mm-w>span{transform:none}
 .mm-pill,.mm-lead,.mm-cta{animation:mmin 1s var(--out) both}
 .mm-pill{animation-delay:.05s}.mm-lead{animation-delay:.42s}.mm-cta{animation-delay:.55s}
 .mm-head h1{animation:mmwipe 1.25s var(--out) .16s both}

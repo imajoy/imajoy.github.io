@@ -6,6 +6,8 @@
  if(!reduce&&'IntersectionObserver' in window){
   const sel='.mm-facts>div,.mm-note,.mm-sh,.mm-guide,.mm-row,.mm-pc,.mm-good,.mm-pv>div,.mm-steps>li,.mm-fig-wide';
   const els=[...document.querySelectorAll(sel)];
+  // headings: words rise out of a mask, one after another
+  document.querySelectorAll('.mm-sh h2').forEach(h=>{const t=h.textContent.trim().split(/\s+/);h.setAttribute('aria-label',t.join(' '));h.innerHTML=t.map((w,i)=>'<span class="mm-w" aria-hidden="true"><span style="--i:'+i+'">'+w+'</span></span>').join(' ');});
   els.forEach(e=>{e.dataset.mm='';const sib=[...e.parentElement.children].filter(c=>c.matches(sel));e.style.setProperty('--d',Math.min(sib.indexOf(e),5)*90+'ms');});
   root.classList.add('mm-js');
   const io=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){en.target.classList.add('in');io.unobserve(en.target);}}),{rootMargin:'0px 0px -8% 0px',threshold:.08});

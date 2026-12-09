@@ -4,7 +4,7 @@
  const root=document.documentElement;
  // reveal on scroll
  if(!reduce&&'IntersectionObserver' in window){
-  const sel='.mm-card,.mm-foot,.mm-legal,.mm-guide,.mm-sub';
+  const sel='.mm-card,.mm-foot,.mm-legal,.mm-guide,.mm-sub,.mm-vid,.mm-fig-wide';
   const els=[...document.querySelectorAll(sel)];
   els.forEach(e=>{e.dataset.mm='';const sib=[...e.parentElement.children].filter(c=>c.matches(sel));e.style.setProperty('--d',Math.min(sib.indexOf(e),4)*90+'ms');});
   root.classList.add('mm-js');
@@ -37,4 +37,14 @@
  document.addEventListener('visibilitychange',()=>{if(document.hidden){clearTimeout(timer);}else if(visible){show(i);}});
  // first frame so nothing is blank before it scrolls into view
  scenes[0].classList.add('on');
+
+ // demo clip: autoplays muted and loops, only while it is on screen (no controls)
+ const clip=document.getElementById('mm-clip');
+ if(clip){
+  clip.muted=true;
+  if(reduce){clip.removeAttribute('autoplay');clip.pause();}
+  else if('IntersectionObserver' in window){
+   new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){const p=clip.play();if(p&&p.catch)p.catch(()=>{});}else clip.pause();}),{threshold:.2}).observe(clip);
+  }
+ }
 })();

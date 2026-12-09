@@ -2121,6 +2121,15 @@ html[data-theme=dark] .mm-foot{background:#17181C}
 .mm-sec{margin-top:80px}.mm-duo{margin-top:96px}.mm-band{margin-top:88px}
 .mm-facts{grid-template-columns:repeat(2,minmax(0,1fr))}.mm-facts>div{padding:12px 14px}
 }
+
+/* ---------- scroll motion ---------- */
+.mm-prog{position:fixed;left:0;top:0;height:3px;width:100%;background:var(--ink);transform:scaleX(0);transform-origin:0 50%;z-index:90;pointer-events:none}
+.mm-top{position:fixed;right:22px;bottom:22px;width:50px;height:50px;border-radius:50%;border:0;background:var(--ink);color:var(--bg);display:grid;place-items:center;cursor:pointer;z-index:80;opacity:0;transform:translateY(18px) scale(.8);pointer-events:none;transition:opacity .5s var(--out),transform .6s var(--out);box-shadow:0 10px 24px -10px rgba(0,0,0,.45);-webkit-tap-highlight-color:transparent}
+.mm-top.on{opacity:1;transform:none;pointer-events:auto}
+.mm-top:active{transform:scale(.92);transition-duration:.12s}
+.mm-top:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
+@media(hover:hover) and (pointer:fine){.mm-top:hover svg{transform:translateY(-3px)}.mm-top svg{transition:transform .4s var(--out)}}
+.mm-tilt,.mm-band>.mm-wrap{will-change:transform;transform-origin:50% 0}
 /* no-numbers.css */
 /* No decorative numbering anywhere (loaded last). Pseudo-element counters and added index labels are switched off. */
 .p3-lab,.tv-lab,.policy-number,.guide-index,.step-index{display:none!important}

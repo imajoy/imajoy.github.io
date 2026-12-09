@@ -19,6 +19,19 @@
   const zone=dl.parentElement;zone.addEventListener('pointermove',e=>{const r=dl.getBoundingClientRect();const x=e.clientX-(r.left+r.width/2),y=e.clientY-(r.top+r.height/2);const d=Math.hypot(x,y);if(d>150){dl.style.translate='';return;}dl.style.translate=(x*.22).toFixed(1)+'px '+(y*.3).toFixed(1)+'px';});
   zone.addEventListener('pointerleave',()=>{dl.style.translate='';});})();
 
+
+ // scroll motion: progress line, hero panel settles as you leave it, ink panel grows in, back-to-top button
+ (()=>{if(reduce)return;const bar=document.createElement('div');bar.className='mm-prog';bar.setAttribute('aria-hidden','true');
+  const top=document.createElement('button');top.type='button';top.className='mm-top';top.setAttribute('aria-label','Back to top');top.innerHTML='<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg>';
+  document.body.append(bar,top);top.addEventListener('click',()=>scrollTo({top:0,behavior:'smooth'}));
+  const tilt=document.querySelector('.mm-tilt'),panel=document.querySelector('.mm-band>.mm-wrap');let t=0;
+  const clamp=(v,a,b)=>Math.min(b,Math.max(a,v));
+  const run=()=>{t=0;const y=scrollY,H=document.documentElement.scrollHeight-innerHeight;
+   bar.style.transform='scaleX('+(H>0?clamp(y/H,0,1):0)+')';
+   top.classList.toggle('on',y>900);
+   if(tilt){const sp=clamp(y/(innerHeight*.9),0,1);tilt.style.transform='translateY('+(sp*46).toFixed(1)+'px) scale('+(1-sp*.07).toFixed(4)+')';tilt.style.opacity=(1-sp*.25).toFixed(3);}
+   if(panel){const r=panel.getBoundingClientRect(),k=clamp(1-(r.top-innerHeight*.35)/(innerHeight*.65),0,1);panel.style.transform='scale('+(.93+.07*k).toFixed(4)+')';}};
+  addEventListener('scroll',()=>{if(!t)t=requestAnimationFrame(run)},{passive:true});addEventListener('resize',run);run();})();
  // clip tilt (mouse only)
  const art=document.querySelector('.mm-theater'),tilt=document.querySelector('.mm-hero-clip');
  if(art&&tilt&&!reduce&&matchMedia('(hover:hover) and (pointer:fine)').matches){

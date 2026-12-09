@@ -20,6 +20,8 @@
 (()=>{
  const v=document.getElementById('hm-clip');if(!v)return;
  v.muted=true;
+ /* phones and tablets get the lighter 854px copy of the clip (about 0.5 MB instead of 1.4 MB); it still starts only when scrolled to */
+ if(matchMedia('(max-width:760px),(hover:none) and (pointer:coarse)').matches){const s=v.querySelector('source');if(s)v.src=s.getAttribute('src').replace('-demo.mp4','-demo-m.mp4');}
  if(matchMedia('(prefers-reduced-motion:reduce)').matches){v.removeAttribute('autoplay');v.pause();return;}
  new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){v.preload='auto';const p=v.play();if(p&&p.catch)p.catch(()=>{});}else v.pause();}),{threshold:.25,rootMargin:'120px 0px'}).observe(v);
 })();

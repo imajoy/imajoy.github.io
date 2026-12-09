@@ -42,6 +42,8 @@
  const clip=document.getElementById('mm-clip');
  if(clip){
   clip.muted=true;
+  /* phones and tablets get the lighter 854px copy of the clip (about 0.5 MB instead of 1.4 MB); it still starts only when scrolled to */
+  if(matchMedia('(max-width:760px),(hover:none) and (pointer:coarse)').matches){const s=clip.querySelector('source');if(s)clip.src=s.getAttribute('src').replace('-demo.mp4','-demo-m.mp4');}
   if(reduce){clip.removeAttribute('autoplay');clip.pause();}
   else if('IntersectionObserver' in window){
    new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){const p=clip.play();if(p&&p.catch)p.catch(()=>{});}else clip.pause();}),{threshold:.2}).observe(clip);

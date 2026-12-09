@@ -16,3 +16,10 @@
  document.addEventListener('visibilitychange',()=>{if(document.hidden)clearTimeout(t);else if(vis)show(i);});
  sc[0].classList.add('on');
 })();
+
+(()=>{
+ const v=document.getElementById('hm-clip');if(!v)return;
+ v.muted=true;
+ if(matchMedia('(prefers-reduced-motion:reduce)').matches){v.removeAttribute('autoplay');v.pause();return;}
+ new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){v.preload='auto';const p=v.play();if(p&&p.catch)p.catch(()=>{});}else v.pause();}),{threshold:.25}).observe(v);
+})();

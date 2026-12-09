@@ -13,7 +13,7 @@
 .mm-meta{font-size:14px;color:var(--mute);margin:0}
 .mm-art{display:grid;place-items:center;position:relative}
 .mm-art::before{content:"";position:absolute;inset:8% 8%;border-radius:50%;background:radial-gradient(closest-side,var(--hero-glow),transparent 72%);opacity:.9}
-.mm-art .mm-tilt{position:relative;width:min(100%,460px);animation:mmfloat 7s var(--out) infinite alternate}
+.mm-art .mm-tilt{position:relative;width:min(100%,540px);animation:mmfloat 7s var(--out) infinite alternate}
 @keyframes mmfloat{from{transform:translateY(6px)}to{transform:translateY(-8px)}}
 @media(prefers-reduced-motion:reduce){.mm-art .mm-tilt{animation:none}}
 .mm-need{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:72px 0 0}
@@ -217,8 +217,8 @@
 @media(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){.mm-fig .mm-frame{transition:transform .7s var(--out),box-shadow .7s var(--out)}.mm-fig:hover .mm-frame{transform:translateY(-4px);box-shadow:0 26px 54px -26px rgba(20,40,110,.5)}}
 @media(min-width:861px){.mm-guide{align-items:start}.mm-guide>.mm-stage{position:sticky;top:104px}}
 
-.mm-hero-clip{display:block;position:relative;aspect-ratio:4/3;box-shadow:0 30px 60px -28px rgba(15,30,80,.55),var(--shadow)}
-.mm-hero-clip video{width:100%;height:100%;object-fit:cover;aspect-ratio:auto}
-.mm-badge{position:absolute;left:-22px;bottom:-22px;width:clamp(64px,22%,96px);height:auto;aspect-ratio:1;border-radius:22%;box-shadow:0 14px 30px -12px rgba(8,40,70,.6);border:2px solid rgba(255,255,255,.7)}
-@media(max-width:860px){.mm-art .mm-tilt{width:min(100%,520px)}.mm-badge{left:-8px;bottom:-14px;width:68px}.mm-art{order:-1;margin-bottom:6px}.mm-art img.mm-badge{width:68px}}
+.mm-hero-clip{display:block;position:relative;aspect-ratio:16/9;background:#101114;box-shadow:0 30px 60px -28px rgba(15,30,80,.55),var(--shadow)}
+.mm-hero-clip video{width:100%;height:100%;object-fit:contain;aspect-ratio:auto}
+.mm-badge{position:absolute;right:-18px;top:-20px;width:clamp(64px,22%,96px);height:auto;aspect-ratio:1;border-radius:22%;box-shadow:0 14px 30px -12px rgba(8,40,70,.6);border:2px solid rgba(255,255,255,.7)}
+@media(max-width:860px){.mm-art .mm-tilt{width:min(100%,520px)}.mm-badge{right:-6px;top:-14px;left:auto;bottom:auto;width:68px}.mm-art{order:-1;margin-bottom:6px}.mm-art img.mm-badge{width:68px}}
 @media(max-width:700px){.mm-sec>h2{font-size:clamp(19px,calc((100vw - 48px)/12.4),34px);white-space:nowrap}}

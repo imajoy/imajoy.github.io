@@ -45,6 +45,6 @@
   if(reduce){clip.removeAttribute('autoplay');clip.pause();}
   else if('IntersectionObserver' in window){
    new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){const p=clip.play();if(p&&p.catch)p.catch(()=>{});}else clip.pause();}),{threshold:.2}).observe(clip);
-  }
+  }else{const p=clip.play();if(p&&p.catch)p.catch(()=>{});}
  }
 })();

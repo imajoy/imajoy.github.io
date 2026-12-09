@@ -9,6 +9,8 @@ let sceneReady=Promise.resolve();
 /* ---- 3D scene: loaded while the intro plays, so it is already drawn when the curtain lifts ---- */
 const canvas=document.getElementById('lx-scene');
 const lite=navigator.connection?.saveData===true;
+/* on a slow connection the opening screen waits only briefly for the 3D scene; it keeps loading and fades in when ready */
+const slowLink=/^(slow-2g|2g|3g)$/.test(navigator.connection?.effectiveType||'')||(navigator.connection?.downlink||9)<1.5;
 if(canvas&&!calm&&!lite){
  sceneReady=import('./landing-scene.js?v=lx6').then(m=>m.start(canvas)).then(ok=>{if(ok)cl.add('lx-3d');}).catch(()=>{});
 }
@@ -35,7 +37,7 @@ const wait=ms=>new Promise(r=>setTimeout(r,ms));
 /* the intro only starts once the brand font is in, so the letters never change shape while they move */
 const face=document.fonts?.load?document.fonts.load('600 96px Geist','Wrapline').catch(()=>{}):Promise.resolve();
 if(intro)Promise.race([face,wait(1600)]).then(()=>requestAnimationFrame(()=>{t0=performance.now();cl.add('lx-play');}));else cl.add('lx-play');
-Promise.all(intro?[loaded,fonts,Promise.race([sceneReady,wait(2600)])]:[]).then(()=>{const go=()=>{if(!cl.contains('lx-play')){setTimeout(go,60);return;}const e=performance.now()-t0,t1=Math.max(0,MIN*.7-e),t2=Math.max(0,MIN-e);
+Promise.all(intro?[loaded,fonts,Promise.race([sceneReady,wait(slowLink?900:2600)])]:[]).then(()=>{const go=()=>{if(!cl.contains('lx-play')){setTimeout(go,60);return;}const e=performance.now()-t0,t1=Math.max(0,MIN*.7-e),t2=Math.max(0,MIN-e);
   if(!phEl||!phEl.firstChild||t2-t1<120){setTimeout(leave,t2);return;}
   /* step 1: the curtain lifts and the outline shows. step 2: the real page replaces the outline. */
   setTimeout(()=>{if(left)return;left=true;try{sessionStorage.setItem('lx.seen','1');}catch{}cl.remove('lx-intro-on');intro.classList.add('out');setTimeout(()=>intro.remove(),1600);},t1);

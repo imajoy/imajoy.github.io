@@ -2065,8 +2065,9 @@ html[data-theme=dark] .mm-foot{background:#17181C}
 .mm-head h1{animation:mmin 1.1s var(--out) .16s both}
 .mm-theater{animation:mmrise 1.4s var(--out) .45s both}
 .mm-notes{animation:mmrise 1.3s var(--out) .8s both}
-.mm-js [data-mm]{opacity:0;transform:translateY(22px);transition:opacity .7s var(--out),transform .9s var(--out);transition-delay:var(--d,0ms)}
-.mm-js [data-mm].in{opacity:1;transform:none}
+:where(.mm-js [data-mm]){opacity:0;transform:translateY(22px)}
+.mm-js [data-mm]{transition:opacity .7s var(--out),transform .9s var(--out);transition-delay:var(--d,0ms)}
+:where(.mm-js [data-mm].in){opacity:1;transform:none}
 .mm-js .mm-pc.in::before{transform:scaleX(1)}
 .mm-js .mm-fig-wide[data-mm]{transform:translateY(40px) scale(.97)}.mm-js .mm-fig-wide.in{transform:none}
 }
@@ -2074,7 +2075,7 @@ html[data-theme=dark] .mm-foot{background:#17181C}
 .mm-hero-clip{transition:transform .6s var(--out);will-change:transform}
 .mm-actions .btn{transition:translate .5s var(--out)}
 .mm-row,.mm-note,.mm-pv,.mm-steps{transition:transform .6s var(--out)}
-.mm-js .mm-row[data-mm].in,.mm-js .mm-note[data-mm].in,.mm-js .mm-pc[data-mm].in{transition:transform .7s var(--out),opacity .3s;transition-delay:0s}
+.mm-js .mm-row[data-mm].in,.mm-js .mm-note[data-mm].in,.mm-js .mm-pc[data-mm].in,.mm-js .mm-facts>div[data-mm].in,.mm-js .mm-pv>div[data-mm].in,.mm-js .mm-steps>li[data-mm].in,.mm-js .mm-good[data-mm].in{transition:transform .7s var(--out),opacity .3s;transition-delay:0s}
 .mm-row:hover,.mm-note:hover{transform:translateY(-5px)}
 .mm-row:hover .mm-list li::before{transform:rotate(90deg)}
 .mm-steps li:hover::before{transform:translateX(6px);color:var(--ink)}
@@ -2130,6 +2131,31 @@ html[data-theme=dark] .mm-foot{background:#17181C}
 .mm-top:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
 @media(hover:hover) and (pointer:fine){.mm-top:hover svg{transform:translateY(-3px)}.mm-top svg{transition:transform .4s var(--out)}}
 .mm-tilt,.mm-band>.mm-wrap{will-change:transform;transform-origin:50% 0}
+
+/* ---------- more hover (mouse only, no glow) ---------- */
+@media(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
+.mm-facts>div{transition:background-color .45s var(--out),color .45s var(--out),border-color .45s var(--out),transform .6s var(--out)}
+.mm-facts>div:hover{background:var(--ink);border-color:var(--ink);transform:translateY(-4px)}
+.mm-facts>div:hover dt{color:var(--bg)}.mm-facts>div:hover dd{color:var(--bg);opacity:.72}
+.mm-facts dt,.mm-facts dd{transition:color .45s var(--out),opacity .45s var(--out)}
+.mm-row h3{background:linear-gradient(currentColor,currentColor) 0 100%/0 2px no-repeat;padding-bottom:4px;align-self:flex-start;transition:background-size .7s var(--out)}
+.mm-row:hover h3{background-size:100% 2px}
+.mm-note.mm-warn{transition:transform .6s var(--out),filter .4s}.mm-note.mm-warn:hover{filter:saturate(1.15) brightness(1.04)}
+.mm-fig .mm-frame img,.mm-fig .mm-frame video{transition:transform 1.1s var(--out)}
+.mm-fig:hover .mm-frame img{transform:scale(1.035)}
+.mm-pc{transition:transform .6s var(--out)}
+.mm-pc:hover{transform:translateX(6px)}.mm-pc:hover::before{transform:scaleX(1)}
+.mm-pc:hover .mm-list li::before{transform:rotate(90deg)}
+.mm-pv>div{transition:transform .6s var(--out)}.mm-pv>div:hover{transform:translateX(8px)}
+.mm-steps li{transition:transform .6s var(--out)}.mm-steps li:hover{transform:translateX(8px)}
+.mm-good{transition:background-color .5s var(--out),transform .6s var(--out)}.mm-good:hover{background:rgba(255,255,255,.1);transform:translateY(-3px)}
+.mm-foot{transition:transform .6s var(--out)}.mm-foot:hover{transform:translateY(-4px)}
+.mm-foot p a{background:linear-gradient(currentColor,currentColor) 0 100%/100% 1px no-repeat;text-decoration:none;transition:background-size .5s var(--out)}
+.mm-foot p a:hover{background-size:0 1px;background-position:100% 100%}
+.mm-list2 button:not(.cur2):hover::before{transform:rotate(90deg);color:var(--ink)}
+.mm-list2 button:not(.cur2):hover{background:var(--line)}
+.mm-hero-clip:hover{transition:transform .6s var(--out),border-radius .6s var(--out);border-radius:clamp(26px,4vw,52px)}
+}
 /* no-numbers.css */
 /* No decorative numbering anywhere (loaded last). Pseudo-element counters and added index labels are switched off. */
 .p3-lab,.tv-lab,.policy-number,.guide-index,.step-index{display:none!important}

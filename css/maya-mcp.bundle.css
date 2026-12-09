@@ -1813,6 +1813,7 @@ html[data-theme=dark] .hv-shell{background:radial-gradient(120% 90% at 50% 0%,#1
 .mm-main{--mono:ui-monospace,"SF Mono","IBM Plex Mono",Menlo,Consolas,monospace;--n:12px;padding:0 0 88px;overflow-x:clip}
 .mm-wrap{width:min(1120px,calc(100% - 48px));margin:0 auto}
 @media(min-width:1600px){.mm-wrap{width:min(1280px,calc(100% - 96px))}}
+@media(min-width:2200px){.mm-wrap{width:min(1480px,calc(100% - 160px))}.mm-head h1{font-size:min(138px,9.6cqw)}.mm-lead{font-size:23px}}
 .mm-notes,.mm-note,.mm-guide,.mm-row,.mm-pv,.mm-steps,.mm-foot,.mm-band>.mm-wrap,.mm-good,.mm-hero-clip{--n:12px}
 .mm-note,.mm-row,.mm-pv,.mm-steps{border-radius:24px}
 .mm-guide{border-radius:32px}

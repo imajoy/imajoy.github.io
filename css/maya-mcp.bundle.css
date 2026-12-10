@@ -2115,7 +2115,8 @@ html[data-theme=dark] .mm-foot{background:#17181C}
 .mm-rows,.mm-pro{grid-template-columns:1fr}
 .mm-pro{gap:40px}
 .mm-good .mm-list{grid-template-columns:1fr}
-.mm-band>.mm-wrap{padding:48px 22px 44px;--n:16px}
+.mm-band>.mm-wrap{padding:48px 22px 44px}
+.mm-band .mm-sh h2{font-size:clamp(18px,calc((100vw - 96px)/12.4),32px)}
 
 .mm-note{padding:20px 20px 22px}
 .mm-pv,.mm-steps{padding:4px 22px}
@@ -2132,6 +2133,7 @@ html[data-theme=dark] .mm-foot{background:#17181C}
 .mm-top:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
 @media(hover:hover) and (pointer:fine){.mm-top:hover svg{transform:translateY(-3px)}.mm-top svg{transition:transform .4s var(--out)}}
 .mm-tilt,.mm-band>.mm-wrap{will-change:transform;transform-origin:50% 0}
+.mm-theater{position:relative;z-index:0}.mm-notes{z-index:1}
 
 /* ---------- more hover (mouse only, no glow) ---------- */
 @media(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){

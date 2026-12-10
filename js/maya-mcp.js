@@ -29,7 +29,7 @@
   const run=()=>{t=0;const y=scrollY,H=document.documentElement.scrollHeight-innerHeight;
    bar.style.transform='scaleX('+(H>0?clamp(y/H,0,1):0)+')';
    top.classList.toggle('on',y>900);
-   if(tilt){const sp=clamp(y/(innerHeight*.9),0,1);tilt.style.transform='translateY('+(sp*46).toFixed(1)+'px) scale('+(1-sp*.07).toFixed(4)+')';tilt.style.opacity=(1-sp*.25).toFixed(3);}
+   if(tilt){const sp=clamp(y/(innerHeight*.9),0,1);tilt.style.transform='scale('+(1-sp*.06).toFixed(4)+')';tilt.style.opacity=(1-sp*.25).toFixed(3);}
    if(panel){const r=panel.getBoundingClientRect(),k=clamp(1-(r.top-innerHeight*.35)/(innerHeight*.65),0,1);panel.style.transform='scale('+(.93+.07*k).toFixed(4)+')';}};
   addEventListener('scroll',()=>{if(!t)t=requestAnimationFrame(run)},{passive:true});addEventListener('resize',run);run();})();
  // clip tilt (mouse only)

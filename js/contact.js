@@ -7,7 +7,7 @@ if(form){
  const art=document.querySelector('.contact-art'),caption=document.querySelector('#contact-art-caption'),meter=document.querySelector('#contact-draft-progress'),ready=document.querySelector('#contact-ready-count');
  const picker=document.querySelector('#attachment-picker'),fileInput=form.elements.attachment,attachmentStatus=document.querySelector('#attachment-status'),transfer=document.querySelector('#attachment-transfer'),progress=document.querySelector('#attachment-progress'),progressLabel=document.querySelector('#attachment-progress-label');
  const motion=matchMedia('(prefers-reduced-motion:reduce)');
- const topics=['general','support','studio','billing','privacy','idea'],topic=new URLSearchParams(location.search).get('topic');
+ const topics=['general','support','studio','billing','privacy','mcp','idea'],topic=new URLSearchParams(location.search).get('topic');
  if(topics.includes(topic))form.elements.topic.value=topic;
  const refParam=(new URLSearchParams(location.search).get('ref')||'').match(/^ORD-[A-F0-9]{8}$/)?.[0];
  if(refParam&&!form.elements.message.value)form.elements.message.value='Order ID: '+refParam+'\n\nWhat happened: ';
@@ -156,8 +156,8 @@ if(form){
  window.addEventListener('pagehide',event=>{if(!busy&&!event.persisted)files.forEach(discard);for(const entry of files)if(entry.url)URL.revokeObjectURL(entry.url);});
  form.addEventListener('submit',async event=>{
   event.preventDefault();if(busy||selecting||waiting()||!form.reportValidity())return;
-  const payload={name:form.elements.name.value.trim(),email:form.elements.email.value.trim(),topic:form.elements.topic.value,message:form.elements.message.value.trim(),consent:form.elements.consent.checked,website:form.elements.website.value};
-  if(payload.message.length<10){announce('Please write at least 10 characters so we can help.',true);form.elements.message.focus();return;}
+  const payload={name:form.elements.name.value.trim(),email:form.elements.email.value.trim(),topic:form.elements.topic.value==='mcp'?'general':form.elements.topic.value,message:(form.elements.topic.value==='mcp'&&form.elements.message.value.trim().length<=3960?'[Wrapline MCP for Maya] ':'')+form.elements.message.value.trim(),consent:form.elements.consent.checked,website:form.elements.website.value};
+  if(form.elements.message.value.trim().length<10){announce('Please write at least 10 characters so we can help.',true);form.elements.message.focus();return;}
   const endpoint=window.AJOY_CONFIG?.sheetUrl;if(!endpoint){announce('The contact service is unavailable. Please try again later.',true);return;}
   const controls=[...form.elements].filter(el=>el!==submit),disabled=controls.map(el=>el.disabled);
   busy=true;submit.disabled=true;controls.forEach(el=>el.disabled=true);form.setAttribute('aria-busy','true');clearReceipt();setSend('sending','Sending your message');art.removeAttribute('data-typing');form.removeAttribute('data-typing');clearTimeout(typingTimer);announce(files.some(f=>!f.receipt&&/uploading|queued/.test(f.row?.dataset.state))?'Finishing your uploads…':'Sending your message…');

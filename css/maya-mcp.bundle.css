@@ -2163,6 +2163,39 @@ html[data-theme=dark] .mm-foot{background:#17181C}
 /* the coffee pop-up and the back-to-top button share the bottom-right corner: the button steps up while the pop-up is on screen */
 body:has(.coffee[data-state=in],.coffee[data-state=idle]) .mm-top{bottom:154px;transition:opacity .5s var(--out),transform .6s var(--out),bottom .6s var(--out)}
 .mm-top{transition:opacity .5s var(--out),transform .6s var(--out),bottom .6s var(--out)}
+
+/* ---------- v1.1.6: two downloads, new scenes, questions ---------- */
+.mm-other{margin:0;font-size:14px;color:var(--mute)}
+.mm-other a{color:var(--ink);font-weight:600;background:linear-gradient(currentColor,currentColor) 0 100%/100% 1.5px no-repeat;padding-bottom:2px;transition:background-size .5s var(--out),opacity .3s}
+.mm-other a:hover{background-size:0 1.5px;background-position:100% 100%}
+.mm-note a{color:var(--ink);font-weight:600;text-decoration:underline;text-underline-offset:3px}
+.mm-note.mm-warn a{color:#1A1405}
+.mm-qa{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.mm-q{background:var(--card);border-radius:24px;padding:28px 30px 30px;transition:transform .6s var(--out)}
+.mm-q h3{font-size:clamp(19px,1.8vw,22px);letter-spacing:-.025em;line-height:1.2;margin:0 0 12px;color:var(--ink)}
+.mm-q p{margin:0;font-size:15.5px;line-height:1.65;color:var(--mute)}
+.mm-q code{font-size:.86em;background:var(--t07);padding:2px 7px;border-radius:5px;word-break:break-word}
+.mm-q b{font-weight:600;color:var(--ink)}
+@media(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){.mm-js .mm-q[data-mm].in{transition:transform .7s var(--out),opacity .3s;transition-delay:0s}.mm-q:hover{transform:translateY(-5px)}}
+@media(max-width:860px){.mm-qa{grid-template-columns:1fr}}
+@media(max-width:700px){.mm-q{padding:22px 22px 24px}}
+/* setup scene */
+.mm-stage .g-setup{position:absolute;inset:calc(var(--u)*4.2) 0 0 0;padding:calc(var(--u)*3.6) calc(var(--u)*4.4);display:flex;flex-direction:column;gap:calc(var(--u)*1.8);color:#E8EBF0}
+.mm-stage .g-ln{margin:0;display:flex;align-items:center;gap:calc(var(--u)*1.4);font-size:calc(var(--u)*2.3);opacity:0}
+.mm-stage .g-ln::before{content:"";width:calc(var(--u)*1.8);height:calc(var(--u)*1.8);border-radius:50%;background:#2FBF71;flex:none}
+.mm-stage .g-done{margin-top:auto;align-self:flex-start;padding:calc(var(--u)*1.2) calc(var(--u)*2.6);border-radius:999px;background:#2FBF71;color:#06210F;font-weight:700;font-size:calc(var(--u)*2.1);opacity:0}
+.g-sc2.on .g-ln{animation:mmin .7s var(--out) var(--d) both}
+.g-sc2.on .g-done{animation:mmpop .7s var(--out) 4.3s both}
+/* restart scene */
+.mm-stage .g-apps{position:absolute;inset:calc(var(--u)*4.2) 0 calc(var(--u)*7) 0;display:flex;align-items:center;justify-content:center;gap:calc(var(--u)*3)}
+.mm-stage .g-app{width:calc(var(--u)*14);height:calc(var(--u)*14);border-radius:calc(var(--u)*3.4);display:grid;place-items:center;color:#fff;font-size:calc(var(--u)*2.1);position:relative}
+.mm-stage .g-a1{background:#C6613F}.mm-stage .g-a2{background:#10A37F}.mm-stage .g-a3{background:#2C6E8F}
+.mm-stage .g-cap{position:absolute;left:0;right:0;bottom:calc(var(--u)*2.6);text-align:center;font-size:calc(var(--u)*2.1);font-weight:600;color:#3A3730;opacity:0}
+.g-sc3.on .g-app{animation:mmq 4.8s var(--out) var(--d) both}
+.g-sc3.on .g-cap{animation:mmin .7s var(--out) .5s both}
+@keyframes mmq{0%{opacity:0;transform:scale(.86)}12%,32%{opacity:1;transform:none}46%,62%{opacity:.18;transform:scale(.9)}78%,100%{opacity:1;transform:none}}
+
+.mm-cta [hidden]{display:none!important}
 /* coffee.css */
 /* "Buy me a coffee" pop-up. A little mug swoops in along an arc, lands with a bounce, and then floats.
    Only transform and opacity animate. Shown on the download, thank-you and tool pages (never the landing page). */

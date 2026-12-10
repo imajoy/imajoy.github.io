@@ -348,3 +348,7 @@ html[data-theme=dark] .mm-foot{background:#17181C}
 .mm-list2 button:not(.cur2):hover{background:var(--line)}
 .mm-hero-clip:hover{transition:transform .6s var(--out),border-radius .6s var(--out);border-radius:clamp(26px,4vw,52px)}
 }
+
+/* the coffee pop-up and the back-to-top button share the bottom-right corner: the button steps up while the pop-up is on screen */
+body:has(.coffee[data-state=in],.coffee[data-state=idle]) .mm-top{bottom:154px;transition:opacity .5s var(--out),transform .6s var(--out),bottom .6s var(--out)}
+.mm-top{transition:opacity .5s var(--out),transform .6s var(--out),bottom .6s var(--out)}

@@ -3,7 +3,7 @@
 import fs from 'node:fs';
 const bundles={
  'css/landing.bundle.css':['style','polish','account','account-v2','mood-orb','studio','site-interactions','mobile','skeleton','hover-fx','transitions','pill-home','premium','no-numbers','popup-blur','btn-motion','tool-explainer','landing','home-mcp'],
- 'css/maya-mcp.bundle.css':['style','studio','account','account-v2','mood-orb','site-interactions','mobile','scroll-fx','pill-drop','hover-fx','transitions','skeleton','pill-home','billing-reveal','premium','maya-mcp','no-numbers',['touch-feel','(hover:none) and (pointer:coarse)'],'popup-blur','btn-motion']
+ 'css/maya-mcp.bundle.css':['style','studio','account','account-v2','mood-orb','site-interactions','mobile','scroll-fx','pill-drop','hover-fx','transitions','skeleton','pill-home','billing-reveal','premium','maya-mcp','coffee','no-numbers',['touch-feel','(hover:none) and (pointer:coarse)'],'popup-blur','btn-motion']
 };
 for(const [out,files] of Object.entries(bundles)){
  const text=files.map(f=>{const [n,media]=Array.isArray(f)?f:[f];

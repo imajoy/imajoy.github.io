@@ -1870,7 +1870,7 @@ code{font-family:var(--mono)}
 .mm-rows{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
 .mm-row{background:var(--card);padding:30px 28px 32px;display:flex;flex-direction:column;gap:18px}
 .mm-row h3{font-size:clamp(21px,2vw,26px);letter-spacing:-.03em;line-height:1.15;margin:0;color:var(--ink)}
-.mm-fig-wide{margin:56px 0 0}
+.mm-fig.mm-fig-wide{margin:64px 0 0}
 .mm-fig-wide figcaption{text-align:center;margin-top:18px}
 
 /* ---------- why choose: ink panel ---------- */

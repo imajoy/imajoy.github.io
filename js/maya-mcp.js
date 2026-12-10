@@ -19,12 +19,11 @@
   document.querySelectorAll('.mm-actions .btn').forEach(dl=>{const zone=dl.parentElement;
    zone.addEventListener('pointermove',e=>{const r=dl.getBoundingClientRect();if(!r.width)return;const x=e.clientX-(r.left+r.width/2),y=e.clientY-(r.top+r.height/2);if(Math.hypot(x,y)>150){dl.style.translate='';return;}dl.style.translate=(x*.22).toFixed(1)+'px '+(y*.3).toFixed(1)+'px';});
    zone.addEventListener('pointerleave',()=>{dl.style.translate='';});});})();
- // two downloads: the visitor's computer gets the main button, the other is a small link (both are in the page; only the shown one changes)
+ // two downloads: the visitor's computer gets the main button, the other is a lighter button next to it (both always show)
  (()=>{const ua=navigator.userAgent||'',pf=(navigator.userAgentData&&navigator.userAgentData.platform)||navigator.platform||'';
   const mac=(/Mac/i.test(pf)||/Macintosh/i.test(ua))&&!(navigator.maxTouchPoints>1&&/iPad|iPhone/i.test(ua+pf));
   const main=mac?'mac':'win',alt=mac?'win':'mac';
-  document.querySelectorAll('.mm-actions [data-os]').forEach(e=>{e.hidden=e.dataset.os!==main;});
-  document.querySelectorAll('.mm-other [data-other]').forEach(e=>{e.hidden=e.dataset.other!==alt;});
+  document.querySelectorAll('.mm-actions [data-os]').forEach(e=>{e.hidden=false;const m=e.dataset.os===main;e.classList.toggle('btn-dark',m);e.classList.toggle('btn-light',!m);e.style.order=m?0:1;});
   const L={win:{zip:'Wrapline_MCP_for_Maya_Windows.zip',start:'1_START_HERE_Windows.bat',rm:'Remove_Windows.bat'},mac:{zip:'Wrapline_MCP_for_Maya_Mac.zip',start:'1_START_HERE_Mac.command',rm:'Remove_Mac.command'}}[main];
   document.querySelectorAll('[data-os-zip]').forEach(e=>e.textContent=L.zip);
   document.querySelectorAll('[data-os-start]').forEach(e=>e.textContent=L.start);

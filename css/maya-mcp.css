@@ -354,9 +354,6 @@ body:has(.coffee[data-state=in],.coffee[data-state=idle]) .mm-top{bottom:154px;t
 .mm-top{transition:opacity .5s var(--out),transform .6s var(--out),bottom .6s var(--out)}
 
 /* ---------- v1.1.6: two downloads, new scenes, questions ---------- */
-.mm-other{margin:0;font-size:14px;color:var(--mute)}
-.mm-other a{color:var(--ink);font-weight:600;background:linear-gradient(currentColor,currentColor) 0 100%/100% 1.5px no-repeat;padding-bottom:2px;transition:background-size .5s var(--out),opacity .3s}
-.mm-other a:hover{background-size:0 1.5px;background-position:100% 100%}
 .mm-note a{color:var(--ink);font-weight:600;text-decoration:underline;text-underline-offset:3px}
 .mm-note.mm-warn a{color:#1A1405}
 .mm-qa{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
@@ -384,4 +381,4 @@ body:has(.coffee[data-state=in],.coffee[data-state=idle]) .mm-top{bottom:154px;t
 .g-sc3.on .g-cap{animation:mmin .7s var(--out) .5s both}
 @keyframes mmq{0%{opacity:0;transform:scale(.86)}12%,32%{opacity:1;transform:none}46%,62%{opacity:.18;transform:scale(.9)}78%,100%{opacity:1;transform:none}}
 
-.mm-cta [hidden]{display:none!important}
+

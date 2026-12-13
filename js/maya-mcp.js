@@ -7,7 +7,13 @@
   const sel='.mm-q,.mm-facts>div,.mm-note,.mm-sh,.mm-guide,.mm-row,.mm-pc,.mm-good,.mm-pv>div,.mm-steps>li,.mm-fig-wide';
   const els=[...document.querySelectorAll(sel)];
   // headings: words rise out of a mask, one after another
-  document.querySelectorAll('.mm-sh h2').forEach(h=>{const t=h.textContent.trim().split(/\s+/);h.setAttribute('aria-label',t.join(' '));h.innerHTML=t.map((w,i)=>'<span class="mm-w" aria-hidden="true"><span style="--i:'+i+'">'+w+'</span></span>').join(' ');});
+  // heading words rise in one by one; once shown (or when a language is chosen) they go back to plain text so the page translator sees whole sentences and keeps each heading on one line
+  const plain=h=>{if(!h.querySelector('.mm-w'))return;h.textContent=h.getAttribute('aria-label')||h.textContent;h.removeAttribute('aria-label');};
+  const heads=[...document.querySelectorAll('.mm-sh h2')];
+  if((document.documentElement.lang||'en').slice(0,2)==='en'){
+   heads.forEach(h=>{const t=h.textContent.trim().split(/\s+/);h.setAttribute('aria-label',t.join(' '));h.innerHTML=t.map((w,i)=>'<span class="mm-w" aria-hidden="true"><span style="--i:'+i+'">'+w+'</span></span>').join(' ');});
+   if('IntersectionObserver' in window){const hio=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){hio.unobserve(en.target);setTimeout(()=>plain(en.target),2200);}}),{threshold:.2});heads.forEach(h=>hio.observe(h));}
+   if(window.AjoyLang&&AjoyLang.onChange)AjoyLang.onChange(()=>heads.forEach(plain));}
   els.forEach(e=>{e.dataset.mm='';const sib=[...e.parentElement.children].filter(c=>c.matches(sel));e.style.setProperty('--d',Math.min(sib.indexOf(e),5)*90+'ms');});
   root.classList.add('mm-js');
   const io=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){en.target.classList.add('in');io.unobserve(en.target);}}),{rootMargin:'0px 0px -8% 0px',threshold:.08});

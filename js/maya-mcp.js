@@ -56,6 +56,21 @@
   if(!window.fetch)return;
   const ac=window.AbortController?new AbortController():null,tm=setTimeout(()=>ac&&ac.abort(),5000);
   fetch(URL_,ac?{signal:ac.signal}:{}).then(r=>r.ok?r.json():Promise.reject()).then(d=>{clearTimeout(tm);const o=clean(d);if(!o)return;apply(o);try{localStorage.setItem(KEY,JSON.stringify({t:Date.now(),d:d}));}catch(e){}}).catch(()=>{});})();
+ // 3D scroll: each section and the dark panel tilt up out of depth as they come into view, then sit flat (nothing stays transformed once settled)
+ (()=>{if(reduce)return;const items=[...document.querySelectorAll('.mm-main .mm-sec,.mm-main .mm-band>.mm-wrap,.mm-main .mm-foot')].map(el=>({el,y:0,h:0,p:-1}));if(!items.length)return;
+  let vh=innerHeight,small=innerWidth<=700,raf=0;
+  const measure=()=>{vh=innerHeight;small=innerWidth<=700;items.forEach(it=>{it.el.style.transform='';it.p=-1;const r=it.el.getBoundingClientRect();it.y=r.top+scrollY;it.h=r.height;});draw();};
+  const ease=t=>1-Math.pow(1-t,3);
+  function draw(){raf=0;const sy=scrollY,amp=small?5:9,depth=small?50:90,span=vh*.6,atEnd=sy>=document.documentElement.scrollHeight-vh-6;
+   items.forEach(it=>{const t=atEnd?1:Math.max(0,Math.min(1,(sy+vh*.97-it.y)/span)),p=t>=1?1:Math.round(ease(t)*1000)/1000;if(p===it.p)return;it.p=p;
+    if(p>=1){it.el.style.transform='';it.el.style.transformOrigin='';return;}
+    it.el.style.transformOrigin='50% 0';it.el.style.transform='perspective(1400px) translate3d(0,0,'+(-(1-p)*depth).toFixed(1)+'px) rotateX('+((1-p)*amp).toFixed(2)+'deg)';});}
+  const tick=()=>{if(!raf)raf=requestAnimationFrame(draw);};
+  addEventListener('scroll',tick,{passive:true});
+  let rt=0;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(measure,150);},{passive:true});
+  addEventListener('load',()=>setTimeout(measure,300));if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>setTimeout(measure,100));
+  if(window.ResizeObserver){let last=document.body.scrollHeight;new ResizeObserver(()=>{const h=document.body.scrollHeight;if(Math.abs(h-last)>40){last=h;clearTimeout(rt);rt=setTimeout(measure,200);}}).observe(document.body);}
+  measure();})();
  // clip tilt (mouse only)
  const art=document.querySelector('.mm-theater'),tilt=document.querySelector('.mm-hero-clip');
  if(art&&tilt&&!reduce&&matchMedia('(hover:hover) and (pointer:fine)').matches){

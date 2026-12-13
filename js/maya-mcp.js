@@ -58,15 +58,19 @@
   if(!window.fetch)return;
   const ac=window.AbortController?new AbortController():null,tm=setTimeout(()=>ac&&ac.abort(),5000);
   fetch(URL_,ac?{signal:ac.signal}:{}).then(r=>r.ok?r.json():Promise.reject()).then(d=>{clearTimeout(tm);const o=clean(d);if(!o)return;apply(o);try{localStorage.setItem(KEY,JSON.stringify({t:Date.now(),d:d}));}catch(e){}}).catch(()=>{});})();
- // 3D scroll: each section and the dark panel tilt up out of depth as they come into view, then sit flat (nothing stays transformed once settled)
- (()=>{if(reduce)return;const items=[...document.querySelectorAll('.mm-main .mm-sec,.mm-main .mm-band>.mm-wrap,.mm-main .mm-foot')].map(el=>({el,y:0,h:0,p:-1}));if(!items.length)return;
+ // 3D scroll: sections tilt up out of depth as they arrive and lean back as they leave; the video panel tips away as you scroll past it. Everything is flat again whenever it sits in the middle of the screen
+ (()=>{if(reduce)return;const items=[...document.querySelectorAll('.mm-main .mm-sec,.mm-main .mm-band>.mm-wrap,.mm-main .mm-foot,.mm-main .mm-tilt')].map(el=>({el,y:0,h:0,k:'',hero:el.classList.contains('mm-tilt')}));if(!items.length)return;
   let vh=innerHeight,small=innerWidth<=700,raf=0;
-  const measure=()=>{vh=innerHeight;small=innerWidth<=700;items.forEach(it=>{it.el.style.transform='';it.p=-1;const r=it.el.getBoundingClientRect();it.y=r.top+scrollY;it.h=r.height;});draw();};
-  const ease=t=>1-Math.pow(1-t,3);
-  function draw(){raf=0;const sy=scrollY,amp=small?5:9,depth=small?50:90,span=vh*.6,atEnd=sy>=document.documentElement.scrollHeight-vh-6;
-   items.forEach(it=>{const t=atEnd?1:Math.max(0,Math.min(1,(sy+vh*.97-it.y)/span)),p=t>=1?1:Math.round(ease(t)*1000)/1000;if(p===it.p)return;it.p=p;
-    if(p>=1){it.el.style.transform='';it.el.style.transformOrigin='';return;}
-    it.el.style.transformOrigin='50% 0';it.el.style.transform='perspective(1400px) translate3d(0,0,'+(-(1-p)*depth).toFixed(1)+'px) rotateX('+((1-p)*amp).toFixed(2)+'deg)';});}
+  const measure=()=>{vh=innerHeight;small=innerWidth<=700;items.forEach(it=>{it.el.style.transform='';it.k='';const r=it.el.getBoundingClientRect();it.y=r.top+scrollY;it.h=r.height;});draw();};
+  const ease=t=>t*t*(3-2*t),clamp=t=>Math.max(0,Math.min(1,t)),r1=v=>Math.round(v*100)/100;
+  function draw(){raf=0;const sy=scrollY,doc=document.documentElement.scrollHeight,atEnd=sy>=doc-vh-6,amp=small?10:18,depth=small?80:170,out=small?6:11;
+   items.forEach(it=>{let rx=0,tz=0,sc=1,org='50% 0',on=false;
+    if(it.hero){const u=clamp((sy-it.y*.2)/(vh*.9));if(u>0){on=true;org='50% 100%';const e=ease(u);rx=-e*out*1.4;tz=-e*depth*.45;sc=1-e*.05;}}
+    else{const t=atEnd?1:clamp((sy+vh*1.02-it.y)/(vh*.95));if(t<1){on=true;const e=ease(t);rx=(1-e)*amp;tz=-(1-e)*depth;sc=1-(1-e)*.05;}
+     else if(!atEnd){const u=clamp((sy+vh*.35-(it.y+it.h))/(vh*.65));if(u>0){on=true;org='50% 100%';const e=ease(u);rx=-e*out;tz=-e*depth*.4;sc=1-e*.04;}}}
+    const k=on?r1(rx)+'|'+Math.round(tz)+'|'+r1(sc)+'|'+org:'';if(k===it.k)return;it.k=k;
+    if(!on){it.el.style.transform='';it.el.style.transformOrigin='';return;}
+    it.el.style.transformOrigin=org;it.el.style.transform='perspective(1300px) translate3d(0,0,'+Math.round(tz)+'px) rotateX('+r1(rx)+'deg) scale('+r1(sc)+')';});}
   const tick=()=>{if(!raf)raf=requestAnimationFrame(draw);};
   addEventListener('scroll',tick,{passive:true});
   let rt=0;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(measure,150);},{passive:true});

@@ -8,6 +8,11 @@
   const els=[...document.querySelectorAll(sel)];
   // headings: words rise out of a mask, one after another
   // headings fade up with their section as plain text, so the page translator always sees whole sentences and every heading stays on one line
+  // in other languages a heading can come out longer than in English: keep it on one line by shrinking its size only as much as needed
+  (()=>{const hs=[...document.querySelectorAll('.mm-sh h2')];let t=0;
+   const fit=()=>{const en=(document.documentElement.lang||'en').slice(0,2)==='en';hs.forEach(h=>{h.style.fontSize='';h.style.whiteSpace='';if(en)return;h.style.whiteSpace='nowrap';const box=h.parentElement.clientWidth;let fs=parseFloat(getComputedStyle(h).fontSize);while(h.scrollWidth>box+1&&fs>12){fs-=1;h.style.fontSize=fs+'px';}});};
+   const later=()=>{clearTimeout(t);t=setTimeout(fit,250);setTimeout(fit,1800);setTimeout(fit,4500);};
+   if(window.AjoyLang&&AjoyLang.onChange)AjoyLang.onChange(later);addEventListener('resize',later,{passive:true});later();})();
   els.forEach(e=>{e.dataset.mm='';const sib=[...e.parentElement.children].filter(c=>c.matches(sel));e.style.setProperty('--d',Math.min(sib.indexOf(e),5)*90+'ms');});
   root.classList.add('mm-js');
   const io=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){en.target.classList.add('in');io.unobserve(en.target);}}),{rootMargin:'0px 0px -8% 0px',threshold:.08});

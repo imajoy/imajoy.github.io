@@ -2203,6 +2203,12 @@ body:has(.coffee[data-state=in],.coffee[data-state=idle]) .mm-top{bottom:154px;t
 .mm-rel{display:inline-block;margin-top:22px;font-size:14px;font-weight:600;color:var(--ink);text-decoration:underline;text-underline-offset:3px;transition:opacity .3s}.mm-rel:hover{opacity:.6}
 .mm-theater{order:0;margin-bottom:44px}
 @media(max-width:700px){.mm-theater{margin-bottom:32px}}
+/* video showcase: a lit stage around the recording, soft layered depth, no hard black slab */
+.mm-tilt{padding:clamp(8px,1.5vw,20px);background:linear-gradient(180deg,var(--card),color-mix(in srgb,var(--card) 82%,var(--bg)));border:1px solid var(--line);border-radius:clamp(28px,4.6vw,60px);box-shadow:0 1px 0 rgba(255,255,255,.7) inset,0 2px 6px rgba(14,18,32,.05),0 24px 48px -20px rgba(14,18,32,.22),0 64px 110px -50px rgba(14,18,32,.38)}
+.mm-hero-clip{box-shadow:0 0 0 1px rgba(255,255,255,.05) inset,0 10px 30px -12px rgba(14,18,32,.55)}
+.mm-hero-clip::after{content:"";position:absolute;inset:0;pointer-events:none;border-radius:inherit;background:linear-gradient(180deg,rgba(255,255,255,.07),transparent 18%,transparent 82%,rgba(0,0,0,.18))}
+.mm-theater{margin-top:56px}
+@media(max-width:700px){.mm-theater{margin-top:36px}.mm-tilt{padding:7px;border-radius:26px}}
 /* coffee.css */
 /* "Buy me a coffee" pop-up. A little mug swoops in along an arc, lands with a bounce, and then floats.
    Only transform and opacity animate. Shown on the download, thank-you and tool pages (never the landing page). */

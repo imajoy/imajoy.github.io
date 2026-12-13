@@ -2201,8 +2201,8 @@ body:has(.coffee[data-state=in],.coffee[data-state=idle]) .mm-top{bottom:154px;t
 #download .mm-row .btn{margin-top:auto;align-self:flex-start;white-space:nowrap}
 #download .mm-row .mm-list{margin-bottom:26px}
 .mm-rel{display:inline-block;margin-top:22px;font-size:14px;font-weight:600;color:var(--ink);text-decoration:underline;text-underline-offset:3px;transition:opacity .3s}.mm-rel:hover{opacity:.6}
-.mm-hrow+#download{margin:64px 0 0}
-@media(max-width:700px){.mm-hrow+#download{margin:44px 0 0}}
+.mm-theater{order:0;margin-bottom:44px}
+@media(max-width:700px){.mm-theater{margin-bottom:32px}}
 /* coffee.css */
 /* "Buy me a coffee" pop-up. A little mug swoops in along an arc, lands with a bounce, and then floats.
    Only transform and opacity animate. Shown on the download, thank-you and tool pages (never the landing page). */

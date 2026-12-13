@@ -25,6 +25,7 @@
   const main=mac?'mac':'win',alt=mac?'win':'mac';
   document.querySelectorAll('.mm-actions [data-os]').forEach(e=>{e.hidden=false;const m=e.dataset.os===main;e.classList.toggle('btn-dark',m);e.classList.toggle('btn-light',!m);e.style.order=m?0:1;});
   const L={win:{zip:'Wrapline_MCP_for_Maya_Windows.zip',start:'1_START_HERE_Windows.bat',rm:'Remove_Windows.bat'},mac:{zip:'Wrapline_MCP_for_Maya_Mac.zip',start:'1_START_HERE_Mac.command',rm:'Remove_Mac.command'}}[main];
+  document.querySelectorAll('[data-os-unzip]').forEach(e=>e.textContent=main==='mac'?'Double-click the zip to unzip it.':'Right-click the zip and choose Extract All.');
   document.querySelectorAll('[data-os-zip]').forEach(e=>e.textContent=L.zip);
   document.querySelectorAll('[data-os-start]').forEach(e=>e.textContent=L.start);
   document.querySelectorAll('[data-os-remove]').forEach(e=>e.textContent=L.rm);})();

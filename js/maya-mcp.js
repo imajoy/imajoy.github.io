@@ -46,12 +46,14 @@
   function apply(o){
    if(o.version)document.querySelectorAll('[data-mcp-v]').forEach(e=>{if(e.textContent!==o.version)e.textContent=o.version;});
    if(o.updated){const t=new Date(o.updated+'T00:00:00Z'),txt='Updated '+t.toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric',timeZone:'UTC'});document.querySelectorAll('[data-mcp-date]').forEach(e=>{if(e.textContent!==txt)e.textContent=txt;});}
-   document.querySelectorAll('[data-mcp-dl]').forEach(a=>{const u=o[a.dataset.mcpDl];if(u&&a.getAttribute('href')!==u)a.setAttribute('href',u);});
+   document.querySelectorAll('[data-mcp-dl]').forEach(a=>{const u=o[a.dataset.mcpDl];if(u&&a.dataset.url!==u)a.dataset.url=u;});
    const rl=document.querySelector('[data-mcp-release]');if(rl&&o.release&&rl.getAttribute('href')!==o.release)rl.setAttribute('href',o.release);
    const ul=document.querySelector('[data-mcp-new]');
    if(ul&&o.whatsNew.length){const now=[...ul.children].map(li=>li.textContent.trim());
     if(now.length!==o.whatsNew.length||now.some((t,i)=>t!==o.whatsNew[i])){const fr=document.createDocumentFragment();o.whatsNew.forEach(t=>{const li=document.createElement('li');li.textContent=t;fr.appendChild(li);});ul.replaceChildren(fr);}}}
-  let cached=null;try{cached=JSON.parse(localStorage.getItem(KEY)||'null');}catch(e){}
+   // download buttons carry their address in data-url (no link address shows on hover); a click starts the download
+  document.addEventListener('click',e=>{const bt=e.target.closest&&e.target.closest('[data-mcp-dl]');if(!bt)return;const u=bt.dataset.url;if(u&&u.indexOf(OK)===0)location.assign(u);});
+ let cached=null;try{cached=JSON.parse(localStorage.getItem(KEY)||'null');}catch(e){}
   if(cached&&cached.d&&Date.now()-cached.t<TTL){apply(clean(cached.d)||{whatsNew:[]});return;}
   if(!window.fetch)return;
   const ac=window.AbortController?new AbortController():null,tm=setTimeout(()=>ac&&ac.abort(),5000);

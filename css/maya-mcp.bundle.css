@@ -2209,6 +2209,21 @@ body:has(.coffee[data-state=in],.coffee[data-state=idle]) .mm-top{bottom:154px;t
 .mm-hero-clip::after{content:"";position:absolute;inset:0;pointer-events:none;border-radius:inherit;background:linear-gradient(180deg,rgba(255,255,255,.07),transparent 18%,transparent 82%,rgba(0,0,0,.18))}
 .mm-theater{margin-top:56px}
 @media(max-width:700px){.mm-theater{margin-top:36px}.mm-tilt{padding:7px;border-radius:26px}}
+/* 3D scroll, driven by the browser's own scroll timeline (runs on the compositor, so it follows the scroll exactly and never stutters).
+   Browsers without it use the script version in maya-mcp.js. */
+@supports (animation-timeline:view()){
+@media (prefers-reduced-motion:no-preference){
+@keyframes mm3-in{from{transform:perspective(1300px) translate3d(0,0,-170px) rotateX(18deg) scale(.95);transform-origin:50% 0}to{transform:perspective(1300px) translate3d(0,0,0) rotateX(0) scale(1);transform-origin:50% 0}}
+@keyframes mm3-out{from{transform:perspective(1300px) translate3d(0,0,0) rotateX(0) scale(1);transform-origin:50% 100%}to{transform:perspective(1300px) translate3d(0,0,-70px) rotateX(-10deg) scale(.96);transform-origin:50% 100%}}
+@keyframes mm3-away{from{transform:perspective(1300px) translate3d(0,0,0) rotateX(0) scale(1);transform-origin:50% 100%}to{transform:perspective(1300px) translate3d(0,0,-85px) rotateX(-14deg) scale(.95);transform-origin:50% 100%}}
+.mm-main .mm-sec,.mm-main .mm-band>.mm-wrap,.mm-main .mm-foot{animation:mm3-in linear backwards,mm3-out linear forwards;animation-timeline:view(),view();animation-range:cover 0px cover 85vh,cover calc(100% - 55vh) cover 100%}
+.mm-main .mm-foot,.mm-main #privacy,.mm-main #remove,.mm-main .mm-sec:last-of-type{animation:mm3-in linear backwards;animation-timeline:view();animation-range:cover 0px cover 30vh}
+.mm-main .mm-tilt{animation:mm3-away linear forwards;animation-timeline:view();animation-range:exit 0% exit 100%}
+@media(max-width:700px){
+@keyframes mm3-in{from{transform:perspective(1300px) translate3d(0,0,-80px) rotateX(10deg) scale(.97);transform-origin:50% 0}to{transform:perspective(1300px) translate3d(0,0,0) rotateX(0) scale(1);transform-origin:50% 0}}
+@keyframes mm3-out{from{transform:perspective(1300px) rotateX(0) scale(1);transform-origin:50% 100%}to{transform:perspective(1300px) translate3d(0,0,-40px) rotateX(-6deg) scale(.98);transform-origin:50% 100%}}
+@keyframes mm3-away{from{transform:perspective(1300px) rotateX(0) scale(1);transform-origin:50% 100%}to{transform:perspective(1300px) translate3d(0,0,-45px) rotateX(-8deg) scale(.97);transform-origin:50% 100%}}}
+}}
 /* coffee.css */
 /* "Buy me a coffee" pop-up. A little mug swoops in along an arc, lands with a bounce, and then floats.
    Only transform and opacity animate. Shown on the download, thank-you and tool pages (never the landing page). */

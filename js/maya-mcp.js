@@ -59,7 +59,7 @@
   const ac=window.AbortController?new AbortController():null,tm=setTimeout(()=>ac&&ac.abort(),5000);
   fetch(URL_,ac?{signal:ac.signal}:{}).then(r=>r.ok?r.json():Promise.reject()).then(d=>{clearTimeout(tm);const o=clean(d);if(!o)return;apply(o);try{localStorage.setItem(KEY,JSON.stringify({t:Date.now(),d:d}));}catch(e){}}).catch(()=>{});})();
  // 3D scroll: sections tilt up out of depth as they arrive and lean back as they leave; the video panel tips away as you scroll past it. Everything is flat again whenever it sits in the middle of the screen
- (()=>{if(reduce)return;const items=[...document.querySelectorAll('.mm-main .mm-sec,.mm-main .mm-band>.mm-wrap,.mm-main .mm-foot,.mm-main .mm-tilt')].map(el=>({el,y:0,h:0,k:'',hero:el.classList.contains('mm-tilt')}));if(!items.length)return;
+ (()=>{if(reduce)return;if(window.CSS&&CSS.supports&&CSS.supports('animation-timeline:view()'))return;const items=[...document.querySelectorAll('.mm-main .mm-sec,.mm-main .mm-band>.mm-wrap,.mm-main .mm-foot,.mm-main .mm-tilt')].map(el=>({el,y:0,h:0,k:'',hero:el.classList.contains('mm-tilt')}));if(!items.length)return;
   let vh=innerHeight,small=innerWidth<=700,raf=0;
   const measure=()=>{vh=innerHeight;small=innerWidth<=700;items.forEach(it=>{it.el.style.transform='';it.k='';const r=it.el.getBoundingClientRect();it.y=r.top+scrollY;it.h=r.height;});draw();};
   const ease=t=>t*t*(3-2*t),clamp=t=>Math.max(0,Math.min(1,t)),r1=v=>Math.round(v*100)/100;

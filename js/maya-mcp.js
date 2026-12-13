@@ -29,6 +29,28 @@
   document.querySelectorAll('[data-os-zip]').forEach(e=>e.textContent=L.zip);
   document.querySelectorAll('[data-os-start]').forEach(e=>e.textContent=L.start);
   document.querySelectorAll('[data-os-remove]').forEach(e=>e.textContent=L.rm);})();
+ // release data: version, date, download links and "What's new" come from one small file on GitHub; the page already holds the same values, so nothing jumps if the file is slow or missing
+ (()=>{const URL_='https://raw.githubusercontent.com/imajoy/wrapline-maya-mcp/main/version.json',OK='https://github.com/imajoy/wrapline-maya-mcp/',KEY='mm-release-v1',TTL=5*60e3;
+  const str=(v,n)=>typeof v==='string'&&v.length>0&&v.length<=n?v.trim():'';
+  const link=v=>{const u=str(v,300);return u.indexOf(OK)===0&&!/[\s"'<>]/.test(u)?u:'';};
+  function clean(d){if(!d||typeof d!=='object')return null;const o={};
+   const ver=str(d.version,20);o.version=/^\d+\.\d+\.\d+$/.test(ver)?ver:'';
+   const up=str(d.updated,10);o.updated=/^\d{4}-\d{2}-\d{2}$/.test(up)&&!isNaN(Date.parse(up))?up:'';
+   o.windows=link(d.windows);o.mac=link(d.mac);o.release=link(d.release);
+   o.whatsNew=Array.isArray(d.whatsNew)?d.whatsNew.map(x=>str(x,260)).filter(Boolean).slice(0,14):[];return o;}
+  function apply(o){
+   if(o.version)document.querySelectorAll('[data-mcp-v]').forEach(e=>{if(e.textContent!==o.version)e.textContent=o.version;});
+   if(o.updated){const t=new Date(o.updated+'T00:00:00Z'),txt='Updated '+t.toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric',timeZone:'UTC'});document.querySelectorAll('[data-mcp-date]').forEach(e=>{if(e.textContent!==txt)e.textContent=txt;});}
+   document.querySelectorAll('[data-mcp-dl]').forEach(a=>{const u=o[a.dataset.mcpDl];if(u&&a.getAttribute('href')!==u)a.setAttribute('href',u);});
+   const rl=document.querySelector('[data-mcp-release]');if(rl&&o.release&&rl.getAttribute('href')!==o.release)rl.setAttribute('href',o.release);
+   const ul=document.querySelector('[data-mcp-new]');
+   if(ul&&o.whatsNew.length){const now=[...ul.children].map(li=>li.textContent.trim());
+    if(now.length!==o.whatsNew.length||now.some((t,i)=>t!==o.whatsNew[i])){const fr=document.createDocumentFragment();o.whatsNew.forEach(t=>{const li=document.createElement('li');li.textContent=t;fr.appendChild(li);});ul.replaceChildren(fr);}}}
+  let cached=null;try{cached=JSON.parse(localStorage.getItem(KEY)||'null');}catch(e){}
+  if(cached&&cached.d&&Date.now()-cached.t<TTL){apply(clean(cached.d)||{whatsNew:[]});return;}
+  if(!window.fetch)return;
+  const ac=window.AbortController?new AbortController():null,tm=setTimeout(()=>ac&&ac.abort(),5000);
+  fetch(URL_,ac?{signal:ac.signal}:{}).then(r=>r.ok?r.json():Promise.reject()).then(d=>{clearTimeout(tm);const o=clean(d);if(!o)return;apply(o);try{localStorage.setItem(KEY,JSON.stringify({t:Date.now(),d:d}));}catch(e){}}).catch(()=>{});})();
  // clip tilt (mouse only)
  const art=document.querySelector('.mm-theater'),tilt=document.querySelector('.mm-hero-clip');
  if(art&&tilt&&!reduce&&matchMedia('(hover:hover) and (pointer:fine)').matches){

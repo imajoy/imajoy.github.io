@@ -1853,7 +1853,7 @@ html[data-theme=dark] .pi-sk::after{background:linear-gradient(90deg,transparent
 .pi-art::before{content:"";position:absolute;inset:8% -14% 4%;border-radius:50%;background:radial-gradient(closest-side,var(--red-s),transparent);opacity:.9;z-index:0}
 .pi-phone{position:relative;z-index:1;height:100%;border-radius:42px;background:var(--card);border:9px solid var(--ink);box-shadow:0 50px 70px -36px rgba(14,18,32,.55);overflow:hidden}
 html[data-theme=dark] .pi-phone{border-color:#2A2E3A;box-shadow:0 50px 70px -34px rgba(0,0,0,.85)}
-.pi-cam{position:absolute;left:50%;top:10px;width:11px;height:11px;margin-left:-5px;border-radius:50%;background:var(--ink);z-index:2}
+.pi-cam{display:none;position:absolute;left:50%;top:10px;width:11px;height:11px;margin-left:-5px;border-radius:50%;background:var(--ink);z-index:2}
 html[data-theme=dark] .pi-cam{background:#0A0C12}
 .pi-scr{position:relative;height:100%;background:var(--bg2)}
 .pi-scr .sh{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top;opacity:0}
@@ -1953,6 +1953,8 @@ html[data-theme=dark] .pi-shot img{box-shadow:0 30px 50px -34px rgba(0,0,0,.8)}
  .pi-get{align-items:center}
  .pi-help{justify-items:start}
  .pi-art{width:min(290px,78%)}
+ .pi-tag{font-size:11.5px;padding:8px 12px}
+ .pi-tag.pa{left:-12%;top:-3.5%}.pi-tag.pb{right:-12%;bottom:-2.5%}
  .pi-sec{margin-top:112px}
 }
 @media(max-width:700px){
@@ -2012,6 +2014,36 @@ html[data-theme=dark] .pi-shot img{box-shadow:0 30px 50px -34px rgba(0,0,0,.8)}
 @media(prefers-reduced-motion:reduce){.pi-det-list article::before{transition:none}}
 
 @media(max-width:700px){.pi-shots{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* ---------- 3D scroll (browser scroll timeline, compositor-driven) and hover ---------- */
+@supports (animation-timeline:view()){
+@media (prefers-reduced-motion:no-preference){
+@keyframes pi3-in{from{transform:perspective(1300px) translate3d(0,0,-120px) rotateX(12deg) scale(.96);transform-origin:50% 0}to{transform:perspective(1300px) translate3d(0,0,0) rotateX(0) scale(1);transform-origin:50% 0}}
+@keyframes pi3-out{from{transform:perspective(1300px) rotateX(0) scale(1);transform-origin:50% 100%}to{transform:perspective(1300px) translate3d(0,0,-60px) rotateX(-8deg) scale(.97);transform-origin:50% 100%}}
+@keyframes pi3-away{from{transform:perspective(1300px) rotateX(0) scale(1);transform-origin:50% 100%}to{transform:perspective(1300px) translate3d(0,0,-80px) rotateX(-10deg) scale(.96);transform-origin:50% 100%}}
+.pi-main .pi-sec>.pi-wrap{animation:pi3-in linear backwards,pi3-out linear forwards;animation-timeline:view(),view();animation-range:cover 0px cover 80vh,cover calc(100% - 50vh) cover 100%}
+.pi-main .pi-sec:last-of-type>.pi-wrap{animation:pi3-in linear backwards;animation-timeline:view();animation-range:cover 0px cover 30vh}
+.pi-main .pi-hero .pi-hero-grid{animation:pi3-away linear forwards;animation-timeline:view();animation-range:exit 0% exit 100%}
+@media(max-width:700px){
+@keyframes pi3-in{from{transform:perspective(1300px) translate3d(0,0,-60px) rotateX(7deg) scale(.98);transform-origin:50% 0}to{transform:perspective(1300px) translate3d(0,0,0) rotateX(0) scale(1);transform-origin:50% 0}}
+@keyframes pi3-out{from{transform:perspective(1300px) rotateX(0) scale(1);transform-origin:50% 100%}to{transform:perspective(1300px) translate3d(0,0,-30px) rotateX(-4deg) scale(.99);transform-origin:50% 100%}}
+@keyframes pi3-away{from{transform:perspective(1300px) rotateX(0) scale(1);transform-origin:50% 100%}to{transform:perspective(1300px) translate3d(0,0,-40px) rotateX(-5deg) scale(.98);transform-origin:50% 100%}}}
+}}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){
+ .pi-art{perspective:1200px}
+ .pi-phone{transition:transform 1s var(--out),box-shadow 1s var(--out)}
+ .pi-art:hover .pi-phone{transform:rotateY(-9deg) rotateX(4deg) translateY(-6px)}
+ .pi-shot img{transition:transform .9s var(--out),box-shadow .9s var(--out),border-color .6s var(--out)}
+ .pi-shot:hover img{transform:translateY(-12px) scale(1.03);border-color:var(--red);box-shadow:0 44px 60px -32px rgba(14,18,32,.55)}
+ .pi-shot figcaption{transition:color .5s var(--out),transform .8s var(--out)}
+ .pi-shot:hover figcaption{color:var(--ink);transform:translateY(-6px)}
+ .pi-det-list article h3{transition:transform .8s var(--out),color .5s var(--out)}
+ .pi-det-list article:hover h3{transform:translateX(8px);color:var(--red-t)}
+ .pi-box{transition:transform .9s var(--out),border-color .6s var(--out),box-shadow .9s var(--out)}
+ .pi-box:hover{transform:translateY(-8px);border-color:var(--red);box-shadow:0 36px 50px -34px rgba(14,18,32,.35)}
+ .pi-card{transition:transform .9s var(--out),box-shadow .9s var(--out)}
+ .pi-card:hover{transform:translateY(-4px);box-shadow:0 36px 50px -36px rgba(14,18,32,.3)}
+}
 /* no-numbers.css */
 /* No decorative numbering anywhere (loaded last). Pseudo-element counters and added index labels are switched off. */
 .p3-lab,.tv-lab,.policy-number,.guide-index,.step-index{display:none!important}

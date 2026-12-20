@@ -2018,16 +2018,27 @@ html[data-theme=dark] .pi-shot img{box-shadow:0 30px 50px -34px rgba(0,0,0,.8)}
 /* ---------- 3D scroll (browser scroll timeline, compositor-driven) and hover ---------- */
 @supports (animation-timeline:view()){
 @media (prefers-reduced-motion:no-preference){
-@keyframes pi3-in{from{transform:perspective(1300px) translate3d(0,0,-120px) rotateX(12deg) scale(.96);transform-origin:50% 0}to{transform:perspective(1300px) translate3d(0,0,0) rotateX(0) scale(1);transform-origin:50% 0}}
-@keyframes pi3-out{from{transform:perspective(1300px) rotateX(0) scale(1);transform-origin:50% 100%}to{transform:perspective(1300px) translate3d(0,0,-60px) rotateX(-8deg) scale(.97);transform-origin:50% 100%}}
-@keyframes pi3-away{from{transform:perspective(1300px) rotateX(0) scale(1);transform-origin:50% 100%}to{transform:perspective(1300px) translate3d(0,0,-80px) rotateX(-10deg) scale(.96);transform-origin:50% 100%}}
-.pi-main .pi-sec>.pi-wrap{animation:pi3-in linear backwards,pi3-out linear forwards;animation-timeline:view(),view();animation-range:cover 0px cover 80vh,cover calc(100% - 50vh) cover 100%}
-.pi-main .pi-sec:last-of-type>.pi-wrap{animation:pi3-in linear backwards;animation-timeline:view();animation-range:cover 0px cover 30vh}
+@keyframes pi3-in{from{transform:perspective(1100px) translate3d(0,60px,-300px) rotateX(26deg) scale(.88);transform-origin:50% 0}to{transform:perspective(1100px) translate3d(0,0,0) rotateX(0) scale(1);transform-origin:50% 0}}
+@keyframes pi3-out{from{transform:perspective(1100px) rotateX(0) scale(1);transform-origin:50% 100%}to{transform:perspective(1100px) translate3d(0,-30px,-200px) rotateX(-18deg) scale(.9);transform-origin:50% 100%}}
+@keyframes pi3-away{from{transform:perspective(1100px) rotateX(0) rotateY(0) scale(1);transform-origin:50% 100%}to{transform:perspective(1100px) translate3d(0,0,-240px) rotateX(-20deg) scale(.86);transform-origin:50% 100%}}
+@keyframes pi3-left{from{transform:perspective(900px) translate3d(-60px,40px,-220px) rotateY(34deg) rotateX(8deg)}to{transform:perspective(900px) translate3d(0,0,0) rotateY(0) rotateX(0)}}
+@keyframes pi3-right{from{transform:perspective(900px) translate3d(60px,40px,-220px) rotateY(-34deg) rotateX(8deg)}to{transform:perspective(900px) translate3d(0,0,0) rotateY(0) rotateX(0)}}
+@keyframes pi3-rise{from{transform:perspective(900px) translate3d(0,50px,-160px) rotateX(22deg);transform-origin:50% 0}to{transform:perspective(900px) translate3d(0,0,0) rotateX(0);transform-origin:50% 0}}
+@keyframes pi3-spin{from{transform:rotateY(0) rotateX(0)}to{transform:rotateY(-24deg) rotateX(8deg) translateY(30px)}}
+.pi-main .pi-sec>.pi-wrap{animation:pi3-in linear backwards,pi3-out linear forwards;animation-timeline:view(),view();animation-range:cover 0px cover 70vh,cover calc(100% - 45vh) cover 100%}
+.pi-main .pi-sec:last-of-type>.pi-wrap{animation:pi3-in linear backwards;animation-timeline:view();animation-range:cover 0px cover 40vh}
 .pi-main .pi-hero .pi-hero-grid{animation:pi3-away linear forwards;animation-timeline:view();animation-range:exit 0% exit 100%}
+.pi-main .pi-art{animation:pi3-spin linear both;animation-timeline:view();animation-range:exit 0% exit 100%}
+.pi-main .pi-shot:nth-child(3n+1) img{animation:pi3-left linear backwards;animation-timeline:view();animation-range:entry 0% entry 90%}
+.pi-main .pi-shot:nth-child(3n+2) img{animation:pi3-rise linear backwards;animation-timeline:view();animation-range:entry 0% entry 90%}
+.pi-main .pi-shot:nth-child(3n) img{animation:pi3-right linear backwards;animation-timeline:view();animation-range:entry 0% entry 90%}
+.pi-main .pi-det-list article{animation:pi3-rise linear backwards;animation-timeline:view();animation-range:entry 0% entry 85%}
 @media(max-width:700px){
-@keyframes pi3-in{from{transform:perspective(1300px) translate3d(0,0,-60px) rotateX(7deg) scale(.98);transform-origin:50% 0}to{transform:perspective(1300px) translate3d(0,0,0) rotateX(0) scale(1);transform-origin:50% 0}}
-@keyframes pi3-out{from{transform:perspective(1300px) rotateX(0) scale(1);transform-origin:50% 100%}to{transform:perspective(1300px) translate3d(0,0,-30px) rotateX(-4deg) scale(.99);transform-origin:50% 100%}}
-@keyframes pi3-away{from{transform:perspective(1300px) rotateX(0) scale(1);transform-origin:50% 100%}to{transform:perspective(1300px) translate3d(0,0,-40px) rotateX(-5deg) scale(.98);transform-origin:50% 100%}}}
+@keyframes pi3-in{from{transform:perspective(900px) translate3d(0,40px,-200px) rotateX(20deg) scale(.92);transform-origin:50% 0}to{transform:perspective(900px) translate3d(0,0,0) rotateX(0) scale(1);transform-origin:50% 0}}
+@keyframes pi3-out{from{transform:perspective(900px) rotateX(0) scale(1);transform-origin:50% 100%}to{transform:perspective(900px) translate3d(0,-20px,-140px) rotateX(-12deg) scale(.94);transform-origin:50% 100%}}
+@keyframes pi3-away{from{transform:perspective(900px) rotateX(0) scale(1);transform-origin:50% 100%}to{transform:perspective(900px) translate3d(0,0,-160px) rotateX(-14deg) scale(.92);transform-origin:50% 100%}}
+@keyframes pi3-left{from{transform:perspective(700px) translate3d(-24px,30px,-160px) rotateY(26deg) rotateX(6deg)}to{transform:perspective(700px) translate3d(0,0,0) rotateY(0) rotateX(0)}}
+@keyframes pi3-right{from{transform:perspective(700px) translate3d(24px,30px,-160px) rotateY(-26deg) rotateX(6deg)}to{transform:perspective(700px) translate3d(0,0,0) rotateY(0) rotateX(0)}}}
 }}
 @media(hover:hover) and (prefers-reduced-motion:no-preference){
  .pi-art{perspective:1200px}

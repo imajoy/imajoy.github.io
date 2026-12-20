@@ -28,7 +28,7 @@ export function policyFor(html){
     "style-src 'self' 'unsafe-inline' "+RAZORPAY+' '+TRANSLATE,
     "img-src 'self' data: blob: https:",
     "font-src 'self' data:",
-    "connect-src 'self' https://wsadhewcmpdhojgqzstw.supabase.co https://script.google.com https://script.googleusercontent.com https://open.er-api.com https://api.country.is https://get.geojs.io https://api.postalpincode.in https://api.zippopotam.us https://translate.googleapis.com https://translate-pa.googleapis.com "+PAYPAL+' '+RAZORPAY+(/<meta name="mcp-release-data" content="on">/.test(html)?' https://raw.githubusercontent.com':''),
+    "connect-src 'self' https://wsadhewcmpdhojgqzstw.supabase.co https://script.google.com https://script.googleusercontent.com https://open.er-api.com https://api.country.is https://get.geojs.io https://api.postalpincode.in https://api.zippopotam.us https://translate.googleapis.com https://translate-pa.googleapis.com "+PAYPAL+' '+RAZORPAY+(/<meta name="mcp-release-data" content="on">/.test(html)?' https://raw.githubusercontent.com':'')+(/<meta name="gh-release-data" content="on">/.test(html)?' https://raw.githubusercontent.com https://api.github.com':''),
     /* 'self': Google's page translator opens an empty same-page frame; without it the translator stops and no language can load */
     "frame-src 'self' "+PAYPAL+' '+RAZORPAY+' https://translate.google.com',
     "media-src 'self' blob:","worker-src 'self' blob:","manifest-src 'self'",

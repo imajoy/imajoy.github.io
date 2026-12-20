@@ -2044,6 +2044,9 @@ html[data-theme=dark] .pi-shot img{box-shadow:0 30px 50px -34px rgba(0,0,0,.8)}
  .pi-card{transition:transform .9s var(--out),box-shadow .9s var(--out)}
  .pi-card:hover{transform:translateY(-4px);box-shadow:0 36px 50px -36px rgba(14,18,32,.3)}
 }
+
+.pi-art img,.pi-shot img{pointer-events:none;-webkit-user-drag:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+.pi-art,.pi-shot,.pi-dl{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
 /* no-numbers.css */
 /* No decorative numbering anywhere (loaded last). Pseudo-element counters and added index labels are switched off. */
 .p3-lab,.tv-lab,.policy-number,.guide-index,.step-index{display:none!important}

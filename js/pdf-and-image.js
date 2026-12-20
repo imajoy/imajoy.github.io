@@ -176,4 +176,9 @@
  }
  if(root.classList.contains('pg-ready')||!document.getElementById('pg-skel'))start();
  else{let go=false;const once=()=>{if(go)return;go=true;start();};document.addEventListener('ajoy:page-shown',once,{once:true});setTimeout(once,6000);}
+ /* No right-click menu, drag-out or long-press save on the app pictures and the download button. */
+ (()=>{const hit=t=>t&&t.closest&&t.closest('.pi-art,.pi-shot,.pi-dl,.pi-main img');
+  document.addEventListener('contextmenu',e=>{if(hit(e.target))e.preventDefault();},true);
+  document.addEventListener('dragstart',e=>{if(hit(e.target))e.preventDefault();},true);
+  document.querySelectorAll('.pi-main img').forEach(i=>{i.draggable=false;});})();
 })();

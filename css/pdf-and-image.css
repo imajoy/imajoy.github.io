@@ -37,61 +37,47 @@ html[data-theme=dark] .pi-sk::after{background:linear-gradient(90deg,transparent
 @media(prefers-reduced-motion:no-preference){.pi-sk::after{animation:pi-sweep 1.9s cubic-bezier(.45,0,.2,1) infinite}}
 @keyframes pi-sweep{to{transform:translateX(100%)}}
 
-/* ---------- hero art: a PDF page turning into a photo ---------- */
-.pi-art{position:relative;justify-self:center;width:min(460px,100%);aspect-ratio:1/1.02;perspective:1200px}
-.pi-art .pi-sheet{position:absolute;border-radius:26px;background:var(--card);border:1px solid var(--line);box-shadow:0 40px 70px -36px rgba(14,18,32,.4),0 2px 0 rgba(255,255,255,.5) inset}
-html[data-theme=dark] .pi-art .pi-sheet{box-shadow:0 40px 70px -34px rgba(0,0,0,.8)}
-.pi-sheet.pdf{left:2%;top:4%;width:62%;height:74%;transform:rotate(-7deg) translateZ(0);padding:9% 8%;display:flex;flex-direction:column;gap:11px}
-.pi-sheet.pdf .tag{align-self:flex-start;padding:5px 11px;border-radius:8px;background:var(--red);color:#fff;font:700 12px/1 ui-monospace,Menlo,Consolas,monospace;letter-spacing:.1em}
-.pi-sheet.pdf .ln{height:9px;border-radius:5px;background:var(--t07)}
-.pi-sheet.pdf .ln.s{width:62%}.pi-sheet.pdf .ln.m{width:84%}
-.pi-sheet.pdf .ln.r{background:var(--red-s2);width:46%;margin-top:6px}
-.pi-sheet.pdf .fold{position:absolute;right:0;top:0;width:56px;height:56px;border-top-right-radius:26px;background:linear-gradient(225deg,var(--bg) 50%,var(--line) 50%)}
-.pi-outs{position:absolute;right:0;bottom:2%;width:58%;height:60%;transform:rotate(6deg) translateZ(0)}
-.pi-sheet.o{inset:0;width:auto;height:auto;opacity:0;padding:7px;overflow:hidden;transform-origin:50% 70%}
-.pi-sheet.o1{opacity:1}
-.pi-sheet.img .ph{position:relative;width:100%;height:100%;border-radius:20px;overflow:hidden;background:linear-gradient(180deg,#FFD9D2 0%,#FFF1EC 62%)}
-html[data-theme=dark] .pi-sheet.img .ph{background:linear-gradient(180deg,#4A2420 0%,#2A1715 70%)}
-.pi-sheet.img .ph.png{background:repeating-conic-gradient(#F4F6FA 0 25%,#E4E8F0 0 50%) 0 0/20px 20px}
-html[data-theme=dark] .pi-sheet.img .ph.png{background:repeating-conic-gradient(#2B2D33 0 25%,#202228 0 50%) 0 0/20px 20px}
-.pi-sheet.img .ph::before{content:"";position:absolute;right:16%;top:15%;width:15%;aspect-ratio:1;border-radius:50%;background:var(--red)}
-.pi-sheet.img .ph::after{content:"";position:absolute;left:-6%;right:-6%;bottom:-2%;height:52%;background:var(--red);clip-path:polygon(0 100%,0 62%,24% 22%,44% 56%,62% 34%,100% 70%,100% 100%)}
-.pi-sheet.img .ph i{position:absolute;left:-6%;right:-6%;bottom:-2%;height:30%;background:rgba(0,0,0,.14);clip-path:polygon(0 100%,0 70%,30% 40%,52% 72%,76% 46%,100% 74%,100% 100%)}
-.otag{position:absolute;right:14px;top:14px;padding:5px 9px;border-radius:8px;background:var(--ink);color:var(--bg);font:700 11px/1 ui-monospace,Menlo,Consolas,monospace;letter-spacing:.1em}
-.pi-sheet.doc{padding:22% 11% 8%;display:flex;flex-direction:column;gap:11px}
-.pi-sheet.doc .dl{height:8px;border-radius:5px;background:var(--t09)}
-.pi-sheet.doc .dl.h{width:52%;height:12px;background:var(--ink);opacity:.82;margin-bottom:6px}
-.pi-sheet.doc .dl.m{width:86%}.pi-sheet.doc .dl.s{width:60%}
-.pi-sheet.cmp{display:flex;flex-direction:column;justify-content:center;gap:16px;padding:0 12%}
-.pi-sheet.cmp b{font:700 clamp(26px,4.6vw,40px)/1 ui-monospace,Menlo,Consolas,monospace;letter-spacing:-.04em;color:var(--ink)}
-.pi-sheet.cmp .bar{display:block;height:10px;border-radius:99px;background:var(--t09);overflow:hidden}
-.pi-sheet.cmp .bar i{display:block;height:100%;width:100%;border-radius:99px;background:var(--red);transform-origin:left}
-.pi-sheet.mrg .pg{position:absolute;left:18%;width:56%;height:56%;border-radius:14px;background:var(--bg2);border:1px solid var(--line)}
-.pi-sheet.mrg .p1{top:22%;transform:rotate(-8deg)}.pi-sheet.mrg .p2{top:26%;left:22%;transform:rotate(-2deg)}
-.pi-sheet.mrg .p3{top:30%;left:26%;background:var(--card);transform:rotate(5deg);padding:16% 14%;display:flex;flex-direction:column;gap:9px}
-.pi-sheet.mrg .ln{height:8px;border-radius:5px;background:var(--t09)}.pi-sheet.mrg .ln.m{width:90%}.pi-sheet.mrg .ln.s{width:55%}
-.pi-sheet.mrg .plus{position:absolute;right:12%;bottom:14%;width:38px;height:38px;border-radius:50%;background:var(--red);color:#fff;display:grid;place-items:center;font:600 24px/1 var(--sans)}
-.pi-sheet.lck{display:grid;place-items:center}
-.pi-sheet.lck svg{width:46%;height:auto;fill:none;stroke:var(--red);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
-.pi-chip{position:absolute;left:44%;top:46%;display:flex;align-items:center;gap:10px;padding:11px 18px 11px 12px;border-radius:999px;background:var(--ink);color:var(--bg);font:600 13px/1 ui-monospace,Menlo,Consolas,monospace;letter-spacing:.04em;box-shadow:0 20px 34px -14px rgba(14,18,32,.55);z-index:3}
-.pi-chip svg{width:18px;height:18px;flex:none;stroke:var(--bg);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-.pi-chip .cs{display:grid}.pi-chip .c{grid-area:1/1;opacity:0;white-space:nowrap}.pi-chip .c1{opacity:1}
+/* ---------- hero art: the app on a phone, one tool at a time ---------- */
+.pi-art{position:relative;justify-self:center;width:min(330px,100%);aspect-ratio:9/18.4}
+.pi-art::before{content:"";position:absolute;inset:8% -14% 4%;border-radius:50%;background:radial-gradient(closest-side,var(--red-s),transparent);opacity:.9;z-index:0}
+.pi-phone{position:relative;z-index:1;height:100%;border-radius:42px;background:var(--card);border:9px solid var(--ink);box-shadow:0 50px 70px -36px rgba(14,18,32,.55);overflow:hidden}
+html[data-theme=dark] .pi-phone{border-color:#2A2E3A;box-shadow:0 50px 70px -34px rgba(0,0,0,.85)}
+.pi-cam{position:absolute;left:50%;top:10px;width:11px;height:11px;margin-left:-5px;border-radius:50%;background:var(--ink);z-index:2}
+html[data-theme=dark] .pi-cam{background:#0A0C12}
+.pi-scr{height:100%;padding:38px 16px 16px;display:flex;flex-direction:column;gap:16px;background:var(--bg2)}
+.pi-bar{display:flex;align-items:center;gap:9px}
+.pi-bar b{font:700 15px/1 inherit;letter-spacing:-.01em;color:var(--ink)}
+.pi-logo{width:22px;height:22px;border-radius:7px;background:var(--red);position:relative}
+.pi-logo::after{content:"";position:absolute;left:6px;top:5px;width:10px;height:12px;border-radius:2px;background:#fff;opacity:.95}
+.pi-tiles{display:grid;grid-template-columns:1fr 1fr;grid-auto-rows:1fr;gap:10px;flex:1;min-height:0}
+.pi-tiles .tl{display:flex;flex-direction:column;justify-content:space-between;gap:12px;padding:14px 12px;border-radius:16px;background:var(--card);border:1px solid var(--line)}
+.pi-tiles .tl svg{width:22px;height:22px;fill:none;stroke:var(--red);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.pi-tiles .tl b{font:600 13px/1 inherit;color:var(--ink)}
+.pi-tiles .t1{background:var(--red-s);border-color:var(--red)}
+.pi-res{margin-top:auto;padding:14px;border-radius:16px;background:var(--ink);color:var(--bg);display:flex;flex-direction:column;gap:12px}
+.pi-res .rss{display:grid}
+.pi-res .rs{grid-area:1/1;display:flex;flex-direction:column;gap:6px;opacity:0}.pi-res .r1{opacity:1}
+.pi-res .rs b{font:700 14px/1.1 inherit;white-space:nowrap}.pi-res .rs small{font:500 12px/1.1 inherit;opacity:.7;white-space:nowrap}
+.pi-res .pg{display:block;height:5px;border-radius:99px;background:rgba(255,255,255,.18);overflow:hidden}
+html[data-theme=dark] .pi-res .pg{background:rgba(0,0,0,.14)}
+.pi-res .pg i{display:block;height:100%;border-radius:99px;background:var(--red);transform-origin:0 50%}
+.pi-tag{position:absolute;z-index:2;padding:9px 15px;border-radius:999px;background:var(--card);border:1px solid var(--line);font:600 12.5px/1 inherit;color:var(--ink);box-shadow:0 18px 30px -16px rgba(14,18,32,.35);white-space:nowrap}
+.pi-tag::before{content:"";display:inline-block;width:7px;height:7px;margin-right:8px;border-radius:50%;background:var(--red);vertical-align:1px}
+.pi-tag.pa{left:-42%;top:8%}.pi-tag.pb{right:-19%;bottom:27%}
 @media(prefers-reduced-motion:no-preference){
- .pi-art.live .pi-sheet.pdf{animation:pi-f1 9s ease-in-out infinite alternate}
- .pi-art.live .pi-outs{animation:pi-f2 10.5s ease-in-out infinite alternate}
- .pi-art.live .pi-chip{animation:pi-f3 8s ease-in-out infinite alternate}
- .pi-art .pi-sheet.o{animation:pi-scene 18s cubic-bezier(.16,1,.3,1) infinite both;animation-play-state:paused}
- .pi-art .pi-chip .c{animation:pi-text 18s ease infinite both;animation-play-state:paused}
- .pi-art.live .pi-sheet.o,.pi-art.live .pi-chip .c,.pi-art.live .cmp .bar i{animation-play-state:running}
- .pi-art .cmp .bar i{animation:pi-size 18s ease-in-out infinite both;animation-play-state:paused;animation-delay:9s}
- .o2,.c2{animation-delay:3s!important}.o3,.c3{animation-delay:6s!important}.o4,.c4{animation-delay:9s!important}.o5,.c5{animation-delay:12s!important}.o6,.c6{animation-delay:15s!important}
+ .pi-art .tl,.pi-art .rs,.pi-art .pg i{animation-duration:18s;animation-iteration-count:infinite;animation-fill-mode:both;animation-timing-function:cubic-bezier(.16,1,.3,1);animation-play-state:paused}
+ .pi-art .tl{animation-name:pi-tile}.pi-art .rs{animation-name:pi-text}.pi-art .t1{animation-name:pi-tile1}.pi-art .r1{animation-name:pi-text1}.pi-art .pg i{animation-name:pi-prog;animation-duration:3s;animation-timing-function:cubic-bezier(.45,0,.2,1)}
+ .pi-art.live .tl,.pi-art.live .rs,.pi-art.live .pg i{animation-play-state:running}
+ .pi-art.live .pi-tag.pa{animation:pi-f1 7s ease-in-out infinite alternate}.pi-art.live .pi-tag.pb{animation:pi-f2 8.5s ease-in-out infinite alternate}
+ .t2,.r2{animation-delay:3s!important}.t3,.r3{animation-delay:6s!important}.t4,.r4{animation-delay:9s!important}.t5,.r5{animation-delay:12s!important}.t6,.r6{animation-delay:15s!important}
 }
-@keyframes pi-scene{0%{opacity:0;transform:translateY(16px) scale(.95) rotate(3deg)}2.6%,14.4%{opacity:1;transform:none}16.7%,100%{opacity:0;transform:translateY(-12px) scale(.97) rotate(-2deg)}}
-@keyframes pi-text{0%{opacity:0;transform:translateY(8px)}2.6%,14.4%{opacity:1;transform:none}16.7%,100%{opacity:0;transform:translateY(-8px)}}
-@keyframes pi-size{0%,3%{transform:scaleX(1)}12%,100%{transform:scaleX(.24)}}
-@keyframes pi-f1{to{transform:rotate(-5deg) translate3d(-4px,-10px,0)}}
-@keyframes pi-f2{to{transform:rotate(8deg) translate3d(5px,9px,0)}}
-@keyframes pi-f3{to{transform:translate3d(0,-8px,0)}}
+@keyframes pi-tile{0%{background:var(--card);border-color:var(--line);transform:none}3%,14%{background:var(--red-s);border-color:var(--red);transform:scale(1.04)}17%,100%{background:var(--card);border-color:var(--line);transform:none}}
+@keyframes pi-tile1{0%,14%{background:var(--red-s);border-color:var(--red);transform:scale(1.04)}17%,100%{background:var(--card);border-color:var(--line);transform:none}}
+@keyframes pi-text1{0%,14.4%{opacity:1;transform:none}16.7%,100%{opacity:0;transform:translateY(-6px)}}
+@keyframes pi-text{0%{opacity:0;transform:translateY(8px)}3%,14.4%{opacity:1;transform:none}16.7%,100%{opacity:0;transform:translateY(-6px)}}
+@keyframes pi-prog{0%{transform:scaleX(0)}75%,100%{transform:scaleX(1)}}
+@keyframes pi-f1{to{transform:translate3d(0,-10px,0)}}
+@keyframes pi-f2{to{transform:translate3d(0,9px,0)}}
 
 /* ---------- sections ---------- */
 .pi-sec{margin:140px 0 0;scroll-margin-top:96px}
@@ -175,7 +161,7 @@ html[data-theme=dark] .pi-sheet.img .ph.png{background:repeating-conic-gradient(
  .pi-lead{margin-left:auto;margin-right:auto}
  .pi-get{align-items:center}
  .pi-help{justify-items:start}
- .pi-art{width:min(380px,86%)}
+ .pi-art{width:min(290px,78%)}
  .pi-sec{margin-top:112px}
 }
 @media(max-width:700px){

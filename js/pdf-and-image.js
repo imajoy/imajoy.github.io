@@ -147,7 +147,7 @@
   const one=matchMedia('(max-width:700px)').matches;
   $$('.pi-feats p').forEach(e=>{e.style.whiteSpace=one?'nowrap':'';e.style.fontSize='';if(one)fitOne(e);});
  }
- const later=()=>{clearTimeout(ft);ft=setTimeout(fitAll,220);setTimeout(fitAll,1800);setTimeout(fitAll,4500);};
+ const later=()=>{clearTimeout(ft);ft=setTimeout(fitAll,220);setTimeout(fitAll,1800);setTimeout(fitAll,4500);setTimeout(fitAll,8000);};
  addEventListener('resize',later,{passive:true});
  if(window.AjoyLang&&AjoyLang.onChange)AjoyLang.onChange(later);
  if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fitAll);

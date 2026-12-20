@@ -1,14 +1,14 @@
 /* PDF & Image page. Everything that changes between releases is read live; nothing about a version is written in the page.
    - latest release   : GitHub releases/latest  -> tag_name "build-N", name "PDF & Image 1.0 (build N)", published_at
    - what's new       : whatsnew.json in the app's repo
-   Both answers are kept in sessionStorage for 30 minutes (so GitHub's request limit is never reached) and the last good answer is also kept in localStorage,
+   Both answers are kept in sessionStorage for 10 minutes (so GitHub's request limit is never reached) and the last good answer is also kept in localStorage,
    so a failed request shows the last saved values and never an error. All text from the files goes in with textContent only. */
 (()=>{
  'use strict';
  const REL='https://api.github.com/repos/imajoy/pdf-and-image/releases/latest';
  const NEW='https://raw.githubusercontent.com/imajoy/pdf-and-image/main/whatsnew.json';
  const DL_OK='https://github.com/imajoy/pdf-and-image/';
- const TTL=30*60*1000;
+ const TTL=10*60*1000;
  const root=document.documentElement;
  const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
  const $=(s,r=document)=>r.querySelector(s);
@@ -28,25 +28,24 @@
  const str=(v,max)=>typeof v==='string'&&v.length<=max?v:null;
  function cleanRelease(j){
   if(!j||typeof j!=='object')return null;
-  const tag=str(j.tag_name,40),m=tag&&/^build-(\d{1,6})$/.exec(tag);if(!m)return null;
   const name=str(j.name,120),vm=name&&/(\d{1,3}(?:\.\d{1,3}){1,3})/.exec(name);
   const d=str(j.published_at,40),ok=d&&!isNaN(Date.parse(d));
-  return {build:+m[1],version:vm?vm[1]:'',published:ok?d:''};
+  if(!vm)return null;return {version:vm[1],published:ok?d:''};
  }
  function cleanNotes(j){
   if(!j||typeof j!=='object'||!Array.isArray(j.notes))return null;
   const out=[];
   for(const n of j.notes.slice(0,40)){
-   if(!n||typeof n!=='object'||!Number.isInteger(n.build)||n.build<0||n.build>999999)continue;
+   if(!n||typeof n!=='object')continue;const bn=Number.isInteger(n.build)&&n.build>=0&&n.build<=999999?n.build:0;
    const items=Array.isArray(n.items)?n.items.map(x=>str(x,320)).filter(Boolean).slice(0,12):[];
    const title=str(n.title,120)||'',date=str(n.date,20);
-   out.push({build:n.build,title,date:date&&/^\d{4}-\d{2}-\d{2}$/.test(date)?date:'',items});
+   out.push({build:bn,title,date:date&&/^\d{4}-\d{2}-\d{2}$/.test(date)?date:'',items});
   }
-  out.sort((a,b)=>b.build-a.build);
+  out.sort((a,b)=>(b.date>a.date?1:b.date<a.date?-1:0)||b.build-a.build);
   return out.length?out:null;
  }
 
- /* ---------- fetch with a 30 minute cache and a last-good fallback ---------- */
+ /* ---------- fetch with a 10 minute cache and a last-good fallback ---------- */
  async function load(url,key,clean){
   const c=ss.get(key);
   if(c&&c.t&&Date.now()-c.t<TTL&&c.d)return c.d;
@@ -70,7 +69,7 @@
    return new Intl.DateTimeFormat(navigator.language||undefined,{day:'numeric',month:'short',year:'numeric'}).format(d);
   }catch(e){return '';}
  }
- const label=r=>r.version?'Version '+r.version+' (build '+r.build+')':'Build '+r.build;
+ const label=r=>'Version '+r.version;
 
  /* ---------- hero line + sub line + structured data ---------- */
  function showRelease(r){
@@ -81,7 +80,7 @@
   if(meta){const real=$('.pi-real',meta);if(real)real.textContent=line;meta.classList.add('ready');}
   const sub=$('[data-pi-sub]');if(sub){sub.textContent=line;}
   const ld=$('#pi-ld');
-  if(ld&&r.version){try{const j=JSON.parse(ld.textContent);const n=(j['@graph']||[j]).find(x=>x['@type']==='SoftwareApplication');if(n){n.softwareVersion=r.version+' (build '+r.build+')';if(r.published)n.dateModified=r.published;ld.textContent=JSON.stringify(j);}}catch(e){}}
+  if(ld&&r.version){try{const j=JSON.parse(ld.textContent);const n=(j['@graph']||[j]).find(x=>x['@type']==='SoftwareApplication');if(n){n.softwareVersion=r.version;if(r.published)n.dateModified=r.published;ld.textContent=JSON.stringify(j);}}catch(e){}}
   fitAll();
  }
 
@@ -89,7 +88,6 @@
  function entry(n,isLatest){
   const art=el('article',isLatest?'pi-entry-latest':'pi-entry');
   const head=el('div','pi-entry-head');
-  head.append(el('span','pi-badge','Build '+n.build));
   if(n.title)head.append(el('h3',null,n.title));
   const f=n.date?fmtDate(n.date):'';
   if(f){const t=el('time',null,f);t.dateTime=n.date;head.append(t);}

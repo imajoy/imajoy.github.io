@@ -1849,44 +1849,25 @@ html[data-theme=dark] .pi-sk::after{background:linear-gradient(90deg,transparent
 @keyframes pi-sweep{to{transform:translateX(100%)}}
 
 /* ---------- hero art: the app on a phone, one tool at a time ---------- */
-.pi-art{position:relative;justify-self:center;width:min(330px,100%);aspect-ratio:9/18.4}
+.pi-art{position:relative;justify-self:center;width:min(330px,100%);aspect-ratio:330/653}
 .pi-art::before{content:"";position:absolute;inset:8% -14% 4%;border-radius:50%;background:radial-gradient(closest-side,var(--red-s),transparent);opacity:.9;z-index:0}
 .pi-phone{position:relative;z-index:1;height:100%;border-radius:42px;background:var(--card);border:9px solid var(--ink);box-shadow:0 50px 70px -36px rgba(14,18,32,.55);overflow:hidden}
 html[data-theme=dark] .pi-phone{border-color:#2A2E3A;box-shadow:0 50px 70px -34px rgba(0,0,0,.85)}
 .pi-cam{position:absolute;left:50%;top:10px;width:11px;height:11px;margin-left:-5px;border-radius:50%;background:var(--ink);z-index:2}
 html[data-theme=dark] .pi-cam{background:#0A0C12}
-.pi-scr{height:100%;padding:38px 16px 16px;display:flex;flex-direction:column;gap:16px;background:var(--bg2)}
-.pi-bar{display:flex;align-items:center;gap:9px}
-.pi-bar b{font:700 15px/1 inherit;letter-spacing:-.01em;color:var(--ink)}
-.pi-logo{width:22px;height:22px;border-radius:7px;background:var(--red);position:relative}
-.pi-logo::after{content:"";position:absolute;left:6px;top:5px;width:10px;height:12px;border-radius:2px;background:#fff;opacity:.95}
-.pi-tiles{display:grid;grid-template-columns:1fr 1fr;grid-auto-rows:1fr;gap:10px;flex:1;min-height:0}
-.pi-tiles .tl{display:flex;flex-direction:column;justify-content:space-between;gap:12px;padding:14px 12px;border-radius:16px;background:var(--card);border:1px solid var(--line)}
-.pi-tiles .tl svg{width:22px;height:22px;fill:none;stroke:var(--red);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-.pi-tiles .tl b{font:600 13px/1 inherit;color:var(--ink)}
-.pi-tiles .t1{background:var(--red-s);border-color:var(--red)}
-.pi-res{margin-top:auto;padding:14px;border-radius:16px;background:var(--ink);color:var(--bg);display:flex;flex-direction:column;gap:12px}
-.pi-res .rss{display:grid}
-.pi-res .rs{grid-area:1/1;display:flex;flex-direction:column;gap:6px;opacity:0}.pi-res .r1{opacity:1}
-.pi-res .rs b{font:700 14px/1.1 inherit;white-space:nowrap}.pi-res .rs small{font:500 12px/1.1 inherit;opacity:.7;white-space:nowrap}
-.pi-res .pg{display:block;height:5px;border-radius:99px;background:rgba(255,255,255,.18);overflow:hidden}
-html[data-theme=dark] .pi-res .pg{background:rgba(0,0,0,.14)}
-.pi-res .pg i{display:block;height:100%;border-radius:99px;background:var(--red);transform-origin:0 50%}
+.pi-scr{position:relative;height:100%;background:var(--bg2)}
+.pi-scr .sh{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top;opacity:0}
+.pi-scr .sh1{opacity:1}
 .pi-tag{position:absolute;z-index:2;padding:9px 15px;border-radius:999px;background:var(--card);border:1px solid var(--line);font:600 12.5px/1 inherit;color:var(--ink);box-shadow:0 18px 30px -16px rgba(14,18,32,.35);white-space:nowrap}
 .pi-tag::before{content:"";display:inline-block;width:7px;height:7px;margin-right:8px;border-radius:50%;background:var(--red);vertical-align:1px}
 .pi-tag.pa{left:-42%;top:8%}.pi-tag.pb{right:-19%;bottom:27%}
 @media(prefers-reduced-motion:no-preference){
- .pi-art .tl,.pi-art .rs,.pi-art .pg i{animation-duration:18s;animation-iteration-count:infinite;animation-fill-mode:both;animation-timing-function:cubic-bezier(.16,1,.3,1);animation-play-state:paused}
- .pi-art .tl{animation-name:pi-tile}.pi-art .rs{animation-name:pi-text}.pi-art .t1{animation-name:pi-tile1}.pi-art .r1{animation-name:pi-text1}.pi-art .pg i{animation-name:pi-prog;animation-duration:3s;animation-timing-function:cubic-bezier(.45,0,.2,1)}
- .pi-art.live .tl,.pi-art.live .rs,.pi-art.live .pg i{animation-play-state:running}
+ .pi-scr .sh{animation:pi-shot 16s ease-in-out infinite both;animation-play-state:paused}
+ .pi-art.live .pi-scr .sh{animation-play-state:running}
+ .pi-scr .sh2{animation-delay:4s}.pi-scr .sh3{animation-delay:8s}.pi-scr .sh4{animation-delay:12s}
  .pi-art.live .pi-tag.pa{animation:pi-f1 7s ease-in-out infinite alternate}.pi-art.live .pi-tag.pb{animation:pi-f2 8.5s ease-in-out infinite alternate}
- .t2,.r2{animation-delay:3s!important}.t3,.r3{animation-delay:6s!important}.t4,.r4{animation-delay:9s!important}.t5,.r5{animation-delay:12s!important}.t6,.r6{animation-delay:15s!important}
 }
-@keyframes pi-tile{0%{background:var(--card);border-color:var(--line);transform:none}3%,14%{background:var(--red-s);border-color:var(--red);transform:scale(1.04)}17%,100%{background:var(--card);border-color:var(--line);transform:none}}
-@keyframes pi-tile1{0%,14%{background:var(--red-s);border-color:var(--red);transform:scale(1.04)}17%,100%{background:var(--card);border-color:var(--line);transform:none}}
-@keyframes pi-text1{0%,14.4%{opacity:1;transform:none}16.7%,100%{opacity:0;transform:translateY(-6px)}}
-@keyframes pi-text{0%{opacity:0;transform:translateY(8px)}3%,14.4%{opacity:1;transform:none}16.7%,100%{opacity:0;transform:translateY(-6px)}}
-@keyframes pi-prog{0%{transform:scaleX(0)}75%,100%{transform:scaleX(1)}}
+@keyframes pi-shot{0%{opacity:0}4%,25%{opacity:1}29%,100%{opacity:0}}
 @keyframes pi-f1{to{transform:translate3d(0,-10px,0)}}
 @keyframes pi-f2{to{transform:translate3d(0,9px,0)}}
 
@@ -1908,14 +1889,13 @@ html[data-theme=dark] .pi-res .pg{background:rgba(0,0,0,.14)}
 .pi-feats li:hover .pi-ic{background:var(--red);color:#fff;transform:translateY(-3px) rotate(-4deg)}
 .pi-feats p{margin:0;font-size:17px;line-height:1.4;font-weight:500;letter-spacing:-.012em;color:var(--ink)}
 
-/* screenshots placeholder */
-.pi-shots{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(14px,3vw,36px);max-width:860px;margin:0 auto}
-.pi-shot{aspect-ratio:9/19;border-radius:clamp(24px,3.4vw,40px);border:1.5px dashed var(--line);background:linear-gradient(180deg,var(--card),transparent);display:grid;place-items:center;position:relative;overflow:hidden;transition:border-color .6s var(--out),transform .8s var(--out)}
-.pi-shot::before{content:"";position:absolute;top:2.6%;left:50%;width:26%;height:1.5%;transform:translateX(-50%);border-radius:99px;background:var(--t07)}
-.pi-shot:hover{border-color:var(--red);transform:translateY(-6px)}
-.pi-shot svg{width:28%;height:auto;stroke:var(--line);fill:none;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;transition:stroke .6s var(--out)}
-.pi-shot:hover svg{stroke:var(--red)}
-.pi-shots-cap{text-align:center;margin:26px 0 0;font-size:14px;color:var(--mute)}
+/* screenshots */
+.pi-shots{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(22px,3.4vw,48px) clamp(14px,3vw,36px);max-width:960px;margin:0 auto}
+.pi-shot{margin:0;display:flex;flex-direction:column;gap:14px}
+.pi-shot img{display:block;width:100%;height:auto;aspect-ratio:540/1098;object-fit:cover;border-radius:clamp(18px,3vw,30px);border:1px solid var(--line);background:var(--card);box-shadow:0 30px 50px -34px rgba(14,18,32,.45);transition:transform .8s var(--out),box-shadow .8s var(--out)}
+html[data-theme=dark] .pi-shot img{box-shadow:0 30px 50px -34px rgba(0,0,0,.8)}
+.pi-shot:hover img{transform:translateY(-6px)}
+.pi-shot figcaption{text-align:center;font-size:14px;line-height:1.4;color:var(--mute);padding:0 4px}
 
 /* what's new */
 .pi-new{max-width:780px;margin:0 auto}
@@ -1998,7 +1978,7 @@ html[data-theme=dark] .pi-res .pg{background:rgba(0,0,0,.14)}
  .pi-meta{font-size:clamp(10px,3.2vw,12.5px)}
  .pi-sub{font-size:clamp(12px,3.9vw,17px)}
  .pi-box p{font-size:clamp(12px,3.8vw,16px)}
- .pi-shots-cap{font-size:clamp(11px,3.6vw,14px)}
+ .pi-shot figcaption{font-size:clamp(11px,3.4vw,14px)}
 }
 @media(max-width:1024px) and (min-width:701px){
  .pi-lead{white-space:nowrap}
@@ -2030,6 +2010,8 @@ html[data-theme=dark] .pi-res .pg{background:rgba(0,0,0,.14)}
 }
 @media(max-width:1024px){.pi-det-lead,.pi-det-list p{font-size:clamp(14px,4vw,17px)}.pi-det-list .pi-notice{font-size:clamp(11px,3.3vw,13px)}}
 @media(prefers-reduced-motion:reduce){.pi-det-list article::before{transition:none}}
+
+@media(max-width:700px){.pi-shots{grid-template-columns:repeat(2,minmax(0,1fr))}}
 /* no-numbers.css */
 /* No decorative numbering anywhere (loaded last). Pseudo-element counters and added index labels are switched off. */
 .p3-lab,.tv-lab,.policy-number,.guide-index,.step-index{display:none!important}

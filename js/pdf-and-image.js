@@ -162,7 +162,7 @@
   if(art&&!reduce){new IntersectionObserver(es=>es.forEach(en=>art.classList.toggle('live',en.isIntersecting))).observe(art);}
   /* the download button leans a little toward the pointer */
   if(!reduce&&matchMedia('(hover:hover) and (pointer:fine)').matches){
-   $$('.pi-get').forEach(zone=>{const dl=$('.pi-dl',zone);if(!dl)return;
+   $$('.pi-dlcol').forEach(zone=>{const dl=$('.pi-dl',zone);if(!dl)return;
     zone.addEventListener('pointermove',e=>{const r=dl.getBoundingClientRect();if(!r.width)return;const x=e.clientX-(r.left+r.width/2),y=e.clientY-(r.top+r.height/2);if(Math.hypot(x,y)>150){dl.style.translate='';return;}dl.style.translate=(x*.22).toFixed(1)+'px '+(y*.3).toFixed(1)+'px';});
     zone.addEventListener('pointerleave',()=>{dl.style.translate='';});});
   }

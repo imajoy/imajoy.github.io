@@ -7,7 +7,7 @@ html[data-theme=dark] .pi-main{--red-t:#FF6A5C;--red-s:rgba(255,106,92,.1);--red
 
 /* ---------- hero ---------- */
 .pi-hero{padding:136px 0 0}
-.pi-hero-grid{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);gap:clamp(32px,6vw,88px);align-items:center}
+.pi-hero-grid{display:grid;grid-template-columns:minmax(0,1.24fr) minmax(0,.76fr);gap:clamp(32px,5vw,72px);align-items:center}
 .pi-copy{min-width:0;container-type:inline-size}
 .pi-pill{display:inline-flex;align-items:center;gap:10px;margin:0 0 26px;padding:7px 14px 7px 12px;border:1px solid var(--line);border-radius:999px;background:var(--card);font:600 12px/1 ui-monospace,"SF Mono",Menlo,Consolas,monospace;letter-spacing:.1em;text-transform:uppercase;color:var(--mute)}
 .pi-pill i{width:7px;height:7px;border-radius:50%;background:var(--red);box-shadow:0 0 0 4px var(--red-s)}
@@ -247,3 +247,17 @@ html[data-theme=dark] .pi-shot img{box-shadow:0 30px 50px -34px rgba(0,0,0,.8)}
 
 .pi-art img,.pi-shot img{pointer-events:none;-webkit-user-drag:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
 .pi-art,.pi-shot,.pi-dl{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
+
+/* ---------- two downloads and the Windows section ---------- */
+.pi-dls{display:flex;flex-wrap:wrap;align-items:flex-start;gap:24px 26px}
+.pi-dlcol{display:flex;flex-direction:column;align-items:flex-start;gap:14px;min-width:0}
+.pi-get .pi-dl.pi-dl-win.btn{background:var(--ink);color:var(--bg);box-shadow:0 14px 30px -14px rgba(14,18,32,.55),inset 0 1px 0 rgba(255,255,255,.12)}
+.pi-get .pi-dl.pi-dl-win.btn:hover{background:var(--ink)}
+html[data-theme=dark] .pi-get .pi-dl.pi-dl-win.btn{background:#EDEFF5;color:#10131C}
+.pi-win-note{margin:2px 0 0;max-width:280px;font-size:14.5px;line-height:1.5;color:var(--mute)}
+.pi-win-list article{padding:22px 0 24px}
+.pi-win-list article p{margin:0;font-size:17px;line-height:1.5;color:var(--ink)}
+.pi-win-list article strong{display:block;font-weight:650;letter-spacing:-.01em}
+.pi-win-list article span{display:block;margin-top:6px;font-size:15.5px;color:var(--mute)}
+@media(max-width:900px){.pi-dls{justify-content:center}.pi-dlcol{align-items:center}.pi-win-note{text-align:center;margin-left:auto;margin-right:auto}}
+@media(max-width:700px){.pi-dls{flex-direction:column;align-items:center;gap:26px}.pi-win-note{font-size:clamp(11px,3.5vw,14.5px);max-width:min(330px,100%)}.pi-win-list article p{font-size:clamp(13px,4.2vw,17px)}.pi-win-list article span{font-size:clamp(12px,3.8vw,15.5px)}}

@@ -149,6 +149,7 @@
  addEventListener('resize',later,{passive:true});
  if(window.AjoyLang&&AjoyLang.onChange)AjoyLang.onChange(later);
  if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fitAll);
+ try{let mt=0;new MutationObserver(()=>{clearTimeout(mt);mt=setTimeout(fitAll,120);}).observe(document.querySelector('.pi-main')||document.body,{childList:true,subtree:true,characterData:true});}catch(_){}
 
  /* ---------- motion ---------- */
  (()=>{

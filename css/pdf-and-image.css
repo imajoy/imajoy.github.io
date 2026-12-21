@@ -27,7 +27,7 @@ html[data-theme=dark] .pi-main{--red-t:#FF6A5C;--red-s:rgba(255,106,92,.1);--red
 .pi-meta.ready .pi-real{opacity:1}
 .pi-meta .pi-sk{position:absolute;left:0;top:4px}
 .pi-meta.ready .pi-sk,.pi-meta.none .pi-sk{opacity:0;visibility:hidden;transition:opacity .4s var(--out),visibility 0s .4s}
-.pi-soon{margin:8px 0 0;display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border:1px dashed var(--line);border-radius:999px;font-size:13px;color:var(--mute);opacity:.78;cursor:not-allowed;user-select:none}
+.pi-soon{white-space:nowrap;max-width:100%;margin:8px 0 0;display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border:1px dashed var(--line);border-radius:999px;font-size:13px;color:var(--mute);opacity:.78;cursor:not-allowed;user-select:none}
 .pi-soon::before{content:"";width:6px;height:6px;border-radius:50%;border:1.5px solid var(--mute);box-sizing:border-box}
 
 /* placeholder bars: same shapes as the real content, soft sweep */

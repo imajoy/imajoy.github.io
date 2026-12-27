@@ -5,7 +5,7 @@ function make(){const d=document.createElement('div');d.className='pg-ring';d.se
 let el=document.getElementById('pg-ring');
 function hide(){if(!el)return;const e=el;el=null;e.classList.add('done');setTimeout(()=>e.remove(),500);}
 window.WraplineLoader={
- show(){if(el)return;el=make();document.body.appendChild(el);if(window.WLCurl)WLCurl.play(el.querySelector('.pl-mark'));requestAnimationFrame(()=>el&&el.classList.add('on'));},
+ show(){if(el)return;el=make();document.body.appendChild(el);if(window.WLCurl)WLCurl.play(el.querySelector('.pl-mark'),{quiet:true});requestAnimationFrame(()=>el&&el.classList.add('on'));},
  hide
 };
 if(el){const start=performance.now(),up=()=>window.WLCurl?WLCurl.done(hide):hide(),wait=()=>setTimeout(up,Math.max(0,700-(performance.now()-start)));

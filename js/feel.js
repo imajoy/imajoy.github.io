@@ -9,35 +9,37 @@ const get=k=>{try{return localStorage.getItem(k);}catch(e){return null;}},put=(k
 const canFeel=typeof navigator.playHaptics==='function'||(!!navigator.vibrate&&matchMedia('(hover:none) and (pointer:coarse)').matches);
 const label=canFeel?'Sound and haptics':'Sound';
 const on=()=>get(KEY)==='on';
-const LV={logo:3.4,download:2.6,success:3,sent:6,theme:6,error:3.1};
-const synth=(c,bus,name,t)=>{const out=c.createGain();out.gain.value=LV[name];out.connect(bus);
- const tone=(f,at,d,g,o={})=>{const e=c.createGain(),b=c.createBiquadFilter();b.type='lowpass';b.frequency.value=o.lp||3200;e.gain.setValueAtTime(0,t+at);e.gain.linearRampToValueAtTime(g,t+at+(o.a||.008));e.gain.exponentialRampToValueAtTime(.0001,t+at+d);b.connect(e).connect(out);
+const LV={logo:3.4,download:2.6,success:3,sent:6,theme:6,error:3.1,tap:2.6};
+/* late and pace: the logo sound follows the drawing, so notes whose moment has passed are left out and the rest stay in time */
+const synth=(c,bus,name,t,late=0,pace=1)=>{const when=at=>at/pace-late;const out=c.createGain();out.gain.value=LV[name];out.connect(bus);
+ const tone=(f,at,d,g,o={})=>{at=when(at);if(at<-.03)return;at=Math.max(0,at);const e=c.createGain(),b=c.createBiquadFilter();b.type='lowpass';b.frequency.value=o.lp||3200;e.gain.setValueAtTime(0,t+at);e.gain.linearRampToValueAtTime(g,t+at+(o.a||.008));e.gain.exponentialRampToValueAtTime(.0001,t+at+d);b.connect(e).connect(out);
   [[1,1],[2,o.h??.18],[3.01,o.h3??.05]].forEach(([m,v])=>{const w=c.createOscillator(),k=c.createGain();k.gain.value=v;w.frequency.setValueAtTime(f*m,t+at);if(o.to)w.frequency.exponentialRampToValueAtTime(o.to*m,t+at+(o.gl||d));w.connect(k).connect(b);w.start(t+at);w.stop(t+at+d+.02);});};
- const air=(at,d,f0,f1,g)=>{const n=Math.ceil(c.sampleRate*d),u=c.createBuffer(1,n,c.sampleRate),x=u.getChannelData(0);for(let i=0;i<n;i++)x[i]=Math.random()*2-1;const s=c.createBufferSource(),b=c.createBiquadFilter(),e=c.createGain();s.buffer=u;b.type='bandpass';b.Q.value=1.1;b.frequency.setValueAtTime(f0,t+at);b.frequency.exponentialRampToValueAtTime(f1,t+at+d);e.gain.setValueAtTime(0,t+at);e.gain.linearRampToValueAtTime(g,t+at+d*.55);e.gain.linearRampToValueAtTime(0,t+at+d);s.connect(b).connect(e).connect(out);s.start(t+at);};
+ const air=(at,d,f0,f1,g)=>{at=when(at);d/=pace;if(at<-.03)return;at=Math.max(0,at);const n=Math.ceil(c.sampleRate*d),u=c.createBuffer(1,n,c.sampleRate),x=u.getChannelData(0);for(let i=0;i<n;i++)x[i]=Math.random()*2-1;const s=c.createBufferSource(),b=c.createBiquadFilter(),e=c.createGain();s.buffer=u;b.type='bandpass';b.Q.value=1.1;b.frequency.setValueAtTime(f0,t+at);b.frequency.exponentialRampToValueAtTime(f1,t+at+d);e.gain.setValueAtTime(0,t+at);e.gain.linearRampToValueAtTime(g,t+at+d*.55);e.gain.linearRampToValueAtTime(0,t+at+d);s.connect(b).connect(e).connect(out);s.start(t+at);};
  const tap=()=>tone(210,0,.055,.16,{to:95,a:.002,h:.3,h3:.12,lp:2400});
  ({logo(){air(.5,.62,420,2100,.11);tone(196,.62,.5,.07,{to:392,gl:.42,a:.12,lp:1400});tone(659.3,1.12,.9,.13);tone(987.8,1.24,1.2,.12);},
  download(){tap();tone(783.99,0,.22,.13);tone(523.25,.09,.5,.17);tone(130.8,.1,.22,.2,{to:87,h:.05,h3:0});},
  success(){tap();[523.25,659.25,783.99,1046.5].forEach((f,i)=>tone(f,i*.085,.55+i*.17,.13));},
  sent(){tap();air(0,.3,700,3200,.1);tone(587.33,.1,.3,.1,{to:880,gl:.12});tone(1174.7,.24,.55,.08);},
  theme(){tone(1318.5,0,.07,.09,{lp:5000});tone(329.6,.012,.13,.13,{h:.08,h3:0});},
- error(){tap();tone(233.08,0,.2,.2,{lp:1100});tone(185,.13,.36,.2,{lp:1000});}})[name]();
+ error(){tap();tone(233.08,0,.2,.2,{lp:1100});tone(185,.13,.36,.2,{lp:1000});},
+ tap(){tone(330,0,.05,.09,{to:210,a:.002,h:.2,h3:.05,lp:1900});}})[name]();
 };
 const makeBus=c=>{const m=c.createGain(),z=c.createDynamicsCompressor(),r=c.createConvolver(),w=c.createGain(),n=Math.round(c.sampleRate*.9),b=c.createBuffer(2,n,c.sampleRate);for(let k=0;k<2;k++){const x=b.getChannelData(k);for(let i=0;i<n;i++)x[i]=(Math.random()*2-1)*Math.pow(1-i/n,3.6);}r.buffer=b;z.threshold.value=-9;z.knee.value=8;z.ratio.value=8;z.attack.value=.003;z.release.value=.16;w.gain.value=.14;m.gain.value=.8;m.connect(z);m.connect(r).connect(w).connect(z);z.connect(c.destination);return m;};
 /* effect name, strength, vibration pattern */
 const TOUCH={logo:['align',.8,12],download:['tick',1,14],success:['success',1,[14,50,24]],sent:['align',.9,12],theme:['tick',.7,8],error:['error',1,[28,60,28]]};
-let ctx=null,bus=null,lastAt=0,lastName='';
-const feel=n=>{const [name,power,beat]=TOUCH[n];try{if(navigator.playHaptics){try{navigator.playHaptics(name,power);}catch(e){navigator.playHaptics('align',power);}}else if(canFeel)navigator.vibrate(beat);}catch(e){}};
-/* late: how far (in seconds) the moment has already moved on, so the logo sound stays in step with its drawing */
-function play(name,late=0,quietly=false){
- if(!on()||!TOUCH[name]||document.hidden)return;
- const now=performance.now();if(now-lastAt<(name===lastName?700:160))return;lastAt=now;lastName=name;
- if(!quietly)feel(name);
- try{
-  if(!ctx){ctx=new (window.AudioContext||window.webkitAudioContext)();bus=makeBus(ctx);}
-  const go=()=>{const wait=(performance.now()-now)/1000;if(ctx.state==='running'&&wait+late<.45)synth(ctx,bus,name,ctx.currentTime+.02-(name==='logo'?wait+late:0));};
-  /* a browser may hold sound back until the first click on a page; a sound that could only come late is dropped */
-  if(ctx.state==='running')go();else{const p=ctx.resume();if(p&&p.then)p.then(go,()=>{});}
- }catch(e){}
+let ctx=null,bus=null;const lastAt={};
+const feel=n=>{const [name,power,beat]=TOUCH[n]||[];if(!name)return;try{if(navigator.playHaptics){try{navigator.playHaptics(name,power);}catch(e){navigator.playHaptics('align',power);}}else if(canFeel)navigator.vibrate(beat);}catch(e){}};
+/* opened early, so the first sound of a page is not lost while the speakers wake up */
+function wake(){if(!on())return false;try{if(!ctx){ctx=new (window.AudioContext||window.webkitAudioContext)();bus=makeBus(ctx);}if(ctx.state!=='running'){const p=ctx.resume();if(p&&p.catch)p.catch(()=>{});}return true;}catch(e){return false;}}
+/* opt.start: the wall-clock moment the logo drawing began; opt.pace: how fast it runs */
+function play(name,opt){
+ if(!on()||!(name in LV)||document.hidden)return;
+ const asked=performance.now(),o=opt||{};if(asked-(lastAt[name]??-1e9)<500)return;lastAt[name]=asked;
+ if(!o.quiet)feel(name);if(!wake())return;
+ const go=()=>{if(ctx.state!=='running')return false;const late=o.start?Math.max(0,(performance.timeOrigin+performance.now()-o.start)/1000):0;
+  if(!o.start&&performance.now()-asked>1500)return true;try{synth(ctx,bus,name,ctx.currentTime+.015,late,o.pace||1);}catch(e){}return true;};
+ /* a browser may hold sound back until the first click or tap on a page; it then plays as soon as it is let through */
+ if(!go()){const f=()=>{if(go())ctx.removeEventListener('statechange',f);};ctx.addEventListener('statechange',f);setTimeout(()=>ctx.removeEventListener('statechange',f),1600);}
 }
 const subs=[];
 function set(v){put(KEY,v?'on':'off');put(ASKED,'1');if(v)play('success');subs.forEach(f=>f());}
@@ -45,24 +47,28 @@ window.WLFeel={on,set,label,play};
 
 /* ---- the moments ---- */
 let touched=-1e9,clicked=-1e9;
-addEventListener('pointerdown',()=>{touched=performance.now();},{capture:true,passive:true});
-addEventListener('keydown',()=>{touched=performance.now();},{capture:true,passive:true});
-document.addEventListener('click',e=>{clicked=performance.now();const t=e.target;if(t&&t.closest&&t.closest('[data-pi-dl],[data-mcp-dl],a[download]'))play('download');},true);
+const touch=()=>{touched=performance.now();wake();};
+['pointerdown','pointerup','touchend','keydown'].forEach(k=>addEventListener(k,touch,{capture:true,passive:true}));
+document.addEventListener('click',e=>{clicked=performance.now();const t=e.target;if(!t||!t.closest)return;
+ if(t.closest('[data-pi-dl],[data-mcp-dl],a[download]')){play('download');return;}
+ /* a light tap under the main buttons */
+ const b=t.closest('.btn,.lx-btn,.acct-btn,.home-btn');if(b&&e.isTrusted&&!b.disabled&&b.getAttribute('aria-disabled')!=='true')play('tap');},true);
 let theme=root.getAttribute('data-theme')||'light';
 new MutationObserver(l=>{const now=performance.now();
  for(const m of l){const n=m.target;
   if(m.attributeName==='data-theme'){if(n===root){const v=root.getAttribute('data-theme')||'light';if(v!==theme){theme=v;if(now-clicked<1500)play('theme');}}}
   else if(m.attributeName==='data-state'){if(n.dataset.state==='sent'&&n.matches('button'))play('sent');}
-  else if(m.attributeName==='data-error'){if(n.dataset.error==='true'&&now-touched<30000)setTimeout(()=>{if(n.isConnected&&n.dataset.error==='true'&&n.textContent.trim()&&n.getClientRects().length)play('error');},30);}
+  else if(m.attributeName==='aria-invalid'){if(n.getAttribute('aria-invalid')==='true'&&now-touched<30000&&n.getClientRects().length)play('error');}
+  else if(m.attributeName==='data-error'){if(n.dataset.error==='false'&&/coupon/i.test(n.id)&&now-touched<30000)setTimeout(()=>{if(/applied/i.test(n.textContent)&&!/^no\b|removed/i.test(n.textContent.trim()))play('success');},30);if(n.dataset.error==='true'&&now-touched<30000)setTimeout(()=>{if(n.isConnected&&n.dataset.error==='true'&&n.textContent.trim()&&n.getClientRects().length)play('error');},30);}
   else if(m.attributeName==='data-ty-state'){if(n.dataset.tyState==='confirmed')paid();}
- }}).observe(root,{subtree:true,attributes:true,attributeFilter:['data-theme','data-state','data-error','data-ty-state']});
+ }}).observe(root,{subtree:true,attributes:true,attributeFilter:['data-theme','data-state','data-error','data-ty-state','aria-invalid']});
 /* payment confirmed: once per order */
 function paid(){const k='wl.paid:'+location.search;if(!/[?&]provider=/.test(location.search))return;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');}catch(e){}play('success');}
-const ty=document.querySelector('[data-ty-state=confirmed]');if(ty)paid();
 const signedIn=()=>{try{return !!JSON.parse(localStorage.getItem('ajoy.acct')||'null');}catch(e){return false;}};
 let was=signedIn();addEventListener('ajoy-account-change',()=>{const s=signedIn();if(s&&!was&&performance.now()-touched<60000)play('success');was=s;foot();});
-/* the logo, on the first page of a visit */
-const L=window.WLCurl;if(L&&L.first&&performance.now()-L.first<400)play('logo',(performance.now()-L.first)/1000,true);
+/* the logo: starts with the drawing itself (js/logo-curl.js), or joins in if this file arrives a little later */
+let sung=0;const sing=()=>{const l=window.WLCurl&&WLCurl.live;if(!l||l.at===sung)return;sung=l.at;play('logo',{start:l.at,pace:l.pace,quiet:true});};
+if(on())wake();addEventListener('wl-logo',sing);sing();
 
 /* ---- a small switch in the footer for visitors without a profile menu ---- */
 let sw=null;
@@ -96,7 +102,9 @@ html[data-theme=dark] .wlf p{color:#a9b2c8}
 .wlf-foot[hidden]{display:none}@media(hover:hover){.wlf-foot:hover{color:var(--ink,#0e1220);transform:translateY(-1px)}}.wlf-foot:active{transform:scale(.96)}
 @media(prefers-reduced-motion:reduce){.wlf,.wlf.out{transform:translate(-50%,0);transition:opacity .2s,visibility 0s}.wlf-b,.wlf button,.wlf-foot{transition:none}}
 @media print{.wlf,.wlf-foot{display:none}}`;document.head.append(css);
-foot();
+const start=()=>{if(document.querySelector('[data-ty-state=confirmed]'))paid();foot();ask();};
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start,{once:true});else setTimeout(start,0);
+function ask(){
 const path=location.pathname.replace(/\.html$/,'');
 if(get(ASKED)||get(KEY)!==null||/\/(checkout|payment|thank-you)$/.test(path))return;
 let card=null;WLFeel.asking=true;
@@ -114,9 +122,10 @@ function show(){
  let timer=0;const leave=()=>{clearTimeout(timer);card.classList.remove('in');card.classList.add('out');setTimeout(()=>{card.remove();WLFeel.asking=false;},700);},rest=ms=>{clearTimeout(timer);timer=setTimeout(()=>card.matches(':hover,:focus-within')&&!card.classList.contains('ok')?rest(4000):leave(),ms);};
  card.querySelector('.wlf-n').onclick=()=>{put(KEY,'off');subs.forEach(f=>f());leave();};
  card.querySelector('.wlf-y').onclick=()=>{if(card.classList.contains('ok'))return;put(KEY,'on');subs.forEach(f=>f());card.classList.add('ok');h.textContent=canFeel?'Sound and haptics are on':'Sound is on';d.textContent=signedIn()?'Change it in your profile menu.':'Change it at the bottom of the page.';
-  if(window.WLCurl&&WLCurl.play)WLCurl.play(card.querySelector('.pl-mark'),true);play('logo');rest(4600);};
+  if(window.WLCurl&&WLCurl.play)WLCurl.play(card.querySelector('.pl-mark'),{full:true});play('logo');rest(4600);};
  requestAnimationFrame(()=>requestAnimationFrame(()=>card.classList.add('in')));rest(16000);
 }
 /* a calm moment: a few seconds after the page is open, and never together with another pop-up */
 let calm=0;const tick=setInterval(()=>{if(get(ASKED)){clearInterval(tick);WLFeel.asking=false;return;}calm=clear()?calm+1:0;if(calm>=6){clearInterval(tick);show();}},500);
+}
 })();

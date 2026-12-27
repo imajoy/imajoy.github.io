@@ -36,7 +36,7 @@ const fonts=document.fonts?.ready||Promise.resolve();
 const wait=ms=>new Promise(r=>setTimeout(r,ms));
 /* the intro only starts once the brand font is in, so the letters never change shape while they move */
 const face=document.fonts?.load?document.fonts.load('600 96px Geist','Wrapline').catch(()=>{}):Promise.resolve();
-if(intro)Promise.race([face,wait(1600)]).then(()=>requestAnimationFrame(()=>{t0=performance.now();cl.add('lx-play');}));else cl.add('lx-play');
+if(intro)Promise.race([face,wait(1600)]).then(()=>requestAnimationFrame(()=>{t0=performance.now();cl.add('lx-play');window.WLCurl?.line?.(intro.querySelector('.lx-intro-curve'));}));else cl.add('lx-play');
 Promise.all(intro?[loaded,fonts,Promise.race([sceneReady,wait(slowLink?900:2600)])]:[]).then(()=>{const go=()=>{if(!cl.contains('lx-play')){setTimeout(go,60);return;}const e=performance.now()-t0,t1=Math.max(0,MIN*.7-e),t2=Math.max(0,MIN-e);
   if(!phEl||!phEl.firstChild||t2-t1<120){setTimeout(leave,t2);return;}
   /* step 1: the curtain lifts and the outline shows. step 2: the real page replaces the outline. */

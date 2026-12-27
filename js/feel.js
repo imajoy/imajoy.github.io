@@ -9,7 +9,7 @@ const get=k=>{try{return localStorage.getItem(k);}catch(e){return null;}},put=(k
 const canFeel=typeof navigator.playHaptics==='function'||(!!navigator.vibrate&&matchMedia('(hover:none) and (pointer:coarse)').matches);
 const label=canFeel?'Sound and haptics':'Sound';
 const on=()=>get(KEY)==='on';
-const LV={logo:3.4,download:2.6,success:3,sent:6,theme:6,error:3.1,tap:2.6,landing:3.1,payment:2.9,signin:3,coupon:3.2,attach:4.2,copy:5,open:5,plan:5,signout:3.4};
+const LV={logo:3.4,download:2.6,success:3,sent:6,theme:6,error:3.1,tap:4.2,close:6,landing:3.1,payment:2.9,signin:3,coupon:3.2,attach:4.2,copy:5,open:6.5,plan:5,signout:3.4};
 /* late and pace: the logo sound follows the drawing, so notes whose moment has passed are left out and the rest stay in time */
 const synth=(c,bus,name,t,late=0,pace=1)=>{const when=at=>at/pace-late;const out=c.createGain();out.gain.value=LV[name];out.connect(bus);
  const tone=(f,at,d,g,o={})=>{at=when(at);if(at<-.03)return;at=Math.max(0,at);const e=c.createGain(),b=c.createBiquadFilter();b.type='lowpass';b.frequency.value=o.lp||3200;e.gain.setValueAtTime(0,t+at);e.gain.linearRampToValueAtTime(g,t+at+(o.a||.008));e.gain.exponentialRampToValueAtTime(.0001,t+at+d);b.connect(e).connect(out);
@@ -22,7 +22,8 @@ const synth=(c,bus,name,t,late=0,pace=1)=>{const when=at=>at/pace-late;const out
  sent(){tap();air(0,.3,700,3200,.1);tone(587.33,.1,.3,.1,{to:880,gl:.12});tone(1174.7,.24,.55,.08);},
  theme(){tone(1318.5,0,.07,.09,{lp:5000});tone(329.6,.012,.13,.13,{h:.08,h3:0});},
  error(){tap();tone(233.08,0,.2,.2,{lp:1100});tone(185,.13,.36,.2,{lp:1000});},
- tap(){tone(330,0,.05,.09,{to:210,a:.002,h:.2,h3:.05,lp:1900});},
+ tap(){tone(360,0,.11,.1,{to:215,gl:.05,a:.002,h:.28,h3:.08,lp:2400});tone(1250,0,.03,.03,{lp:5000});},
+ close(){air(0,.17,1500,420,.05);tone(466.16,.01,.2,.06,{to:311.13,gl:.11,a:.006,lp:1700});},
  landing(){tone(1174.7,.03,.3,.06);tone(98,.1,2.2,.12,{a:.7,h:.35,h3:.12,lp:700});air(.2,1.5,260,2600,.09);[293.66,369.99,440,587.33].forEach((f,i)=>tone(f,.6+i*.2,1.3-i*.1,.06,{a:.03,lp:2000}));tone(146.83,1.62,1.7,.13,{h:.3,lp:1200});tone(739.99,1.62,1.5,.09);tone(1174.7,1.66,1.7,.08);},
  payment(){tap();tone(130.81,.02,1.2,.12,{h:.3,lp:900});[392,523.25,659.25].forEach((f,i)=>tone(f,.02+i*.1,.5,.1));[783.99,1046.5,1318.5].forEach(f=>tone(f,.38,1.5,.075,{a:.012}));tone(2093,.52,.9,.025);},
  signin(){tap();tone(440,0,.35,.12);tone(659.25,.13,.8,.13);},
@@ -35,7 +36,7 @@ const synth=(c,bus,name,t,late=0,pace=1)=>{const when=at=>at/pace-late;const out
 };
 const makeBus=c=>{const m=c.createGain(),z=c.createDynamicsCompressor(),r=c.createConvolver(),w=c.createGain(),n=Math.round(c.sampleRate*.9),b=c.createBuffer(2,n,c.sampleRate);for(let k=0;k<2;k++){const x=b.getChannelData(k);for(let i=0;i<n;i++)x[i]=(Math.random()*2-1)*Math.pow(1-i/n,3.6);}r.buffer=b;z.threshold.value=-9;z.knee.value=8;z.ratio.value=8;z.attack.value=.003;z.release.value=.16;w.gain.value=.14;m.gain.value=.8;m.connect(z);m.connect(r).connect(w).connect(z);z.connect(c.destination);return m;};
 /* effect name, strength, vibration pattern */
-const TOUCH={logo:['align',.8,12],download:['tick',1,14],success:['success',1,[14,50,24]],sent:['align',.9,12],theme:['tick',.7,8],error:['error',1,[28,60,28]],payment:['success',1,[14,50,14,50,30]],signin:['success',.8,[12,40,16]],signout:['align',.6,10],coupon:['success',.8,[10,36,14]],attach:['align',.8,12],copy:['tick',.7,9],plan:['tick',.7,8]};
+const TOUCH={logo:['align',.8,12],download:['tick',1,14],success:['success',1,[14,50,24]],sent:['align',.9,12],theme:['tick',.7,8],error:['error',1,[28,60,28]],payment:['success',1,[14,50,14,50,30]],signin:['success',.8,[12,40,16]],signout:['align',.6,10],coupon:['success',.8,[10,36,14]],attach:['align',.8,12],copy:['tick',.7,9],plan:['tick',.7,8],close:['tick',.6,8]};
 let ctx=null,bus=null;const lastAt={};
 const feel=n=>{const [name,power,beat]=TOUCH[n]||[];if(!name)return;try{if(navigator.playHaptics){try{navigator.playHaptics(name,power);}catch(e){navigator.playHaptics('align',power);}}else if(canFeel)navigator.vibrate(beat);}catch(e){}};
 /* opened early, so the first sound of a page is not lost while the speakers wake up */
@@ -43,7 +44,7 @@ function wake(){if(!on())return false;try{if(!ctx){ctx=new (window.AudioContext|
 /* opt.start: the wall-clock moment the logo drawing began; opt.pace: how fast it runs */
 function play(name,opt){
  if(!on()||!(name in LV)||document.hidden)return;
- const asked=performance.now(),o=opt||{};if(asked-(lastAt[name]??-1e9)<500)return;lastAt[name]=asked;
+ const asked=performance.now(),o=opt||{};if(asked-(lastAt[name]??-1e9)<(name==='tap'?90:500))return;lastAt[name]=asked;
  if(!o.quiet)feel(name);if(!wake())return;
  const go=()=>{if(ctx.state!=='running')return false;const late=o.start?Math.max(0,(performance.timeOrigin+performance.now()-o.start)/1000):0;
   if(!o.start&&performance.now()-asked>1500)return true;try{synth(ctx,bus,name,ctx.currentTime+.015,late,o.pace||1);}catch(e){}return true;};
@@ -58,14 +59,20 @@ window.WLFeel={on,set,label,play};
 let touched=-1e9,clicked=-1e9;
 const touch=()=>{touched=performance.now();wake();};
 ['pointerdown','pointerup','touchend','keydown'].forEach(k=>addEventListener(k,touch,{capture:true,passive:true}));
-document.addEventListener('click',e=>{clicked=performance.now();const t=e.target;if(!t||!t.closest)return;
+const CLOSE='[data-x],[data-close],.acct-close,.guest-close,.offer-close,.coffee-x-btn,.bc-x,.sd-x,.pmx-x,.ot-x,.ob-x,.lng-x,[aria-label^="Close"],[aria-label^="Dismiss"]';
+let pressed=null;const since=n=>performance.now()-(lastAt[n]??-1e9);
+document.addEventListener('click',e=>{clicked=performance.now();const t=e.target;if(!t||!t.closest)return;pressed=t;
  if(t.closest('[data-pi-dl],[data-mcp-dl],a[download]')){play('download');return;}
- /* a light tap under the main buttons */
- const b=t.closest('.btn,.lx-btn,.acct-btn,.home-btn');if(b&&e.isTrusted&&!b.disabled&&b.getAttribute('aria-disabled')!=='true')play('tap');},true);
+ if(!e.isTrusted)return;
+ const b=t.closest('button,a[href],summary,[role=button],[role=tab],[role=menuitem],.btn');if(!b||b.disabled||b.getAttribute('aria-disabled')==='true')return;
+ if(b.matches(CLOSE)){play('close');return;}
+ /* these have a sound of their own */
+ if(b.matches('.pmx-btn,[data-theme-set],[data-feel-set],[data-bill],.wlf-y,.wlf-foot'))return;
+ play('tap');},true);
 /* plan and billing choices */
 document.addEventListener('click',e=>{const b=e.isTrusted&&e.target.closest&&e.target.closest('[data-bill][aria-pressed=false]');if(b)play('plan');},true);
 document.addEventListener('change',e=>{const n=e.target;if(!n.matches)return;
- if(n.matches('input[type=file]')){if(n.files&&n.files.length)added();}else if(e.isTrusted&&n.matches('input[type=radio],select')&&/plan|bill/i.test(n.name||n.id))play('plan');},true);
+ if(n.matches('input[type=file]')){if(n.files&&n.files.length)added();}else if(e.isTrusted&&n.matches('input[type=radio],select')&&/plan|bill/i.test(n.name||n.id))play('plan');else if(e.isTrusted&&n.matches('input[type=radio],input[type=checkbox],select'))play('tap');},true);
 /* a file that is turned down only gets the error sound */
 const added=()=>setTimeout(()=>{if(performance.now()-(lastAt.error??-1e9)>400)play('attach');},90);
 document.addEventListener('drop',e=>{if(e.dataTransfer&&e.dataTransfer.files&&e.dataTransfer.files.length&&e.target.closest&&e.target.closest('form'))added();},true);
@@ -74,12 +81,13 @@ let theme=root.getAttribute('data-theme')||'light';
 new MutationObserver(l=>{const now=performance.now();
  for(const m of l){const n=m.target;
   if(m.attributeName==='data-theme'){if(n===root){const v=root.getAttribute('data-theme')||'light';if(v!==theme){theme=v;if(now-clicked<1500)play('theme');}}}
-  else if(m.attributeName==='open'){if(n.nodeName==='DIALOG'&&n.open&&now-touched<3000)play('open');}
+  else if(m.attributeName==='open'){if(n.nodeName==='DIALOG'){if(n.open){if(now-touched<3000)play('open');}else if(now-touched<1200&&Math.min(since('signin'),since('signout'),since('success'),since('open'))>900)play('close');}}
+  else if(m.attributeName==='aria-expanded'){if(n.matches('.pmx-btn')&&now-touched<900){if(n.getAttribute('aria-expanded')==='true')play('open');else if(!(pressed&&pressed.closest('.pmx-item')))play('close');}}
   else if(m.attributeName==='data-state'){if(n.dataset.state==='sent'&&n.matches('button'))play('sent');}
   else if(m.attributeName==='aria-invalid'){if(n.getAttribute('aria-invalid')==='true'&&now-touched<30000&&n.getClientRects().length)play('error');}
   else if(m.attributeName==='data-error'){if(n.dataset.error==='false'&&/coupon/i.test(n.id)&&now-touched<30000)setTimeout(()=>{if(/applied/i.test(n.textContent)&&!/^no\b|removed/i.test(n.textContent.trim()))play('coupon');},30);if(n.dataset.error==='true'&&now-touched<30000)setTimeout(()=>{if(n.isConnected&&n.dataset.error==='true'&&n.textContent.trim()&&n.getClientRects().length)play('error');},30);}
   else if(m.attributeName==='data-ty-state'){if(n.dataset.tyState==='confirmed')paid();}
- }}).observe(root,{subtree:true,attributes:true,attributeFilter:['data-theme','data-state','data-error','data-ty-state','aria-invalid','open']});
+ }}).observe(root,{subtree:true,attributes:true,attributeFilter:['data-theme','data-state','data-error','data-ty-state','aria-invalid','open','aria-expanded']});
 /* payment confirmed: once per order */
 function paid(){const k='wl.paid:'+location.search;if(!/[?&]provider=/.test(location.search))return;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');}catch(e){}const go=()=>play('payment');window.WLCurl?WLCurl.done(go):go();}
 const signedIn=()=>{try{return !!JSON.parse(localStorage.getItem('ajoy.acct')||'null');}catch(e){return false;}};

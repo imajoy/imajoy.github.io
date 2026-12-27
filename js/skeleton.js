@@ -33,8 +33,10 @@ const reveal=()=>{if(over)return;over=true;ph.classList.add('done');document.doc
 /* the page's real load time is shared between the two steps: about 70% logo, 30% outline. Nothing is added: the page appears the moment it is ready.
    How long this page took last time is remembered, so the logo knows when to hand over to the outline. */
 const KEY='ajoy.ld.'+(s.dataset.p||location.pathname);let est=900;try{est=Math.min(4000,Math.max(300,+localStorage.getItem(KEY)||900));}catch(e){}
-const liftTimer=setTimeout(lift,est*.7);
-const finish=()=>{if(over)return;clearTimeout(liftTimer);try{localStorage.setItem(KEY,String(Math.round(est*.5+Math.min(performance.now()-t0,4000)*.5)));}catch(e){}lift();requestAnimationFrame(reveal);};
+/* the W always finishes drawing before the logo lifts */
+const afterLogo=f=>window.WLCurl?WLCurl.done(f):f();
+const liftTimer=setTimeout(()=>afterLogo(lift),est*.7);let ending=false;
+const finish=()=>{if(over||ending)return;ending=true;clearTimeout(liftTimer);try{localStorage.setItem(KEY,String(Math.round(est*.5+Math.min(performance.now()-t0,4000)*.5)));}catch(e){}afterLogo(()=>{lift();requestAnimationFrame(reveal);});};
 const fonts=()=>document.fonts?.ready||Promise.resolve();
 /* wait until the page stops changing (nothing added or rewritten for a moment), so it is never shown half built */
 const settle=(quiet,cap)=>{let t;const mo=new MutationObserver(l=>{if(!l.some(m=>!(m.target.closest&&m.target.closest('.xp-fill,.xp-cur,.xp-canvas'))))return;clearTimeout(t);t=setTimeout(fin,quiet);});const fin=()=>{mo.disconnect();clearTimeout(t);clearTimeout(c);finish();};const c=setTimeout(fin,cap);mo.observe(document.body,{childList:true,subtree:true,characterData:true,attributes:true});t=setTimeout(fin,quiet);};

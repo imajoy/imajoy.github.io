@@ -1637,19 +1637,16 @@ html[data-checkout-step=billing] .pay-skel{display:none}
 .pg-ring{color:var(--ink,#0E1220)}
 .pl-mark{overflow:visible}
 .pl-tile{transform-box:fill-box;transform-origin:center;animation:plTile .9s cubic-bezier(.22,1,.36,1) both}
-.pl-line{stroke-dasharray:40;stroke-dashoffset:40;animation:plDraw 1.5s .35s cubic-bezier(.45,0,.2,1) infinite}
-.pl-d1,.pl-d2{transform-box:fill-box;transform-origin:center;animation:plPop 1.5s .35s cubic-bezier(.22,1,.36,1) infinite}
-.pl-d2{animation-delay:.75s}
+.pl-w{transform-box:fill-box;transform-origin:50% 55%;animation:plW 2.1s .3s infinite both}
 .pl-word{font:650 1.05rem/1 inherit;letter-spacing:.14em;text-transform:uppercase;color:color-mix(in srgb,currentColor 70%,transparent);animation:plFade .8s .2s cubic-bezier(.22,1,.36,1) both}
 html[data-theme=dark] .pg-skel[data-t=pay]{color:#F1F2F4}html:not([data-theme=dark]) .pg-skel[data-t=pay]{color:#1A1204}
 .pl-bar{position:relative;width:120px;height:3px;border-radius:3px;overflow:hidden;background:color-mix(in srgb,currentColor 14%,transparent)}
 .pl-bar i{position:absolute;inset:0;width:45%;border-radius:3px;background:linear-gradient(90deg,#F2B64F,#FFE2A0);animation:plBar 1.4s cubic-bezier(.45,0,.2,1) infinite}
 @keyframes plTile{from{opacity:0;transform:scale(.7)}to{opacity:1;transform:none}}
-@keyframes plDraw{0%{stroke-dashoffset:40}55%,100%{stroke-dashoffset:0}}
-@keyframes plPop{0%,25%{transform:scale(0)}55%,100%{transform:scale(1)}}
+@keyframes plW{0%{clip-path:inset(0 100% 0 0);transform:scale(.92);opacity:1;animation-timing-function:cubic-bezier(.65,0,.2,1)}46%{clip-path:inset(0 0 0 0);transform:scale(1);animation-timing-function:linear}86%{clip-path:inset(0 0 0 0);transform:scale(1);opacity:1;animation-timing-function:ease-in}100%{clip-path:inset(0 0 0 0);transform:scale(1.03);opacity:0}}
 @keyframes plFade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
 @keyframes plBar{0%{transform:translateX(-100%)}100%{transform:translateX(230%)}}
-@media(prefers-reduced-motion:reduce){.pl-tile,.pl-line,.pl-d1,.pl-d2,.pl-word,.pl-bar i{animation:none}.pl-line{stroke-dashoffset:0}}
+@media(prefers-reduced-motion:reduce){.pl-tile,.pl-w,.pl-word,.pl-bar i{animation:none}}
 
 /* Every page: the cover is solid from the first paint (nothing shows half built); the logo itself arrives a beat later, so a fast page simply fades in. */
 .pg-skel[data-logo]{opacity:1;animation:sk-failsafe .01s linear 10s forwards;transition:opacity .45s cubic-bezier(.22,1,.36,1),visibility 0s .45s}
@@ -1681,6 +1678,14 @@ html.pg-wait body>:not(.pg-skel),html.pg-wait body>:not(.pg-skel) *,html.pg-wait
 
 /* Pages whose real pill bar drops in by itself: the grey stand-in bar is not drawn, so the bar is never seen vanishing and then dropping in again. */
 html.pill-pending .pg-skel .sk-nav,html.pill-entering .pg-skel .sk-nav,html.pill-pending .pg-ph .ph-nav,html.pill-entering .pg-ph .ph-nav{visibility:hidden}
+
+/* Wrapline W mark: springs in with the landing header, tilts gently on hover */
+@keyframes wlMarkIn{from{opacity:0;transform:scale(.6) rotate(-14deg)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:no-preference){
+ .brand .mark{transition:transform .7s cubic-bezier(.16,1,.3,1)}
+ .lx-page .brand .mark{animation:wlMarkIn .95s .12s cubic-bezier(.16,1,.3,1) both}
+ @media(hover:hover) and (pointer:fine){.brand:hover .mark{transform:rotate(-7deg) scale(1.09)}}
+}
 /* hover-fx.css */
 /* Site-wide hover feedback (loaded on every page). Mouse/pen only, so phones never get "stuck" hover states.
    It uses the separate `translate` and `scale` properties, so it never fights an element's own transform animations,

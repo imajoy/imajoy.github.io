@@ -36,12 +36,10 @@ export async function invoicesToPdf(docs){
     const wrap=(t,f,s,max)=>{const out=[];let cur='';for(const w of plain(t).split(' ')){const n=cur?cur+' '+w:w;if(width(n,f,s)>max&&cur){out.push(cur);cur=w;}else cur=n;}if(cur)out.push(cur);return out;};
     const rule=yy=>page.drawLine({start:{x:M,y:yy},end:{x:W-M,y:yy},thickness:.7,color:line});
     /* header: brand + seller (left), title and key facts (right) */
-    /* the real Wrapline mark (assets/logo-mark.svg), scaled from its 32-unit box to 24pt */
-    const mk={x:M,y:y+4,scale:.75};
-    page.drawSvgPath('M8 0H24Q32 0 32 8V24Q32 32 24 32H8Q0 32 0 24V8Q0 0 8 0Z',{...mk,color:blue,borderWidth:0});
-    page.drawSvgPath('M7.5 23.5C15 23.5 17 8.5 24.5 8.5',{...mk,borderColor:rgb(1,1,1),borderWidth:1.7,borderLineCap:LineCapStyle.Round});
-    page.drawSvgPath('M7.5 20.3l3.2 3.2-3.2 3.2-3.2-3.2z',{...mk,color:rgb(1,1,1),borderWidth:0});
-    page.drawSvgPath('M24.5 5.3l3.2 3.2-3.2 3.2-3.2-3.2z',{...mk,color:rgb(1,1,1),borderWidth:0});
+    /* the real Wrapline mark (assets/logo-mark.svg), scaled from its 512-unit box to 24pt */
+    const mk={x:M,y:y+4,scale:.046875};
+    page.drawSvgPath('M116 0H396Q512 0 512 116V396Q512 512 396 512H116Q0 512 0 396V116Q0 0 116 0Z',{...mk,color:blue,borderWidth:0});
+    page.drawSvgPath('M314.3 231.9L317.6 226L321.4 216.6L323.9 206.8L324.6 200.4L324.8 193.3L323.8 183.2L321.2 173.4L318.9 167.4L315.9 161.4L310.4 153.2L306.1 148.1L298.6 141.3L289.6 135.3L281.1 131.2L270.8 128.1L264.4 127L257.7 126.5L247.9 127L241.2 128.1L231.5 131L219.4 137L213.4 141.3L208.5 145.5L201.7 153L195.7 162.2L192.4 169.1L189.7 177L188 184.8L187.2 193L187.4 200.7L188.5 208.9L190.7 216.9L193.3 223.8L197.7 231.9L273.5 349.8L278.6 356.8L284.7 363.5L291.2 369.2L301.7 376L309.6 379.8L321.1 383.4L330.1 385L342.5 385.4L353.7 384.1L363 381.7L372.3 378L383.1 371.7L390.9 365.5L397.9 358.4L402.6 352.2L407.8 343.7L412.7 332.2L414.7 325L416.1 316.7L416.6 308.9L416.6 171.6L415.7 165.8L412.8 160L409.3 156.2L403.6 152.9L397.9 151.7L391.4 152.3L386 154.7L382.9 157.1L380.4 160L377.7 165.2L376.6 171.6L376.6 307.7L376.2 313.2L374.3 320.9L370.8 327.9L365.5 334.5L359.9 339.1L355.7 341.6L347.8 344.5L341.8 345.4L335.7 345.4L327.4 343.8L322.4 341.7L317.1 338.6L312.5 334.8L307.1 328.1L231.8 211L229.5 206.8L228.2 203.2L227.1 196L227.3 192.1L228.5 186.5L232.7 178.2L236.3 174.2L240.6 170.9L245.4 168.5L251 166.9L256.4 166.5L261.8 167L265.1 167.9L270.4 170.3L274.8 173.4L277.6 176.1L281 180.8L284.2 189.1L284.9 195.2L284 202.5L280.7 210.3L263 237.7L286.8 274.7ZM95.6 169L96.5 165.2L98.1 161.7L100.4 158.5L103.2 155.8L106.6 153.7L110.2 152.3L114.1 151.7L118 151.8L124.2 153.7L129.5 157.5L132.4 161.1L133.9 164L135.2 169L135.4 309.6L136.1 315L137.5 320.3L139.7 325.3L142.5 329.9L146.9 335L151.6 338.8L156.8 341.8L163.1 344.2L169 345.3L176.9 345.4L181.7 344.6L187.4 342.7L191.8 340.6L195.8 337.9L199.5 334.8L202.4 331.6L225.2 296.6L249 333.5L237.2 351.8L231.6 358.9L222.7 367.6L212.5 374.8L203.6 379.3L196.9 381.8L188.1 384L174.8 385.5L161.1 384.6L147.8 381.3L141.7 378.9L133.1 374.4L122.7 367L117.5 362.1L112.5 356.5L105.4 345.9L102 339.2L99.4 332.5L96.4 320.1L95.5 310.1Z',{...mk,color:rgb(1,1,1),borderWidth:0});
     text('WRAPLINE',M+34,y-9,{f:bold,s:13});
     let ly=y-38;
     [...paper.querySelectorAll('.iv-from>span')].forEach((s,i)=>{text(T(s),M,ly,{f:i?reg:bold,s:9,c:i?mute:ink});ly-=12;});

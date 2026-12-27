@@ -30,7 +30,7 @@ html[data-theme=dark] :is(.fs-wnav b,.fs-wh,.fs-wbtn){background:#2D3140}html[da
 .fs-wpage{position:relative;padding:0!important;gap:0!important;opacity:1!important;display:block!important;background:radial-gradient(70% 90% at 70% 0%,color-mix(in srgb,var(--wa) 22%,transparent),transparent 70%),var(--wb)}
 .fs-wnav{display:flex!important;align-items:center;gap:16px;margin:0!important;padding:13px 22px;font:600 11px/1 var(--sans);color:var(--wi)}
 .fs-wnav b{width:auto!important;height:auto!important;background:none!important;border-radius:0!important;font:700 12.5px/1 var(--sans);margin-right:auto;color:var(--wi)}
-.fs-wlogo{width:20px!important;height:20px!important;background:none!important;padding:0!important}.fs-wlogo svg{width:20px;height:20px;display:block}.fs-wlogo rect{fill:var(--wa)}.fs-wlogo path{stroke:var(--wb2)}
+.fs-wlogo{width:20px!important;height:20px!important;background:none!important;padding:0!important}.fs-wlogo svg{width:20px;height:20px;display:block}.fs-wlogo rect{fill:var(--wa)}.fs-wlogo path{stroke:none;fill:var(--wb2)}
 .fs-wnav .fs-wl2n{width:auto!important;height:auto!important;background:none!important;color:var(--wm);font-size:11px}
 .fs-wnav .fs-wl2n:first-of-type{margin-left:0!important}
 .fs-wacct{padding:7px 12px;border-radius:999px;border:1px solid color-mix(in srgb,var(--wi) 18%,transparent);font-size:10.5px}

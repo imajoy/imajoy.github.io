@@ -91,3 +91,6 @@ html[data-theme=dark] .pmx-field input,html[data-theme=dark] .pmx-field textarea
 .pmx-seg.pmx-seg-2{grid-template-columns:repeat(2,1fr)}
 .pmx-seg.pmx-seg-2>i{width:calc((100% - 8px)/2)}
 .pmx-seg button[hidden]{display:none}
+
+/* short screens: the menu scrolls inside itself, so Sign out is always reachable */
+.pmx-menu{max-height:calc(100dvh - 92px);overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;box-sizing:border-box}

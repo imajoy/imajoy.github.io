@@ -43,6 +43,7 @@
           buttons get a firmer tick than links, and the main call-to-action a double tap ---- */
   if (navigator.vibrate) document.addEventListener('pointerup', function (e) {
     if (e.pointerType !== 'touch') return;
+    try { if (localStorage.getItem('wl-feel') === 'off') return; } catch (x) {}
     var el = target(e.target); if (!el) return;
     try {
       if (el.matches('.btn-blue,.btn-primary,[data-continue-payment]')) navigator.vibrate([9, 36, 9]);

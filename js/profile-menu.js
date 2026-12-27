@@ -7,7 +7,7 @@ const cfg=window.AJOY_CONFIG||{};
 if(cfg.accountOpen&&cfg.sheetUrl)setTimeout(setup,0);
 function setup(){
  const anchor=document.querySelector('.acct-btn');if(!anchor||!anchor.parentElement)return;
- const link=document.createElement('link');link.rel='stylesheet';link.href='/css/profile.css?v=pf9x';document.head.append(link);
+ const link=document.createElement('link');link.rel='stylesheet';link.href='/css/profile.css?v=pf10';document.head.append(link);
  document.documentElement.dataset.profileReady='';
  const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
  const calm=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -18,6 +18,8 @@ function setup(){
   out:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 4H6a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h4M15 8l4 4-4 4M19 12H9"/></svg>',
   sun:'<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.9 4.9l1.4 1.4m11.4 11.4l1.4 1.4M2 12h2m16 0h2M4.9 19.1l1.4-1.4m11.4-11.4l1.4-1.4"/></svg>',
   moon:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>',
+  sound:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z"/><path d="M15.5 9.2a4 4 0 0 1 0 5.6M18 6.8a7.4 7.4 0 0 1 0 10.4"/></svg>',
+  mute:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z"/><path d="M16 9.8l4.4 4.4m0-4.4L16 14.2"/></svg>',
   globe:'<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.6 3.9 5.6 3.9 9s-1.3 6.4-3.9 9c-2.6-2.6-3.9-5.6-3.9-9S9.4 5.6 12 3z"/></svg>',
   auto:'<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 3.5v17a8.5 8.5 0 0 0 0-17z" fill="currentColor" stroke="none"/></svg>'
  };
@@ -32,6 +34,8 @@ function setup(){
  function themeMode(){return window.AjoyTheme?.mode?.()||'light';}
  /* Auto (follow the clock) is switched off in js/theme-boot.js; its option stays in the markup, hidden */
  const autoOn=window.AjoyTheme?.auto===true;
+ /* sound and haptics (js/feel.js) */
+ function feelRow(){const F=window.WLFeel;if(!F)return'';const v=F.on();return '<div class="pmx-theme pmx-feel" style="--i:6"><span class="pmx-label">'+esc(F.label)+'</span><div class="pmx-seg pmx-seg-2" role="radiogroup" aria-label="'+esc(F.label)+'" style="--at:'+(v?0:1)+'"><i aria-hidden="true"></i><button type="button" role="radio" aria-checked="'+v+'" data-feel-set="on">'+ic.sound+'<span>On</span></button><button type="button" role="radio" aria-checked="'+!v+'" data-feel-set="off">'+ic.mute+'<span>Off</span></button></div></div>';}
  function build(){
   const s=getAccountSession();if(!s)return;
   const mode=themeMode(),idx={light:0,dark:1,auto:2}[mode];
@@ -41,8 +45,8 @@ function setup(){
    '<button class="pmx-item" type="button" role="menuitem" data-go="billing" style="--i:3">'+ic.bill+'<span><b>Payment &amp; billing</b><small>'+esc(summary(profile))+'</small></span></button>'+
    (window.AjoyLang?.enabled?'<button class="pmx-item" type="button" role="menuitem" data-go="lang" style="--i:4">'+ic.globe+'<span><b>Language</b><small class="notranslate" translate="no">'+esc(window.AjoyLang.entry()[1])+'</small></span></button>':'')+
    '<div class="pmx-theme" style="--i:5"><span class="pmx-label">Appearance</span><div class="pmx-seg'+(autoOn?'':' pmx-seg-2')+'" role="radiogroup" aria-label="Appearance" style="--at:'+idx+'"><i aria-hidden="true"></i>'+
-    [['light','Light',ic.sun],['dark','Dark',ic.moon],['auto','Auto',ic.auto]].map(([v,t,i])=>'<button type="button" role="radio" aria-checked="'+(mode===v)+'" data-theme-set="'+v+'"'+(v==='auto'&&!autoOn?' hidden disabled':'')+'>'+i+'<span>'+t+'</span></button>').join('')+'</div></div>'+
-   '<button class="pmx-item pmx-out" type="button" role="menuitem" data-go="out" style="--i:6">'+ic.out+'<span><b>Sign out</b></span></button>';
+    [['light','Light',ic.sun],['dark','Dark',ic.moon],['auto','Auto',ic.auto]].map(([v,t,i])=>'<button type="button" role="radio" aria-checked="'+(mode===v)+'" data-theme-set="'+v+'"'+(v==='auto'&&!autoOn?' hidden disabled':'')+'>'+i+'<span>'+t+'</span></button>').join('')+'</div></div>'+feelRow()+
+   '<button class="pmx-item pmx-out" type="button" role="menuitem" data-go="out" style="--i:7">'+ic.out+'<span><b>Sign out</b></span></button>';
   paintAv(menu.querySelector('.pmx-av-lg'));
  }
  document.addEventListener('ajoy:profile-saved',e=>{profile=e.detail;paintBtn();if(!menu.hidden){const l=menu.querySelector('.pmx-av-lg');if(l)paintAv(l);}});
@@ -71,7 +75,9 @@ function setup(){
  addEventListener('scroll',()=>{if(!menu.hidden)close();},{passive:true});
  menu.addEventListener('click',e=>{
   const t=e.target.closest('[data-theme-set]');
-  if(t){const v=t.dataset.themeSet;if(v==='auto'&&!autoOn)return;window.AjoyTheme?.pin?.(v);const seg=menu.querySelector('.pmx-seg');seg.style.setProperty('--at',{light:0,dark:1,auto:2}[v]);seg.querySelectorAll('button').forEach(b=>b.setAttribute('aria-checked',String(b===t)));return;}
+  if(t){const v=t.dataset.themeSet;if(v==='auto'&&!autoOn)return;window.AjoyTheme?.pin?.(v);const seg=t.closest('.pmx-seg');seg.style.setProperty('--at',{light:0,dark:1,auto:2}[v]);seg.querySelectorAll('button').forEach(b=>b.setAttribute('aria-checked',String(b===t)));return;}
+  const s=e.target.closest('[data-feel-set]');
+  if(s){const v=s.dataset.feelSet==='on',seg=s.closest('.pmx-seg');window.WLFeel?.set(v);seg.style.setProperty('--at',v?0:1);seg.querySelectorAll('button').forEach(b=>b.setAttribute('aria-checked',String(b===s)));return;}
   const g=e.target.closest('[data-go]');if(!g)return;
   const go=g.dataset.go;
   if(go==='plan'){close();location.href='/account.html#subscriptions';}

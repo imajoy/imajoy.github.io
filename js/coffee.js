@@ -45,8 +45,12 @@ function setup(){
   card.append(h);setTimeout(()=>h.remove(),2700);
  }
 
+ let queued=0;
  function show(){
-  if(shown||gone)return;shown=true;
+  if(shown||gone)return;
+  /* one message at a time: the sound notice (js/feel.js) goes first */
+  if(window.WLFeel&&WLFeel.asking){clearTimeout(queued);queued=setTimeout(show,1200);return;}
+  shown=true;
   document.body.append(root);
   void root.offsetWidth;
   root.dataset.state='in';

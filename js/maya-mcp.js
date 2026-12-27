@@ -4,7 +4,7 @@
  const root=document.documentElement;
  // reveal on scroll
  if(!reduce&&'IntersectionObserver' in window){
-  const sel='.mm-q,.mm-facts>div,.mm-note,.mm-sh,.mm-guide,.mm-row,.mm-pc,.mm-good,.mm-pv>div,.mm-steps>li,.mm-fig-wide,.mm-shot,.mm-items>div';
+  const sel='.mm-q,.mm-facts>div,.mm-note,.mm-sh,.mm-guide,.mm-row,.mm-pc,.mm-good,.mm-pv>div,.mm-steps>li,.mm-fig-wide,.mm-shot,.mm-items>div,.mm-vt';
   const els=[...document.querySelectorAll(sel)];
   // headings: words rise out of a mask, one after another
   // headings fade up with their section as plain text, so the page translator always sees whole sentences and every heading stays on one line
@@ -123,3 +123,5 @@
   }
  }
 })();
+/* arriving from /maya-mcp-2025 and the like: scroll to the versions, then keep the address clean */
+if(location.hash==='#versions')addEventListener('load',()=>setTimeout(()=>{const e=document.getElementById('versions');if(e&&scrollY<200)e.scrollIntoView();history.replaceState(history.state,'',location.pathname+location.search);},900),{once:true});

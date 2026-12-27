@@ -2273,6 +2273,15 @@ body:has(.coffee[data-state=in],.coffee[data-state=idle]) .mm-top{bottom:154px;t
 .mm-shot-q .mm-live{transition:transform .5s var(--out),opacity .4s ease}.mm-shot-q .mm-live.gone{opacity:0;transform:translateY(12px) scale(.98)}
 .mm-items>div dt,.mm-items>div dd{transition:opacity .4s ease}
 .mc-on .mm-items>div:not(.lit) dt,.mc-on .mm-items>div:not(.lit) dd{opacity:.42}
+/* ---------- supported Maya versions ---------- */
+.mm-vt{background:var(--card);border-radius:24px;padding:18px 34px 32px;display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:48px;align-items:center}
+.mm-vt table{width:100%;border-collapse:collapse;font-size:16px;text-align:left}
+.mm-vt th,.mm-vt td{padding:15px 12px 15px 0;border-bottom:1px solid var(--line);white-space:nowrap}
+.mm-vt tbody tr:last-child>*{border-bottom:0}
+.mm-vt thead th{font-size:13.5px;font-weight:500;color:var(--mute)}
+.mm-vt tbody th{font-weight:600;color:var(--ink)}.mm-vt td{color:var(--mute)}
+@media(max-width:860px){.mm-vt{grid-template-columns:1fr;gap:20px;padding:10px 22px 26px}}
+@media(max-width:480px){.mm-vt table{font-size:14.5px}.mm-vt thead th{font-size:12px}.mm-vt th,.mm-vt td{padding:13px 6px 13px 0}}
 /* coffee.css */
 /* "Buy me a coffee" pop-up. A little mug swoops in along an arc, lands with a bounce, and then floats.
    Only transform and opacity animate. Shown on the download, thank-you and tool pages (never the landing page). */

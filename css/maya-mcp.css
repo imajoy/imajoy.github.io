@@ -416,3 +416,16 @@ body:has(.coffee[data-state=in],.coffee[data-state=idle]) .mm-top{bottom:154px;t
 
 .mm-icon{display:block;width:72px;height:72px;border-radius:17px;margin:0 auto 22px;box-shadow:0 8px 24px rgba(61,139,255,.3)}
 .mm-icon-s{width:56px;height:56px;border-radius:13px;margin:0}
+
+/* ---------- the menu inside Maya ---------- */
+.mm-ui{display:grid;grid-template-columns:minmax(0,266px) minmax(0,1fr) minmax(0,368px);gap:44px;align-items:center}
+.mm-shot{margin:0}
+.mm-shot img{display:block;width:100%;height:auto;filter:drop-shadow(0 18px 34px rgba(12,18,32,.24));transition:transform .8s var(--out)}
+.mm-shot:hover img{transform:translateY(-5px)}
+.mm-shot figcaption{margin:20px 0 0;text-align:center;font-size:14px;color:var(--mute)}
+.mm-items{margin:0;display:grid;gap:22px}
+.mm-items dt{font-weight:600;font-size:17px;letter-spacing:-.01em;color:var(--ink)}
+.mm-items dd{margin:5px 0 0;font-size:15px;line-height:1.55;color:var(--mute)}
+.mm-uinote{margin:34px 0 0;text-align:center;font-size:13.5px;color:var(--mute)}
+@media(max-width:1100px){.mm-ui{grid-template-columns:minmax(0,266px) minmax(0,1fr);gap:40px}.mm-shot-q{grid-column:1/-1;width:min(100%,368px);justify-self:center}}
+@media(max-width:640px){.mm-ui{grid-template-columns:1fr;gap:34px}.mm-shot{width:min(100%,280px);justify-self:center}.mm-shot-q{width:min(100%,340px)}}

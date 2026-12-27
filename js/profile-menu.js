@@ -8,7 +8,7 @@ const cfg=window.AJOY_CONFIG||{};
 if(cfg.accountOpen&&cfg.sheetUrl)setTimeout(setup,0);
 function setup(){
  const anchor=document.querySelector('.acct-btn');if(!anchor||!anchor.parentElement)return;
- const link=document.createElement('link');link.rel='stylesheet';link.href='/css/profile.css?v=pf11';document.head.append(link);
+ const link=document.createElement('link');link.rel='stylesheet';link.href='/css/profile.css?v=pf12';document.head.append(link);
  document.documentElement.dataset.profileReady='';
  const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
  const calm=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -58,7 +58,7 @@ function setup(){
  function paintAv(n){const guest=!getAccountSession();n.toggleAttribute('data-guest',guest);if(guest){n.style.backgroundImage='';delete n.dataset.photo;n.innerHTML=ic.me;return;}if(profile&&profile.photo){n.style.backgroundImage='url("'+profile.photo+'")';n.dataset.photo='';n.textContent='';}else{n.style.backgroundImage='';delete n.dataset.photo;n.textContent=initial();}}
  let shownFor=null;
  function paintBtn(){const s=getAccountSession(),was=wrap.hidden;wrap.hidden=false;if(was&&!/pill-(pending|entering)/.test(document.documentElement.className)&&!matchMedia('(prefers-reduced-motion:reduce)').matches){wrap.classList.add('pmx-in');wrap.addEventListener('animationend',()=>wrap.classList.remove('pmx-in'),{once:true});}const who=s?s.email:'';if(shownFor!==null&&shownFor!==who&&!menu.hidden)close(true);shownFor=who;paintAv(av);btn.setAttribute('aria-label',s?'Profile and settings':'Settings');if(s)btn.title=s.email;else btn.removeAttribute('title');}
- function place(){const r=btn.getBoundingClientRect();const w=Math.min(318,innerWidth-24),left=Math.min(Math.max(12,r.right-w),innerWidth-w-12);menu.style.top=Math.round(r.bottom+10)+'px';menu.style.right='auto';menu.style.left=Math.round(left)+'px';menu.style.transformOrigin=Math.round(r.left+r.width/2-left)+'px -6px';}
+ function place(){const r=btn.getBoundingClientRect();const w=Math.min(innerHeight<=480&&innerWidth>=560?540:318,innerWidth-24),left=Math.min(Math.max(12,r.right-w),innerWidth-w-12);menu.style.top=Math.round(r.bottom+10)+'px';menu.style.right='auto';menu.style.left=Math.round(left)+'px';menu.style.transformOrigin=Math.round(r.left+r.width/2-left)+'px -6px';}
  let closing=0;
  function open(){
   clearTimeout(closing);build();place();menu.hidden=false;btn.setAttribute('aria-expanded','true');

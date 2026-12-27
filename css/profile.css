@@ -99,3 +99,10 @@ html[data-theme=dark] .pmx-field input,html[data-theme=dark] .pmx-field textarea
 .pmx-av[data-guest]{background:color-mix(in srgb,var(--ink,#0e1220) 8%,transparent);color:var(--ink,#0e1220)}
 .pmx-av[data-guest] svg{width:62%;height:62%;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
 html[data-theme=dark] .pmx-av[data-guest]{background:rgba(255,255,255,.1);color:#f3f5fb}
+
+/* a phone held sideways: a wider menu in two columns, so nothing is hidden below the edge */
+@media(max-height:480px) and (min-width:560px){
+ .pmx-menu:not([hidden]){width:min(540px,calc(100vw - 24px));display:grid;grid-template-columns:1fr 1fr;column-gap:10px;align-content:start}
+ .pmx-head,.pmx-out{grid-column:1/-1}.pmx-head{padding:4px 8px 8px;margin-bottom:4px}.pmx-head .pmx-av-lg{width:36px;height:36px}
+ .pmx-item{padding:8px 10px}.pmx-theme{padding:6px 8px 8px}.pmx-label{margin-bottom:6px}.pmx-out{margin-top:0;padding-top:9px}
+}

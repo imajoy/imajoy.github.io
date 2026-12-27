@@ -53,14 +53,16 @@ if(window.WLCurl)return;
 const off=!!(window.Worker&&window.Blob&&HTMLCanvasElement.prototype.transferControlToOffscreen);let src='';
 const thread=()=>new Worker(src=src||URL.createObjectURL(new Blob(['('+kit+')()'],{type:'text/javascript'})));
 const still=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
+/* a page opened in a background tab waits: the drawing plays when the visitor actually looks at it */
+const viewed=f=>{if(!document.hidden){f();return;}const g=()=>{if(document.hidden)return;document.removeEventListener('visibilitychange',g);f();};document.addEventListener('visibilitychange',g);};
 /* paints a drawing on a canvas; begins only once the canvas is really on screen */
 function paint(canvas,name,o,on){
- let over=false;const end=()=>{if(over)return;over=true;clearTimeout(cap);on('end');},shown=f=>requestAnimationFrame(()=>requestAnimationFrame(f));let cap=setTimeout(end,4800);
+ let over=false;const end=()=>{if(over)return;over=true;clearTimeout(cap);on('end');},shown=f=>requestAnimationFrame(()=>requestAnimationFrame(f));let cap=0;viewed(()=>{cap=setTimeout(end,4800);});
  const local=cv=>shown(()=>{try{run(cv,name,o,(k,v)=>k==='end'?end():on(k,v));}catch(e){end();}});
  if(!off){local(canvas);return()=>{};}
  let w=null;try{w=thread();const oc=canvas.transferControlToOffscreen();let ready=false,seen=false,gone=false;const go=()=>{if(ready&&seen&&!gone){gone=true;w.postMessage({go:1});}};
   w.onmessage=e=>{const [k,v]=e.data;if(k==='ready'){ready=true;go();}else if(k==='end')end();else on(k,v);};w.onerror=end;
-  w.postMessage({canvas:oc,name,o},[oc]);shown(()=>{seen=true;go();});setTimeout(()=>{if(!gone)end();},2200);
+  w.postMessage({canvas:oc,name,o},[oc]);shown(()=>{seen=true;go();});viewed(()=>setTimeout(()=>{if(!gone)end();},2200));
  }catch(e){end();}
  return()=>{w&&w.terminate();};
 }

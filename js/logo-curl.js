@@ -69,7 +69,7 @@ function paint(canvas,name,o,on){
 const sized=(cv,w,h)=>{const d=Math.min(3,devicePixelRatio||1);cv.width=Math.round(w*d);cv.height=Math.round(h*d);};
 let busy=0,queue=[];const flush=()=>{if(busy)return;const q=queue;queue=[];q.forEach(f=>f());};
 /* js/feel.js plays the logo sound in step with this */
-const announce=(at,pace)=>{WLCurl.live={at,pace};dispatchEvent(new Event('wl-logo'));};
+const announce=(at,pace,sound='logo')=>{WLCurl.live={at,pace,sound};dispatchEvent(new Event('wl-logo'));};
 function play(svg,opt){
  const logo=svg&&svg.querySelector('.pl-w'),tile=svg&&svg.querySelector('.pl-tile');if(!logo||svg.dataset.curl)return;svg.dataset.curl='1';
  const rest=()=>{logo.style.animation=tile.style.animation='none';logo.style.opacity=tile.style.opacity='1';svg.style.opacity='1';};
@@ -87,7 +87,7 @@ function line(svg){
  if(!svg||still()||!off)return;const r=svg.getBoundingClientRect();if(!r.width)return;
  const cs=getComputedStyle(svg),t=parseFloat(cs.getPropertyValue('--t'))||1,color=getComputedStyle(svg.querySelector('.lx-ic-line')).stroke;
  const cv=document.createElement('canvas');cv.className=svg.getAttribute('class');cv.style.aspectRatio='640/200';cv.setAttribute('aria-hidden','true');sized(cv,r.width,r.width*200/640);
- svg.style.visibility='hidden';svg.after(cv);paint(cv,'line',{t,color},(k,v)=>{if(k==='start')announce(v,.7/t);});
+ svg.style.visibility='hidden';svg.after(cv);paint(cv,'line',{t,color},(k,v)=>{if(k==='start')announce(v,1/t,'landing');});
 }
 window.WLCurl={play,line,done(f){queue.push(f);flush();},live:null};
 document.querySelectorAll('.pl-mark').forEach(s=>play(s));

@@ -413,3 +413,6 @@ body:has(.coffee[data-state=in],.coffee[data-state=idle]) .mm-top{bottom:154px;t
 @keyframes mm3-out{from{transform:perspective(1300px) rotateX(0) scale(1);transform-origin:50% 100%}to{transform:perspective(1300px) translate3d(0,0,-40px) rotateX(-6deg) scale(.98);transform-origin:50% 100%}}
 @keyframes mm3-away{from{transform:perspective(1300px) rotateX(0) scale(1);transform-origin:50% 100%}to{transform:perspective(1300px) translate3d(0,0,-45px) rotateX(-8deg) scale(.97);transform-origin:50% 100%}}}
 }}
+
+.mm-icon{display:block;width:72px;height:72px;border-radius:17px;margin:0 auto 22px;box-shadow:0 8px 24px rgba(61,139,255,.3)}
+.mm-icon-s{width:56px;height:56px;border-radius:13px;margin:0}

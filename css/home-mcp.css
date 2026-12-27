@@ -132,3 +132,5 @@
 /* tablet widths: the heading scales with the space beside the clip and stays on one line */
 @media(min-width:701px) and (max-width:1199px){.hm-copy h2{font-size:clamp(20px,2.7vw,34px);white-space:nowrap}}
 @media(max-width:340px){.hm-pill{font-size:10.5px;padding:6px 10px 6px 6px;gap:6px}.hm-pill b{font-size:10px;padding:3px 8px}.hm-pill svg{width:13px;height:13px}}
+
+.hm-icon{display:block;width:56px;height:56px;border-radius:13px;margin:0 0 16px;box-shadow:0 6px 18px rgba(61,139,255,.28)}

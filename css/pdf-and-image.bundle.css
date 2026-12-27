@@ -1606,20 +1606,17 @@ html[data-checkout-step=billing] .pay-skel{display:none}
 .pg-ring{color:var(--ink,#0E1220)}
 .pl-mark{overflow:visible}
 .pl-tile{transform-box:fill-box;transform-origin:center;animation:plTile .9s cubic-bezier(.22,1,.36,1) both}
-.pl-pa,.pl-pb{stroke-dasharray:1 2;stroke-dashoffset:0;animation:plA 3.4s .3s infinite backwards}
-.pl-pb{animation-name:plB}
-.pl-w{animation:plOut 3.4s .3s infinite backwards}
+.pl-pa,.pl-pb{stroke-dasharray:1 2;stroke-dashoffset:0;animation:plDraw .8s .25s cubic-bezier(.45,.05,.35,1) both}
+.pl-pb{animation-duration:1.1s;animation-delay:.9s}
 .pl-word{font:650 1.05rem/1 inherit;letter-spacing:.14em;text-transform:uppercase;color:color-mix(in srgb,currentColor 70%,transparent);animation:plFade .8s .2s cubic-bezier(.22,1,.36,1) both}
 html[data-theme=dark] .pg-skel[data-t=pay]{color:#F1F2F4}html:not([data-theme=dark]) .pg-skel[data-t=pay]{color:#1A1204}
 .pl-bar{position:relative;width:120px;height:3px;border-radius:3px;overflow:hidden;background:color-mix(in srgb,currentColor 14%,transparent)}
 .pl-bar i{position:absolute;inset:0;width:45%;border-radius:3px;background:linear-gradient(90deg,#F2B64F,#FFE2A0);animation:plBar 1.4s cubic-bezier(.45,0,.2,1) infinite}
 @keyframes plTile{from{opacity:0;transform:scale(.7)}to{opacity:1;transform:none}}
-@keyframes plA{0%{stroke-dashoffset:1;animation-timing-function:cubic-bezier(.45,.05,.35,1)}26%,100%{stroke-dashoffset:0}}
-@keyframes plB{0%,22%{stroke-dashoffset:1;animation-timing-function:cubic-bezier(.45,.05,.35,1)}70%,100%{stroke-dashoffset:0}}
-@keyframes plOut{0%,86%{opacity:1}100%{opacity:0}}
+@keyframes plDraw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
 @keyframes plFade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
 @keyframes plBar{0%{transform:translateX(-100%)}100%{transform:translateX(230%)}}
-@media(prefers-reduced-motion:reduce){.pl-tile,.pl-pa,.pl-pb,.pl-w,.pl-word,.pl-bar i{animation:none}}
+@media(prefers-reduced-motion:reduce){.pl-tile,.pl-pa,.pl-pb,.pl-word,.pl-bar i{animation:none}}
 
 /* Every page: the cover is solid from the first paint (nothing shows half built); the logo itself arrives a beat later, so a fast page simply fades in. */
 .pg-skel[data-logo]{opacity:1;animation:sk-failsafe .01s linear 10s forwards;transition:opacity .45s cubic-bezier(.22,1,.36,1),visibility 0s .45s}

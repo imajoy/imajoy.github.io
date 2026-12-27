@@ -1,9 +1,9 @@
 /* The Wrapline logo while a page opens. Two drawings, both painted on their own thread so a busy, loading page can never make them stop or jump:
    - "w": a straight line bends, crosses itself and settles into the W (every loading screen and the sound notice),
    - "line": the long line and its two keys behind the name on the landing page.
-   The same file runs twice: on the page it finds the logo and starts it, and as a worker it does the painting. Browsers without that support paint on the page.
+   The same code runs twice: on the page it finds the logo and starts it, and as a worker (made from this very function, so nothing more is fetched) it does the painting. Browsers without that support paint on the page.
    WLCurl.done(fn) calls fn when the W is finished (at once if nothing is playing), so a loader never lifts halfway through. */
-(()=>{
+(function kit(){
 const W=39.8,HALO=1.603,N=200,MID=N/2,HA=Math.round(N*.585),R1=57.6,R2=48.8,Q=.573,LEN=1.72;
 let P=null,H,S;
 const build=()=>{
@@ -50,14 +50,15 @@ if(typeof document==='undefined'){
  let kit=null;self.onmessage=e=>{const d=e.data;if(d.canvas){kit=d;P||build();self.postMessage(['ready']);}else if(d.go&&kit)run(kit.canvas,kit.name,kit.o,(k,v)=>self.postMessage([k,v]));};return;
 }
 if(window.WLCurl)return;
-const SRC=document.currentScript&&document.currentScript.src,off=!!(window.Worker&&HTMLCanvasElement.prototype.transferControlToOffscreen&&SRC);
+const off=!!(window.Worker&&window.Blob&&HTMLCanvasElement.prototype.transferControlToOffscreen);let src='';
+const thread=()=>new Worker(src=src||URL.createObjectURL(new Blob(['('+kit+')()'],{type:'text/javascript'})));
 const still=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
 /* paints a drawing on a canvas; begins only once the canvas is really on screen */
 function paint(canvas,name,o,on){
  let over=false;const end=()=>{if(over)return;over=true;clearTimeout(cap);on('end');},shown=f=>requestAnimationFrame(()=>requestAnimationFrame(f));let cap=setTimeout(end,4800);
  const local=cv=>shown(()=>{try{run(cv,name,o,(k,v)=>k==='end'?end():on(k,v));}catch(e){end();}});
  if(!off){local(canvas);return()=>{};}
- let w=null;try{w=new Worker(SRC);const oc=canvas.transferControlToOffscreen();let ready=false,seen=false,gone=false;const go=()=>{if(ready&&seen&&!gone){gone=true;w.postMessage({go:1});}};
+ let w=null;try{w=thread();const oc=canvas.transferControlToOffscreen();let ready=false,seen=false,gone=false;const go=()=>{if(ready&&seen&&!gone){gone=true;w.postMessage({go:1});}};
   w.onmessage=e=>{const [k,v]=e.data;if(k==='ready'){ready=true;go();}else if(k==='end')end();else on(k,v);};w.onerror=end;
   w.postMessage({canvas:oc,name,o},[oc]);shown(()=>{seen=true;go();});setTimeout(()=>{if(!gone)end();},2200);
  }catch(e){end();}

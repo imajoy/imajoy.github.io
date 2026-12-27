@@ -1,13 +1,14 @@
-/* Profile menu for signed-in visitors: my plan, saved billing details, appearance (light / dark / auto), sign out.
-   Loaded by account.js, so every page with the account button gets it. Signed-out visitors see nothing here. */
+/* Profile menu. Signed in: my plan, saved billing details, language, appearance, sound, sign out.
+   Not signed in: a shorter menu with register / sign in, language, appearance and sound.
+   Loaded by account.js, so every page with the account button gets it. */
 import {confirmLeave} from './confirm-leave.js?v=cl3';
-import {getAccountSession,clearAccountSession,onAccountChange,accountRequest} from './account-session.js?v=20261023-p7';
+import {getAccountSession,clearAccountSession,openAccount,onAccountChange,accountRequest} from './account-session.js?v=20261023-p7';
 import {loadProfile,cachedProfile,saveProfile,clearProfile,emptyProfile,hasBilling} from './profile-store.js?v=pm3';
 const cfg=window.AJOY_CONFIG||{};
 if(cfg.accountOpen&&cfg.sheetUrl)setTimeout(setup,0);
 function setup(){
  const anchor=document.querySelector('.acct-btn');if(!anchor||!anchor.parentElement)return;
- const link=document.createElement('link');link.rel='stylesheet';link.href='/css/profile.css?v=pf10';document.head.append(link);
+ const link=document.createElement('link');link.rel='stylesheet';link.href='/css/profile.css?v=pf11';document.head.append(link);
  document.documentElement.dataset.profileReady='';
  const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
  const calm=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -15,6 +16,7 @@ function setup(){
   me:'<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8.5" r="3.6"/><path d="M4.8 19.5c.9-3.6 3.8-5.5 7.2-5.5s6.3 1.9 7.2 5.5"/></svg>',
   plan:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7.5 12 3l8 4.5v9L12 21l-8-4.5z"/><path d="M4 7.5 12 12l8-4.5M12 12v9"/></svg>',
   bill:'<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M3 10h18M7 15h4"/></svg>',
+  enter:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h4a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-4M10 8l4 4-4 4M14 12H4"/></svg>',
   out:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 4H6a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h4M15 8l4 4-4 4M19 12H9"/></svg>',
   sun:'<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.9 4.9l1.4 1.4m11.4 11.4l1.4 1.4M2 12h2m16 0h2M4.9 19.1l1.4-1.4m11.4-11.4l1.4-1.4"/></svg>',
   moon:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>',
@@ -25,7 +27,7 @@ function setup(){
  };
  const wrap=document.createElement('div');wrap.className='pmx';wrap.hidden=true;
  wrap.innerHTML='<button class="pmx-btn" type="button" aria-haspopup="menu" aria-expanded="false" aria-controls="pmx-menu" aria-label="Profile and settings"><span class="pmx-av" aria-hidden="true"></span></button>';
- anchor.after(wrap);
+ anchor.after(wrap);document.dispatchEvent(new Event('ajoy:profile-menu'));
  const btn=wrap.querySelector('.pmx-btn'),av=wrap.querySelector('.pmx-av');
  const menu=document.createElement('div');menu.className='pmx-menu';menu.id='pmx-menu';menu.setAttribute('role','menu');menu.hidden=true;document.body.append(menu);
  let profile=cachedProfile();if(profile===undefined)profile=null;
@@ -37,27 +39,31 @@ function setup(){
  /* sound and haptics (js/feel.js) */
  function feelRow(){const F=window.WLFeel;if(!F)return'';const v=F.on();return '<div class="pmx-theme pmx-feel" style="--i:6"><span class="pmx-label">'+esc(F.label)+'</span><div class="pmx-seg pmx-seg-2" role="radiogroup" aria-label="'+esc(F.label)+'" style="--at:'+(v?0:1)+'"><i aria-hidden="true"></i><button type="button" role="radio" aria-checked="'+v+'" data-feel-set="on">'+ic.sound+'<span>On</span></button><button type="button" role="radio" aria-checked="'+!v+'" data-feel-set="off">'+ic.mute+'<span>Off</span></button></div></div>';}
  function build(){
-  const s=getAccountSession();if(!s)return;
+  const s=getAccountSession();
   const mode=themeMode(),idx={light:0,dark:1,auto:2}[mode];
-  menu.innerHTML='<div class="pmx-head" style="--i:0"><span class="pmx-av pmx-av-lg" aria-hidden="true">'+esc(initial())+'</span><div><b>'+esc(profile?.name||'Your account')+'</b><small>'+esc(s.email)+'</small></div></div>'+
+  const language=window.AjoyLang?.enabled?'<button class="pmx-item" type="button" role="menuitem" data-go="lang" style="--i:4">'+ic.globe+'<span><b>Language</b><small class="notranslate" translate="no">'+esc(window.AjoyLang.entry()[1])+'</small></span></button>':'';
+  menu.innerHTML=(s?'<div class="pmx-head" style="--i:0"><span class="pmx-av pmx-av-lg" aria-hidden="true">'+esc(initial())+'</span><div><b>'+esc(profile?.name||'Your account')+'</b><small>'+esc(s.email)+'</small></div></div>'+
    '<button class="pmx-item" type="button" role="menuitem" data-go="info" style="--i:1">'+ic.me+'<span><b>Account information</b><small>Photo, name and email</small></span></button>'+
    '<button class="pmx-item" type="button" role="menuitem" data-go="plan" style="--i:2">'+ic.plan+'<span><b>Subscriptions &amp; invoices</b><small>Plans, renewals and payment history</small></span></button>'+
-   '<button class="pmx-item" type="button" role="menuitem" data-go="billing" style="--i:3">'+ic.bill+'<span><b>Payment &amp; billing</b><small>'+esc(summary(profile))+'</small></span></button>'+
-   (window.AjoyLang?.enabled?'<button class="pmx-item" type="button" role="menuitem" data-go="lang" style="--i:4">'+ic.globe+'<span><b>Language</b><small class="notranslate" translate="no">'+esc(window.AjoyLang.entry()[1])+'</small></span></button>':'')+
+   '<button class="pmx-item" type="button" role="menuitem" data-go="billing" style="--i:3">'+ic.bill+'<span><b>Payment &amp; billing</b><small>'+esc(summary(profile))+'</small></span></button>':
+   '<div class="pmx-head" style="--i:0"><span class="pmx-av pmx-av-lg" aria-hidden="true"></span><div><b>Guest</b><small>Not signed in</small></div></div>'+
+   '<button class="pmx-item" type="button" role="menuitem" data-go="signin" style="--i:1">'+ic.enter+'<span><b>Register or sign in</b><small>Plans, invoices and downloads</small></span></button>')+
+   language+
    '<div class="pmx-theme" style="--i:5"><span class="pmx-label">Appearance</span><div class="pmx-seg'+(autoOn?'':' pmx-seg-2')+'" role="radiogroup" aria-label="Appearance" style="--at:'+idx+'"><i aria-hidden="true"></i>'+
     [['light','Light',ic.sun],['dark','Dark',ic.moon],['auto','Auto',ic.auto]].map(([v,t,i])=>'<button type="button" role="radio" aria-checked="'+(mode===v)+'" data-theme-set="'+v+'"'+(v==='auto'&&!autoOn?' hidden disabled':'')+'>'+i+'<span>'+t+'</span></button>').join('')+'</div></div>'+feelRow()+
-   '<button class="pmx-item pmx-out" type="button" role="menuitem" data-go="out" style="--i:7">'+ic.out+'<span><b>Sign out</b></span></button>';
+   (!s?'':'<button class="pmx-item pmx-out" type="button" role="menuitem" data-go="out" style="--i:7">'+ic.out+'<span><b>Sign out</b></span></button>');
   paintAv(menu.querySelector('.pmx-av-lg'));
  }
  document.addEventListener('ajoy:profile-saved',e=>{profile=e.detail;paintBtn();if(!menu.hidden){const l=menu.querySelector('.pmx-av-lg');if(l)paintAv(l);}});
- function paintAv(n){if(profile&&profile.photo){n.style.backgroundImage='url("'+profile.photo+'")';n.dataset.photo='';n.textContent='';}else{n.style.backgroundImage='';delete n.dataset.photo;n.textContent=initial();}}
- function paintBtn(){const s=getAccountSession(),was=wrap.hidden;wrap.hidden=!s;if(s&&was&&!/pill-(pending|entering)/.test(document.documentElement.className)&&!matchMedia('(prefers-reduced-motion:reduce)').matches){wrap.classList.add('pmx-in');wrap.addEventListener('animationend',()=>wrap.classList.remove('pmx-in'),{once:true});}if(!s){close(true);return;}paintAv(av);btn.title=s.email;}
+ function paintAv(n){const guest=!getAccountSession();n.toggleAttribute('data-guest',guest);if(guest){n.style.backgroundImage='';delete n.dataset.photo;n.innerHTML=ic.me;return;}if(profile&&profile.photo){n.style.backgroundImage='url("'+profile.photo+'")';n.dataset.photo='';n.textContent='';}else{n.style.backgroundImage='';delete n.dataset.photo;n.textContent=initial();}}
+ let shownFor=null;
+ function paintBtn(){const s=getAccountSession(),was=wrap.hidden;wrap.hidden=false;if(was&&!/pill-(pending|entering)/.test(document.documentElement.className)&&!matchMedia('(prefers-reduced-motion:reduce)').matches){wrap.classList.add('pmx-in');wrap.addEventListener('animationend',()=>wrap.classList.remove('pmx-in'),{once:true});}const who=s?s.email:'';if(shownFor!==null&&shownFor!==who&&!menu.hidden)close(true);shownFor=who;paintAv(av);btn.setAttribute('aria-label',s?'Profile and settings':'Settings');if(s)btn.title=s.email;else btn.removeAttribute('title');}
  function place(){const r=btn.getBoundingClientRect();const w=Math.min(318,innerWidth-24),left=Math.min(Math.max(12,r.right-w),innerWidth-w-12);menu.style.top=Math.round(r.bottom+10)+'px';menu.style.right='auto';menu.style.left=Math.round(left)+'px';menu.style.transformOrigin=Math.round(r.left+r.width/2-left)+'px -6px';}
  let closing=0;
  function open(){
-  if(!getAccountSession())return;clearTimeout(closing);build();place();menu.hidden=false;btn.setAttribute('aria-expanded','true');
+  clearTimeout(closing);build();place();menu.hidden=false;btn.setAttribute('aria-expanded','true');
   requestAnimationFrame(()=>{menu.dataset.open='';});
-  loadProfile().then(p=>{if(p!==undefined){profile=p;if(!menu.hidden){const keep=document.activeElement?.dataset?.go||document.activeElement?.dataset?.themeSet;build();paintBtn();if(keep)menu.querySelector('[data-go="'+keep+'"],[data-theme-set="'+keep+'"]')?.focus({preventScroll:true});}}});
+  if(getAccountSession())loadProfile().then(p=>{if(p!==undefined){profile=p;if(!menu.hidden){const keep=document.activeElement?.dataset?.go||document.activeElement?.dataset?.themeSet;build();paintBtn();if(keep)menu.querySelector('[data-go="'+keep+'"],[data-theme-set="'+keep+'"]')?.focus({preventScroll:true});}}});
   setTimeout(()=>menu.querySelector('.pmx-item')?.focus({preventScroll:true}),30);
  }
  function close(instant){
@@ -80,7 +86,8 @@ function setup(){
   if(s){const v=s.dataset.feelSet==='on',seg=s.closest('.pmx-seg');window.WLFeel?.set(v);seg.style.setProperty('--at',v?0:1);seg.querySelectorAll('button').forEach(b=>b.setAttribute('aria-checked',String(b===s)));return;}
   const g=e.target.closest('[data-go]');if(!g)return;
   const go=g.dataset.go;
-  if(go==='plan'){close();location.href='/account.html#subscriptions';}
+  if(go==='signin'){close();openAccount();}
+  else if(go==='plan'){close();location.href='/account.html#subscriptions';}
   else if(go==='info'){close();location.href='/account.html#account';}
   else if(go==='billing'){close();location.href='/account.html#methods';}
   else if(go==='lang'){close();import('./language-ui.js?v=lg6r1').then(m=>m.openLanguage());}

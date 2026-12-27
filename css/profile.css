@@ -94,3 +94,8 @@ html[data-theme=dark] .pmx-field input,html[data-theme=dark] .pmx-field textarea
 
 /* short screens: the menu scrolls inside itself, so Sign out is always reachable */
 .pmx-menu{max-height:calc(100dvh - 92px);overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;box-sizing:border-box}
+
+/* not signed in: a quiet person icon instead of a coloured initial */
+.pmx-av[data-guest]{background:color-mix(in srgb,var(--ink,#0e1220) 8%,transparent);color:var(--ink,#0e1220)}
+.pmx-av[data-guest] svg{width:62%;height:62%;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+html[data-theme=dark] .pmx-av[data-guest]{background:rgba(255,255,255,.1);color:#f3f5fb}

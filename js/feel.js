@@ -90,11 +90,11 @@ let justPaid=false;try{justPaid=/[?&]provider=/.test(location.search)&&/thank-yo
 let sung=0;const sing=()=>{const l=window.WLCurl&&WLCurl.live;if(!l||l.at===sung||justPaid)return;sung=l.at;play(l.sound||'logo',{start:l.at,pace:l.pace,quiet:true});};
 if(on())wake();addEventListener('wl-logo',sing);sing();
 
-/* ---- a small switch in the footer for visitors without a profile menu ---- */
+/* ---- a small switch in the footer, only on pages without the profile menu ---- */
 let sw=null;
 function foot(){
  const f=document.querySelector('footer');if(!f)return;
- const want=get(KEY)!==null&&!signedIn();
+ const want=get(KEY)!==null&&!document.querySelector('.pmx');
  if(!want){if(sw)sw.hidden=true;return;}
  if(!sw){sw=document.createElement('button');sw.type='button';sw.className='wlf-foot';sw.addEventListener('click',()=>set(!on()));f.append(sw);}
  sw.hidden=false;sw.setAttribute('aria-pressed',String(on()));sw.textContent=label+(on()?': on':': off');
@@ -122,7 +122,7 @@ html[data-theme=dark] .wlf p{color:#a9b2c8}
 .wlf-foot[hidden]{display:none}@media(hover:hover){.wlf-foot:hover{color:var(--ink,#0e1220);transform:translateY(-1px)}}.wlf-foot:active{transform:scale(.96)}
 @media(prefers-reduced-motion:reduce){.wlf,.wlf.out{transform:translate(-50%,0);transition:opacity .2s,visibility 0s}.wlf-b,.wlf button,.wlf-foot{transition:none}}
 @media print{.wlf,.wlf-foot{display:none}}`;document.head.append(css);
-const start=()=>{if(document.querySelector('[data-ty-state=confirmed]'))paid();foot();ask();};
+const start=()=>{if(document.querySelector('[data-ty-state=confirmed]'))paid();addEventListener('load',()=>setTimeout(foot,900));document.addEventListener('ajoy:profile-menu',foot);ask();};
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start,{once:true});else setTimeout(start,0);
 function ask(){
 const path=location.pathname.replace(/\.html$/,'');
@@ -141,7 +141,7 @@ function show(){
  document.body.append(card);fit();new MutationObserver(fit).observe(card.querySelector('.wlf-t'),{childList:true,subtree:true,characterData:true});
  let timer=0;const leave=()=>{clearTimeout(timer);card.classList.remove('in');card.classList.add('out');setTimeout(()=>{card.remove();WLFeel.asking=false;},700);},rest=ms=>{clearTimeout(timer);timer=setTimeout(()=>card.matches(':hover,:focus-within')&&!card.classList.contains('ok')?rest(4000):leave(),ms);};
  card.querySelector('.wlf-n').onclick=()=>{put(KEY,'off');subs.forEach(f=>f());leave();};
- card.querySelector('.wlf-y').onclick=()=>{if(card.classList.contains('ok'))return;put(KEY,'on');subs.forEach(f=>f());card.classList.add('ok');h.textContent=canFeel?'Sound and haptics are on':'Sound is on';d.textContent=signedIn()?'Change it in your profile menu.':'Change it at the bottom of the page.';
+ card.querySelector('.wlf-y').onclick=()=>{if(card.classList.contains('ok'))return;put(KEY,'on');subs.forEach(f=>f());card.classList.add('ok');h.textContent=canFeel?'Sound and haptics are on':'Sound is on';d.textContent=document.querySelector('.pmx')?'Change it in your profile menu.':'Change it at the bottom of the page.';
   if(window.WLCurl&&WLCurl.play)WLCurl.play(card.querySelector('.pl-mark'),{full:true});play('logo');rest(4600);};
  requestAnimationFrame(()=>requestAnimationFrame(()=>card.classList.add('in')));rest(16000);
 }

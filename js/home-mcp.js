@@ -1,4 +1,4 @@
-/* Home page: use-case demo for Wrapline MCP for Maya. Loops while on screen, jumps when a use case is chosen. */
+/* Home page: use-case demo for Wrapline MCP. Loops while on screen, jumps when a use case is chosen. */
 (()=>{
  const stage=document.getElementById('hu-stage'),list=document.getElementById('hu-list');
  if(!stage||!list)return;

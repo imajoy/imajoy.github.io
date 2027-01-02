@@ -1,4 +1,4 @@
-/* Wrapline MCP for Maya page: scroll reveals, icon tilt and the animated install guide. */
+/* Wrapline MCP page: scroll reveals, icon tilt and the animated install guide. */
 (()=>{
  const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
  const root=document.documentElement;

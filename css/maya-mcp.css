@@ -439,3 +439,5 @@ body:has(.coffee[data-state=in],.coffee[data-state=idle]) .mm-top{bottom:154px;t
 html:not([lang^="en"]) .mm-facts dt,html:not([lang^="en"]) .mm-facts dd,html:not([lang^="en"]) .mm-good h3,html:not([lang^="en"]) .mm-row h3,html:not([lang^="en"]) .mm-pc h3,html:not([lang^="en"]) .mm-main li{overflow-wrap:anywhere}
 html:not([lang^="en"]) .mm-facts dt,html:not([lang^="en"]) .mm-good h3{letter-spacing:.01em}
 html:not([lang^="en"]) .mm-vt thead th{white-space:normal;overflow-wrap:anywhere}
+
+.mm-head h1 .mm-for{display:block;font-size:.46em;line-height:1.2;margin-top:.22em;letter-spacing:-.015em}

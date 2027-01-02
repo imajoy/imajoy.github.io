@@ -156,7 +156,7 @@ if(form){
  window.addEventListener('pagehide',event=>{if(!busy&&!event.persisted)files.forEach(discard);for(const entry of files)if(entry.url)URL.revokeObjectURL(entry.url);});
  form.addEventListener('submit',async event=>{
   event.preventDefault();if(busy||selecting||waiting()||!form.reportValidity())return;
-  const payload={name:form.elements.name.value.trim(),email:form.elements.email.value.trim(),topic:form.elements.topic.value==='mcp'?'general':form.elements.topic.value,message:(form.elements.topic.value==='mcp'&&form.elements.message.value.trim().length<=3960?'[Wrapline MCP for Maya] ':'')+form.elements.message.value.trim(),consent:form.elements.consent.checked,website:form.elements.website.value};
+  const payload={name:form.elements.name.value.trim(),email:form.elements.email.value.trim(),topic:form.elements.topic.value==='mcp'?'general':form.elements.topic.value,message:(form.elements.topic.value==='mcp'&&form.elements.message.value.trim().length<=3960?'[Wrapline MCP] ':'')+form.elements.message.value.trim(),consent:form.elements.consent.checked,website:form.elements.website.value};
   if(form.elements.message.value.trim().length<10){announce('Please write at least 10 characters so we can help.',true);form.elements.message.focus();return;}
   const endpoint=window.AJOY_CONFIG?.sheetUrl;if(!endpoint){announce('The contact service is unavailable. Please try again later.',true);return;}
   const controls=[...form.elements].filter(el=>el!==submit),disabled=controls.map(el=>el.disabled);

@@ -434,3 +434,8 @@ body:has(.coffee[data-state=in],.coffee[data-state=idle]) .mm-top{bottom:154px;t
 .mm-vt tbody th{font-weight:600;color:var(--ink)}.mm-vt td{color:var(--mute)}
 @media(max-width:860px){.mm-vt{grid-template-columns:1fr;gap:20px;padding:10px 22px 26px}}
 @media(max-width:480px){.mm-vt table{font-size:14.5px}.mm-vt thead th{font-size:12px}.mm-vt th,.mm-vt td{padding:13px 6px 13px 0}}
+
+/* other languages: very long words wrap inside their card instead of running out of it */
+html:not([lang^="en"]) .mm-facts dt,html:not([lang^="en"]) .mm-facts dd,html:not([lang^="en"]) .mm-good h3,html:not([lang^="en"]) .mm-row h3,html:not([lang^="en"]) .mm-pc h3,html:not([lang^="en"]) .mm-main li{overflow-wrap:anywhere}
+html:not([lang^="en"]) .mm-facts dt,html:not([lang^="en"]) .mm-good h3{letter-spacing:.01em}
+html:not([lang^="en"]) .mm-vt thead th{white-space:normal;overflow-wrap:anywhere}

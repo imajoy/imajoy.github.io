@@ -12,7 +12,7 @@
   (()=>{const hs=[...document.querySelectorAll('.mm-sh h2')];let t=0;
    const fit=()=>{const en=(document.documentElement.lang||'en').slice(0,2)==='en';hs.forEach(h=>{h.style.fontSize='';h.style.whiteSpace='';if(en)return;h.style.whiteSpace='nowrap';const box=h.parentElement.clientWidth;let fs=parseFloat(getComputedStyle(h).fontSize);while(h.scrollWidth>box+1&&fs>12){fs-=1;h.style.fontSize=fs+'px';}});};
    const later=()=>{clearTimeout(t);t=setTimeout(fit,250);setTimeout(fit,1800);setTimeout(fit,4500);};
-   if(window.AjoyLang&&AjoyLang.onChange)AjoyLang.onChange(later);addEventListener('resize',later,{passive:true});later();})();
+   if(window.AjoyLang&&AjoyLang.onChange)AjoyLang.onChange(later);/* a translation can arrive late: fit again each time a heading's words change */if(window.MutationObserver){let q=0;const mo=new MutationObserver(()=>{clearTimeout(q);q=setTimeout(fit,120);});hs.forEach(h=>mo.observe(h,{childList:true,characterData:true,subtree:true}));}addEventListener('resize',later,{passive:true});later();})();
   els.forEach(e=>{e.dataset.mm='';const sib=[...e.parentElement.children].filter(c=>c.matches(sel));e.style.setProperty('--d',Math.min(sib.indexOf(e),5)*90+'ms');});
   root.classList.add('mm-js');
   const io=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){en.target.classList.add('in');io.unobserve(en.target);}}),{rootMargin:'0px 0px -8% 0px',threshold:.08});

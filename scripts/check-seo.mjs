@@ -18,9 +18,11 @@ const publicPages=htmlPages.filter(name=>!tags(read(name),'meta').some(tag=>tag.
 const freeTools=['tool-ik-fk-snap.html','tool-multi-swapper.html','tool-udim-preview.html','tool-layer-prefix-remover.html'];const tools=publicPages.filter(name=>name.startsWith('tool-')&&!freeTools.includes(name));
 const sitemap=read('sitemap.xml');
 assert.match(sitemap,/<urlset\s+xmlns="http:\/\/www.sitemaps.org\/schemas\/sitemap\/0.9">/);
+/* the Maya MCP page is indexed, linked and shared at its short address, so that is its one official address */
+const address=name=>base+(name==='index.html'?'':name==='maya-mcp.html'?'maya-mcp':name);
 const urls=[...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(match=>decode(match[1]));
 assert.equal(new Set(urls).size,urls.length,'Sitemap URLs must be unique');
-assert.deepEqual(new Set(urls),new Set(publicPages.map(name=>base+(name==='index.html'?'':name))),'Sitemap must cover every indexable page and exclude noindex pages');
+assert.deepEqual(new Set(urls),new Set(publicPages.map(name=>address(name))),'Sitemap must cover every indexable page and exclude noindex pages');
 const titles=new Set(),descriptions=new Set();
 for(const filename of publicPages){
  const html=read(filename),head=html.match(/<head\b[^>]*>([\s\S]*?)<\/head>/i)?.[1];assert(head,`${filename}: head missing`);
@@ -28,7 +30,7 @@ for(const filename of publicPages){
  const title=decode(titleTags[0][1]);assert(title.length>=10&&title.length<=75,`${filename}: title length ${title.length}`);assert(!titles.has(title),`${filename}: duplicate title`);titles.add(title);
  const description=meta(head,'description');assert(description.length>=40&&description.length<=200,`${filename}: description length ${description.length}`);assert(!descriptions.has(description),`${filename}: duplicate description`);descriptions.add(description);
  if(filename==='index.html')assert(description.length>=150&&description.length<=160,'Homepage description should be 150–160 characters');
- const expected=base+(filename==='index.html'?'':filename),canonical=tags(head,'link').filter(tag=>tag.rel==='canonical');assert.equal(canonical.length,1,`${filename}: exactly one canonical required`);assert.equal(canonical[0].href,expected,`${filename}: wrong canonical`);
+ const expected=address(filename),canonical=tags(head,'link').filter(tag=>tag.rel==='canonical');assert.equal(canonical.length,1,`${filename}: exactly one canonical required`);assert.equal(canonical[0].href,expected,`${filename}: wrong canonical`);
  assert.equal(meta(head,'og:url'),expected);assert.equal(meta(head,'og:title'),title);assert.equal(meta(head,'og:description'),description);assert.equal(meta(head,'twitter:title'),title);assert.equal(meta(head,'twitter:description'),description);
  const scripts=[...head.matchAll(/<script\b[^>]*type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/gi)];assert(scripts.length,`${filename}: structured data missing`);
  const nodes=scripts.flatMap(match=>{const json=JSON.parse(match[1]);assert.equal(json['@context'],'https://schema.org');return json['@graph']||[json];});

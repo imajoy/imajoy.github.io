@@ -29,7 +29,7 @@ for(const [real,map] of Object.entries(PAGE_SECTIONS))for(const [hash,alias] of 
 out.set('home.html',stub('/','Wrapline'));
 for(const [a,t] of Object.entries(ACCOUNT_TABS))out.set(a+'.html',stub('/'+t,'Wrapline Pro account'));
 /* wrapline.in/maya-mcp-2022 … /maya-mcp-2027 lead to the versions table on the one Maya MCP page (never indexed as pages of their own) */
-for(let y=2022;y<=2027;y++)out.set('maya-mcp-'+y+'.html',stub('/maya-mcp#versions','Maya MCP for Maya '+y));
+for(let y=2022;y<=2027;y++)out.set('maya-mcp-'+y+'.html',stub('/maya-mcp#versions','Maya MCP for Maya '+y).replaceAll('wrapline.in/maya-mcp.html','wrapline.in/maya-mcp'));
 const check=process.argv.includes('--check');let bad=0;
 for(const [name,html] of out){
  const current=existsSync(new URL(name,root))?readFileSync(new URL(name,root),'utf8'):'';

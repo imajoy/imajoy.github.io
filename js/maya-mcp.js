@@ -29,11 +29,11 @@
   const mac=(/Mac/i.test(pf)||/Macintosh/i.test(ua))&&!(navigator.maxTouchPoints>1&&/iPad|iPhone/i.test(ua+pf));
   const main=mac?'mac':'win',alt=mac?'win':'mac';
   document.querySelectorAll('.mm-actions [data-os]').forEach(e=>{e.hidden=false;const m=e.dataset.os===main;e.classList.toggle('btn-dark',m);e.classList.toggle('btn-light',!m);e.style.order=m?0:1;});
-  const L={win:{zip:'Wrapline_MCP_for_Maya_Windows.zip',start:'1_START_HERE_Windows.bat',rm:'Remove_Windows.bat'},mac:{zip:'Wrapline_MCP_for_Maya_Mac.zip',start:'1_START_HERE_Mac.command',rm:'Remove_Mac.command'}}[main];
+  const L={win:{zip:'Wrapline_MCP_for_Maya_Windows.zip',start:'1_START_HERE_Windows.bat',rd:'READ_ME_Windows.txt'},mac:{zip:'Wrapline_MCP_for_Maya_Mac.zip',start:'1_START_HERE_Mac.command',rd:'READ_ME_Mac.txt'}}[main];
   document.querySelectorAll('[data-os-unzip]').forEach(e=>e.textContent=main==='mac'?'Double-click the zip to unzip it.':'Right-click the zip and choose Extract All.');
   document.querySelectorAll('[data-os-zip]').forEach(e=>e.textContent=L.zip);
   document.querySelectorAll('[data-os-start]').forEach(e=>e.textContent=L.start);
-  document.querySelectorAll('[data-os-remove]').forEach(e=>e.textContent=L.rm);})();
+  document.querySelectorAll('[data-os-read]').forEach(e=>e.textContent=L.rd);})();
  // release data: version, date, download links and "What's new" come from one small file on GitHub; the page already holds the same values, so nothing jumps if the file is slow or missing
  (()=>{const URL_='https://raw.githubusercontent.com/imajoy/wrapline-maya-mcp/main/version.json',OK='https://github.com/imajoy/wrapline-maya-mcp/',KEY='mm-release-v1',TTL=5*60e3;
   const str=(v,n)=>typeof v==='string'&&v.length>0&&v.length<=n?v.trim():'';
@@ -94,7 +94,7 @@
   i=(n+btns.length)%btns.length;clearTimeout(sub);
   scenes.forEach((s,k)=>{if(k!==i)s.classList.remove('on');});
   const s=scenes[i];s.classList.remove('on');void s.offsetWidth;s.classList.add('on');
-  /* the last step shows two scenes: the menu, then the chat */
+  /* the last step shows two scenes: Maya connecting by itself, then the chat */
   if(i===3){scenes[4]&&scenes[4].classList.remove('on');sub=setTimeout(()=>{s.classList.remove('on');const c=scenes[4];if(c){void c.offsetWidth;c.classList.add('on');}},4300);}else if(scenes[4])scenes[4].classList.remove('on');
   btns.forEach((b,k)=>{b.classList.remove('cur2');if(k===i){void b.offsetWidth;b.style.setProperty('--dur',DUR[i]+'ms');b.classList.add('cur2');b.setAttribute('aria-current','step');}else b.removeAttribute('aria-current');});
   clearTimeout(timer);if(visible)timer=setTimeout(()=>show(i+1),DUR[i]);

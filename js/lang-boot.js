@@ -39,12 +39,12 @@
     brandNames(document.body);
   }
   /* product names stay in English in every language ("Wrapline Free" must never become "free wrap line") */
-  var BRAND = /\bWrapline(?:\s+(?:Free|Pro)(?:\s+(?:Basic|Premium))?)?\b/g;
+  var BRAND = /\bWrapline(?:\s+(?:Free|Pro)(?:\s+(?:Basic|Premium))?)?\b|\b(?:Google )?Antigravity\b|\bDeepSeek(?: Harness)?\b|\bOpenCode\b|\bCascadeur\b/g;
   function brandNames(root) {
     if (!root || !document.createTreeWalker) return;
     try {
       var w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, { acceptNode: function (n) {
-        var p = n.parentElement; if (!p || !/Wrapline/.test(n.nodeValue)) return NodeFilter.FILTER_REJECT;
+        var p = n.parentElement; if (!p || !/Wrapline|Antigravity|DeepSeek|OpenCode|Cascadeur/.test(n.nodeValue)) return NodeFilter.FILTER_REJECT;
         if (p.closest('script,style,textarea,select,option,title,button,.btn,.lx-btn,[data-bm],.fp-stub,.notranslate,[translate=no]')) return NodeFilter.FILTER_REJECT;
         return NodeFilter.FILTER_ACCEPT; } });
       var list = []; while (w.nextNode()) list.push(w.currentNode);
